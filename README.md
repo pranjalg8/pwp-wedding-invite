@@ -1,6 +1,6 @@
 # Pranjal & Paridhi: wedding invite site
 
-A static, no-build website for GitHub Pages. 14 and 15 February 2027, Royal Pepper, Kathuwas.
+A static, no-build website for GitHub Pages. 14 and 15 February 2027, Royal Pepper Hotels & Resorts, Kathuwas.
 
 Everything here is public. Never add keys, PINs, guest lists, phone numbers or bills.
 
@@ -8,10 +8,10 @@ Everything here is public. Never add keys, PINs, guest lists, phone numbers or b
 
 All text lives in `config.js`: functions per day, dress hints, stay options, themes and venue map links.
 
-- **Exact map pins:** open each place in Google Maps, press Share, and paste the short link as `maps` (and the embed `src` as `embed`) in `config.js`. Until then the buttons use a Google Maps search.
-- **Timings:** add `time: '7:00 pm'` to a function once confirmed. The calendar files are all-day events until then.
+- **Exact map pins:** Royal Pepper is pinned by its Google place ID (`place`), with `maps` and `embed` set in `config.js`; the planner's stay site carries the same link, so the programme's links match. For another place, open it in Google Maps, press Share, and paste the link as `maps` (and the embed `src` as `embed`). Without one, the buttons use a Google Maps search.
+- **Timings:** come from the planner (Functions, "Show the time on the invite"). They match Papa's R20 card: Tilak and Mehndi from 11 am and Sagai and Sangeet from 5 pm on 14 Feb; Haldi from 10 am and the wedding from 5 pm on 15 Feb. `config.js` keeps the same times as the copy shown until the planner answers. A time with no end shows as "From …", and the calendar file then books two hours.
 - **Photos:** drop images in `photos/` and list them in `photos/manifest.json` as `{ "photos": [{ "src": "photos/one.jpg", "alt": "…" }] }`. Keep each under about 300 KB.
-- **Look:** the "Mughal Garden" style of the printed cards. `art/` holds web-sized cuts of one licensed Adobe Stock painting (1048274902): the full painting for the hero, the arch top for the RSVP card, and a repeating tile of its railing. Colours and fonts are at the top of `styles.css`.
+- **Look:** Papa's final card (R20, "Mor Jharokha"): a jharokha with bougainvillea, peacocks and a lotus pond, in cream, blush, maroon and gold. `art/` holds cuts of the card's own pages: the cover with its Hindi text cleared from the arch window (`cover-*.jpg`, the English names are set over it), the arch top and lotus pond of an inside page for the RSVP card, a jharokha strip for Stay, and the peacocks and pond for the footer. Fonts: Great Vibes, Cinzel and Cormorant Garamond, in five sizes, nothing under 14px. Colours and sizes are at the top of `styles.css`.
 - **Share preview:** `og.png` (1200 x 630). After the site URL is known, change `og:image` in `index.html` to the full URL, because WhatsApp needs an absolute link.
 
 ## Run locally

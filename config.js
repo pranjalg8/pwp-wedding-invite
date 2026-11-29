@@ -6,8 +6,15 @@ window.INVITE = {
   // Map links are search links until the exact pins are pasted in. To use an exact pin, open the place in Google Maps,
   // press Share, and paste the short link as `maps` (and `embed` from Share > Embed a map, the src="" value).
   venues: {
-    main: { name: 'Royal Pepper, Kathuwas', query: 'Royal Pepper Bawal Haryana', maps: '', embed: '' },
-    shrikanth: { name: 'Shri Kanth Hotel, Bawal', query: 'Shri Kanth Hotel Bawal Haryana', maps: '', embed: '' },
+    main: {
+      name: 'Royal Pepper Hotels & Resorts',
+      query: 'Royal Pepper Hotels and Resorts',
+      // The Kathuwas resort exactly (other places share the name): its Google place and its pin.
+      place: 'ChIJwZfxCVtPDTkRWuf5hCIs1Mw',
+      maps: 'https://www.google.com/maps/search/?api=1&query=Royal%20Pepper%20Hotels%20and%20Resorts&query_place_id=ChIJwZfxCVtPDTkRWuf5hCIs1Mw',
+      embed: 'https://www.google.com/maps?q=28.1431202,76.6625684&z=14&output=embed',
+    },
+    shrikanth: { name: 'Shri Kanth Hotel', query: 'Shri Kanth Hotel, NH-48, Shalahwas, Rewari, Haryana', maps: '', embed: '' },
     sai: { name: 'Hotel Sai, Bawal', query: 'Hotel Sai Bawal Haryana', maps: '', embed: '' },
   },
 
@@ -18,25 +25,25 @@ window.INVITE = {
       date: '2027-02-14',
       label: 'Sunday 14 February',
       functions: [
-        { key: 'tilak', name: 'Tilak', part: 'Daytime', venue: 'main', blurb: 'A traditional ceremony that begins the celebrations.', dress: 'Festive Indian wear' },
-        { key: 'mehndi', name: 'Mehndi', part: 'Daytime', venue: 'main', blurb: 'Henna and festivities with relatives and friends.', dress: 'Festive Indian wear' },
-        { key: 'sagai', name: 'Sagai', part: 'Evening', venue: 'main', blurb: 'The ring ceremony, with a few games between the two families.', dress: 'Festive Indian wear' },
-        { key: 'sangeet', name: 'Sangeet', part: 'Evening', venue: 'main', blurb: 'An evening of performances, music and dancing.', dress: 'Glitz & Glamour: indo-western, bling' },
+        { key: 'tilak', name: 'Tilak', part: 'Daytime', time: '11:00 am', start: '11:00', venue: 'main', blurb: 'A traditional ceremony that begins the celebrations.', dress: 'Festive Indian wear' },
+        { key: 'mehndi', name: 'Mehndi', part: 'Daytime', time: '11:00 am', start: '11:00', venue: 'main', blurb: 'Henna and festivities with relatives and friends.', dress: 'Festive Indian wear' },
+        { key: 'sagai', name: 'Sagai', part: 'Evening', time: '5:00 pm', start: '17:00', venue: 'main', blurb: 'The ring ceremony, with a few games between the two families.', dress: 'Festive Indian wear' },
+        { key: 'sangeet', name: 'Sangeet', part: 'Evening', time: '5:00 pm', start: '17:00', venue: 'main', blurb: 'An evening of performances, music and dancing.', dress: 'Glitz & Glamour: indo-western, bling' },
       ],
     },
     {
       date: '2027-02-15',
       label: 'Monday 15 February',
       functions: [
-        { key: 'haldi', name: 'Haldi', part: 'Daytime', venue: 'main', blurb: 'The haldi ceremony, in yellow and marigold.', dress: 'Yellow & marigold' },
-        { key: 'shaadi', name: 'Baraat, Varmala & Mandap', part: 'Evening to midnight', venue: 'main', blurb: 'The baraat arrives, the garlands are exchanged and the wedding rituals take place.', dress: 'Wear whatever you love' },
+        { key: 'haldi', name: 'Haldi', part: 'Daytime', time: '10:00 am', start: '10:00', venue: 'main', blurb: 'The haldi ceremony, in yellow and marigold.', dress: 'Yellow & marigold' },
+        { key: 'shaadi', name: 'Baraat, Varmala & Mandap', part: 'Evening', time: '5:00 pm', start: '17:00', venue: 'main', blurb: 'The baraat arrives, the garlands are exchanged and the wedding rituals take place.', dress: 'Wear whatever you love' },
       ],
     },
   ],
 
   stay: [
-    { key: 'main', name: 'Royal Pepper', tag: 'At the venue', lift: true, note: 'Our main venue, with rooms on site for both nights. Check out on 16 February.' },
-    { key: 'shrikanth', name: 'Shri Kanth Hotel', tag: '1 km · about 5 minutes', lift: false, note: 'Roomy family rooms, available 13, 14 and 15 February. There is no lift, so we will place elders elsewhere.' },
+    { key: 'main', name: 'Royal Pepper Hotels & Resorts', tag: 'At the venue', lift: true, note: 'Our main venue, with rooms on site for both nights. Check out on 16 February.' },
+    { key: 'shrikanth', name: 'Shri Kanth Hotel', tag: '1 km · about 5 minutes', lift: false, note: 'On NH-48 at Shalahwas. Roomy family rooms, available 13, 14 and 15 February. There is no lift, so we will place elders elsewhere.' },
     { key: 'sai', name: 'Hotel Sai', tag: '10 km · about 11 minutes', lift: true, note: 'A comfortable hotel in Bawal for 14 and 15 February, with a lift. Check out on 16 February.' },
   ],
 
