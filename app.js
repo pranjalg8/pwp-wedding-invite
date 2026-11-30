@@ -12,7 +12,7 @@
   // ---- maps
   const q = (v) => encodeURIComponent(v.query);
   const mapsUrl = (v) => v.maps || `https://www.google.com/maps/search/?api=1&query=${q(v)}`;
-  const dirUrl = (v) => `https://www.google.com/maps/dir/?api=1&destination=${q(v)}`;
+  const dirUrl = (v) => `https://www.google.com/maps/dir/?api=1&destination=${q(v)}${v.place ? `&destination_place_id=${v.place}` : ''}`;
   const embedUrl = (v) => v.embed || `https://www.google.com/maps?q=${q(v)}&output=embed`;
 
   const main = C.venues.main;
@@ -36,6 +36,34 @@
   const onScroll = () => nav.classList.toggle('is-stuck', window.scrollY > 40);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ---- motion: each part of a section rises in once as it scrolls into view. Without the script (or with reduced
+  // motion asked for) nothing is ever hidden.
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io =
+    !calm && 'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          (entries) =>
+            entries.forEach((e) => {
+              if (!e.isIntersecting) return;
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }),
+          { rootMargin: '0px 0px -8% 0px' },
+        )
+      : null;
+  const watch = (nodes) => {
+    if (!io) return;
+    nodes.forEach((n) => io.observe(n));
+  };
+  if (io) {
+    document.documentElement.classList.add('js-motion');
+    // Stagger the parts of each section: heading, then text, then the rest.
+    document.querySelectorAll('section').forEach((s) =>
+      s.querySelectorAll('[data-rise]').forEach((n, i) => n.style.setProperty('--i', String(Math.min(i, 4)))),
+    );
+    watch(document.querySelectorAll('[data-rise]'));
+  }
 
   // ---- calendar files (all-day events, since times are not fixed yet)
   const ymd = (d) => d.replace(/-/g, '');
@@ -85,33 +113,46 @@
   // A function's venue is a key into config.js (the built-in copy) or a venue object from the planner.
   const venueOf = (f) => (typeof f.venue === 'string' ? C.venues[f.venue] : f.venue) || C.venues.main;
 
-  // ---- schedule
-  let activeDay = C.days[0];
-  const list = $('#functions');
-  const renderDay = () => {
-    list.innerHTML = '';
-    dayEvents(activeDay).forEach((f, i) => {
-      const v = venueOf(f);
-      const card = el('article', { class: 'card', style: `animation-delay:${i * 60}ms` });
-      card.innerHTML = `<div class="part">${esc(f.time || f.part)}</div><h3>${esc(f.name)}</h3><p>${esc(f.blurb)}</p>
-        <p class="dress"><b>Dress:</b> ${esc(f.dress)}</p>
-        <div class="row"><a class="link" target="_blank" rel="noopener" href="${mapsUrl(v)}">${esc(v.name)}</a>
-        <button class="link" type="button">Add to calendar</button></div>`;
-      $('button', card).addEventListener('click', () => download(`${f.key}.ics`, ics([f])));
-      list.appendChild(card);
-    });
+  // ---- programme: every day the household is invited to, laid out like the programme page of the card
+  const programme = $('#programme');
+  // "11:00 am" alone means it starts then; "11:00 am to 1:00 pm" is a range.
+  const timeLabel = (f) => (f.time ? (/ to /.test(f.time) ? f.time : `From ${f.time}`) : f.part);
+  const dayParts = (date) => {
+    const d = new Date(date + 'T12:00:00+05:30');
+    return {
+      num: d.getUTCDate(),
+      weekday: d.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'Asia/Kolkata' }),
+      month: d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'Asia/Kolkata' }),
+    };
   };
-  const pickDay = (t) => {
-    document.querySelectorAll('.tab').forEach((x) => {
-      x.classList.toggle('is-on', x === t);
-      x.setAttribute('aria-selected', x === t ? 'true' : 'false');
+  const renderProgramme = () => {
+    programme.innerHTML = '';
+    const days = kind === 'day2' || kind === 'wedding' ? C.days.filter((d) => d.date === '2027-02-15') : C.days;
+    days.forEach((day, i) => {
+      const p = dayParts(day.date);
+      const fns = dayEvents(day);
+      const places = [...new Set(fns.map((f) => venueOf(f).name))];
+      const art = el('article', { class: 'pday', 'data-day': day.date, 'data-rise': '', style: `--i:${i}` });
+      art.innerHTML = `<div class="pdate"><div class="roundel" aria-hidden="true"><b>${p.num}</b><small>${esc(p.month)}</small></div>
+          <div><h3>${esc(p.weekday)}</h3><p class="pwhere">${p.num} February 2027</p></div></div>
+        <div><ol class="pfns">${fns
+          .map(
+            (f) => `<li class="pfn"><div class="ptime">${esc(timeLabel(f))}</div><div><h4>${esc(f.name)}</h4>
+              ${f.blurb ? `<p>${esc(f.blurb)}</p>` : ''}${f.dress ? `<p class="dress">Dress: ${esc(f.dress)}</p>` : ''}</div></li>`,
+          )
+          .join('')}</ol>
+        <div class="prow">${places
+          .map((n) => {
+            const v = venueOf(fns.find((f) => venueOf(f).name === n));
+            return `<a class="link" target="_blank" rel="noopener" href="${mapsUrl(v)}" translate="no">${esc(n)}</a>`;
+          })
+          .join('')}<button class="link" type="button">Add ${p.num} February to my calendar</button></div></div>`;
+      $('button', art).addEventListener('click', () => download(`wedding-${day.date}.ics`, ics(fns)));
+      programme.appendChild(art);
     });
-    activeDay = C.days.find((d) => d.date === t.dataset.day);
-    renderDay();
+    watch(programme.querySelectorAll('[data-rise]'));
   };
-  document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => pickDay(t)));
-  $('#day-ics').addEventListener('click', () => download(`wedding-${activeDay.date}.ics`, ics(dayEvents(activeDay))));
-  renderDay();
+  renderProgramme();
 
   // The schedule lives in the planner. config.js keeps a copy, shown first and kept if the planner cannot be reached.
   if (C.scheduleEndpoint) {
@@ -126,7 +167,7 @@
             changed = true;
           }
         }
-        if (changed) renderDay();
+        if (changed) renderProgramme();
       })
       .catch(() => {});
   }
@@ -135,9 +176,9 @@
   $('#stay-grid').innerHTML = C.stay
     .map((s) => {
       const v = C.venues[s.key];
-      return `<article class="stay"><h3>${esc(s.name)}</h3><div class="tag">${esc(s.tag)}</div><p>${esc(s.note)}</p>
-        <div><span class="pill">${s.lift ? 'Lift available' : 'No lift'}</span></div>
-        <div class="row"><a class="link" target="_blank" rel="noopener" href="${mapsUrl(v)}">Map</a><a class="link" target="_blank" rel="noopener" href="${dirUrl(v)}">Directions</a></div></article>`;
+      return `<li class="stay" data-rise><h3 translate="no">${esc(s.name)}</h3><p class="tag">${esc(s.tag)}</p>
+        <p>${esc(s.note)}</p><div class="lift">${s.lift ? 'Lift available' : 'No lift'}</div>
+        <div class="prow"><a class="link" target="_blank" rel="noopener" href="${mapsUrl(v)}">Map</a><a class="link" target="_blank" rel="noopener" href="${dirUrl(v)}">Directions</a></div></li>`;
     })
     .join('');
 
@@ -146,21 +187,21 @@
     ($('#themes').innerHTML = C.themes
       .filter((t) => !((kind === 'day2' || kind === 'wedding') && t.name === 'Sangeet') && !(kind === 'wedding' && t.name === 'Haldi'))
       .map(
-      (t) => `<article class="theme"><div class="swatches" aria-hidden="true">${t.colours.map((c) => `<i style="background:${c}"></i>`).join('')}</div>
-      <div class="body"><h3>${esc(t.name)}</h3><div class="when">${esc(t.when)}</div><div class="mood">${esc(t.mood)}</div><p>${esc(t.text)}</p></div></article>`,
+      (t, i) => `<article class="theme" data-rise style="--i:${i}"><div class="swatches" aria-hidden="true">${t.colours.map((c) => `<i style="background:${c}"></i>`).join('')}</div>
+      <div><h3>${esc(t.name)}: ${esc(t.mood)}</h3><p class="when">${esc(t.when)}</p><p>${esc(t.text)}</p></div></article>`,
     )
     .join(''));
   renderThemes();
+  watch(document.querySelectorAll('#stay-grid [data-rise], #themes [data-rise]'));
 
   // Narrow the schedule, themes and form to this household's card.
   const personalise = (k) => {
     kind = k;
     const oneDay = k === 'day2' || k === 'wedding';
-    const t14 = $('.tab[data-day="2027-02-14"]');
-    t14.hidden = oneDay;
-    pickDay(oneDay ? $('.tab[data-day="2027-02-15"]') : $('.tab.is-on') || t14);
+    renderProgramme();
     renderThemes();
-    $('#legend-15').textContent = k === 'wedding' ? 'Baraat, Varmala, Mandap (from the evening)' : 'Haldi, Baraat, Varmala, Mandap';
+    watch(document.querySelectorAll('#themes [data-rise]'));
+    $('#legend-15').textContent = k === 'wedding' ? 'Baraat, Varmala and Mandap, from 5 pm' : 'Haldi, Baraat, Varmala and Mandap';
     // Wedding-only guests are local and drive back: no rooms or stay options are offered to them.
     if (k === 'wedding') {
       $('section#stay').hidden = true;
@@ -168,9 +209,10 @@
       document.querySelectorAll('.stay-fact').forEach((li) => (li.hidden = true));
     }
     if (oneDay) {
-      $('#hero-date').textContent = '15 February 2027';
-      $('#venue-when').innerHTML = k === 'wedding' ? '<span>Wedding</span> 15 February 2027, from the evening' : '<span>Wedding day</span> 15 February 2027';
-      form.travel.placeholder = 'e.g. by car, afternoon of 15 Feb';
+      $('#hero-date').textContent = 'Monday, 15 February 2027';
+      $('#hero-intro').textContent = k === 'wedding' ? 'The wedding, from 5 pm, at' : 'The wedding day, at';
+      $('#venue-when').innerHTML = k === 'wedding' ? '<span>Wedding</span> 15 February 2027, from 5 pm' : '<span>Wedding day</span> 15 February 2027';
+      form.travel.placeholder = 'By car, on the afternoon of 15 Feb…';
       start = new Date('2027-02-15T00:00:00+05:30').getTime();
       tick();
     }
@@ -183,7 +225,10 @@
     .then((r) => r.json())
     .then((m) => {
       if (!m.photos || !m.photos.length) return;
-      gal.innerHTML = m.photos.map((p) => `<figure><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.alt || 'Pranjal and Paridhi')}" /></figure>`).join('');
+      // width and height reserve the space (4:5, as the frames are cropped) so the page does not jump as photos load.
+      gal.innerHTML = m.photos
+        .map((p) => `<figure><img loading="lazy" decoding="async" width="${+p.width || 800}" height="${+p.height || 1000}" src="${esc(p.src)}" alt="${esc(p.alt || 'Pranjal and Paridhi')}" /></figure>`)
+        .join('');
       $('#photos').hidden = false;
       $('#nav-photos').hidden = false;
     })
@@ -252,6 +297,31 @@
     msg.textContent = text;
     msg.className = 'form-msg ' + (kind || '');
   };
+  // Problems show next to the question they belong to, and the first one gets the focus.
+  let errN = 0;
+  const clearErrs = () => {
+    form.querySelectorAll('.field-err').forEach((n) => n.remove());
+    form.querySelectorAll('[aria-invalid]').forEach((n) => {
+      n.removeAttribute('aria-invalid');
+      n.removeAttribute('aria-describedby');
+    });
+  };
+  const fail = (host, input, text) => {
+    const p = el('p', { class: 'field-err', id: `err-${++errN}` });
+    p.textContent = text;
+    host.appendChild(p);
+    if (input) {
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', p.id);
+      input.focus({ preventScroll: true });
+    }
+    host.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    say('', '');
+  };
+  form.addEventListener('change', (e) => {
+    if (e.target.getAttribute('aria-invalid')) clearErrs();
+  });
+
   if (!C.rsvpEndpoint) say('RSVP opens soon. We will send your personal link when it does.', '');
 
   const NOT_FOUND = 'We could not open RSVP for this link. Please ask a family member to send your personal link again.';
@@ -294,27 +364,29 @@
     e.preventDefault();
     if (!C.rsvpEndpoint) return say('RSVP is not open yet. Please check back when we send your personal link.', 'err');
     if (!form.code.value.trim()) return say('Please open the personal link we sent you to reply.', 'err');
-    if (!form.name.value.trim()) return say('Please tell us your name.', 'err');
+    clearErrs();
+    if (!form.name.value.trim()) return fail($('#name-row'), form.name, 'Please tell us your name.');
     const days = {};
     for (const d of dayFields()) {
       if (d.hidden) continue;
       const v = (d.querySelector('input[type=radio]:checked') || {}).value;
-      if (!v) return say('Please answer for each day.', 'err');
-      const people = v === 'no' ? 0 : +d.querySelector('input[type=number]').value || 0;
-      if (v !== 'no' && people < 1) return say('Please tell us how many people are coming.', 'err');
+      if (!v) return fail(d, d.querySelector('input[type=radio]'), 'Please choose an answer for this day.');
+      const n = d.querySelector('input[type=number]');
+      const people = v === 'no' ? 0 : +n.value || 0;
+      if (v !== 'no' && people < 1) return fail(d, n, 'Please tell us how many people are coming.');
       days[d.dataset.day] = { answer: v, people };
     }
     let room;
     if (askRoom && !$('#room').hidden) {
       const need = (form.querySelector('input[name=room]:checked') || {}).value;
-      if (!need) return say('Please tell us if you need a room.', 'err');
+      if (!need) return fail($('#room'), form.querySelector('input[name=room]'), 'Please tell us if you need a room.');
       const nights = [...form.querySelectorAll('.tick[data-night]:not([hidden]) input:checked')].map((i) => i.value);
-      if (need === 'yes' && !nights.length) return say('Please pick the nights you need a room.', 'err');
+      if (need === 'yes' && !nights.length) return fail($('#nights'), form.querySelector('.tick[data-night]:not([hidden]) input'), 'Please pick the nights you need a room.');
       room = { need, nights: need === 'yes' ? nights : [], share: need === 'yes' && !$('#share-wrap').hidden && form.share.checked };
     }
     const arrive = askRoom ? '' : form.arrive_on.value, leave = askRoom ? '' : form.leave_on.value;
-    if ((arrive && !leave) || (!arrive && leave)) return say('Please pick both the arriving and the leaving day, or neither.', 'err');
-    if (arrive && leave && leave <= arrive) return say('The leaving day has to be after the arriving day.', 'err');
+    if ((arrive && !leave) || (!arrive && leave)) return fail($('#stay-dates'), arrive ? form.leave_on : form.arrive_on, 'Please pick both the arriving and the leaving day, or neither.');
+    if (arrive && leave && leave <= arrive) return fail($('#stay-dates'), form.leave_on, 'The leaving day has to be after the arriving day.');
     const body = {
       code: form.code.value.trim().toUpperCase(),
       name: form.name.value.trim(),
