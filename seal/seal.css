@@ -13,10 +13,13 @@
 .env { position: relative; width: min(86vw, 520px); aspect-ratio: 1.45; perspective: 1200px; }
 .env-back, .env-pocket, .env-flap { position: absolute; inset: 0; border-radius: 6px; }
 .env-back { background: var(--field); }
+/* the card inside: the top of R20's cover, tucked in until the flap opens */
+.env-slot { position: absolute; inset: 0; z-index: 1; clip-path: inset(-400% -20% 3px -20%); } /* clips only below the envelope */
+.env-card { position: absolute; left: 7%; width: 86%; height: auto; top: 6%; border-radius: 4px; }
 /* the front of the envelope: two side folds and the bottom fold, a shade deeper than the back */
-.env-pocket { background: #ebcab6; clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%); }
+.env-pocket { z-index: 1; background: #ebcab6; clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%); }
 /* the top flap, edged in gold */
-.env-flap { bottom: auto; height: 60%; background: var(--gold); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; z-index: 2; }
+.env-flap { bottom: auto; z-index: 2; height: 60%; background: var(--gold); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; }
 .env-flap-in { position: absolute; inset: 0 2px 3px; background: #f3dccb; clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .seal {
   position: absolute; left: 50%; top: 60%; z-index: 3; width: clamp(96px, 26vw, 132px); aspect-ratio: 1; padding: 0; border: 0;
@@ -34,12 +37,14 @@
 /* opening: the seal lifts away, the flap folds back, the envelope fades up and off (about a second in all) */
 .opening .seal { animation: seal-off 0.3s var(--ease) forwards; }
 .opening .env-flap { animation: flap-open 0.5s 0.15s var(--ease) forwards; }
-.opening .envelope { animation: env-off 0.45s 0.58s var(--ease) forwards; }
+.opening .env-card { animation: card-rise 0.55s 0.42s var(--ease) forwards; }
+.opening .envelope { animation: env-off 0.4s 0.75s var(--ease) forwards; }
+@keyframes card-rise { to { transform: translateY(-58%); } }
 @keyframes seal-off { to { opacity: 0; transform: translate(-50%, -70%) scale(0.8); } }
 @keyframes flap-open { to { transform: rotateX(180deg); z-index: 0; } }
 @keyframes env-off { to { opacity: 0; transform: translateY(-4%); } }
 @media (prefers-reduced-motion: reduce) {
-  .opening .seal, .opening .env-flap { animation: none; }
+  .opening .seal, .opening .env-flap, .opening .env-card { animation: none; }
   .opening .envelope { animation: env-fade 0.3s linear forwards; }
 }
 @keyframes env-fade { to { opacity: 0; } }

@@ -31,6 +31,8 @@
   <div class="envelope" id="envelope" role="dialog" aria-modal="true" aria-label="An invitation from Pranjal and Paridhi">
     <div class="env">
       <div class="env-back"></div>
+      <!-- Papa's card (R20) waits inside and rises out as the flap opens; it becomes the cover of the page. -->
+      <div class="env-slot"><img class="env-card" src="../art/cover-800.jpg" width="800" height="1131" alt="" decoding="async" /></div>
       <div class="env-pocket"></div>
       <div class="env-flap"><div class="env-flap-in"></div></div>
       <button class="seal" type="button" aria-label="Open invitation">
@@ -66,12 +68,13 @@
         try { localStorage.setItem('pwp_opened', '1'); } catch (e) {}
         root.classList.add('opening');
         // About a second: the seal lifts, the flap opens, the envelope fades away.
-        setTimeout(finish, calm ? 320 : 1050);
+        setTimeout(finish, calm ? 320 : 1150);
       };
       env.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', open); });
       // Keep focus and taps on the envelope until it is open.
       document.addEventListener('DOMContentLoaded', function () { if (!done) setRest(true); });
-      env.querySelector('.env-open').focus({ preventScroll: true });
+      // Focus starts on the button for keyboards and screen readers, without a ring for a tap.
+      env.querySelector('.env-open').focus({ preventScroll: true, focusVisible: false });
     })();
   </script>
   <a class="skip" href="#main">Skip to the programme</a>
