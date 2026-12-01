@@ -14,8 +14,9 @@ window.INVITE = {
       maps: 'https://www.google.com/maps/search/?api=1&query=Royal%20Pepper%20Hotels%20and%20Resorts&query_place_id=ChIJwZfxCVtPDTkRWuf5hCIs1Mw',
       embed: 'https://www.google.com/maps?q=28.1431202,76.6625684&z=14&output=embed',
     },
-    shrikanth: { name: 'Shri Kanth Hotel', query: 'Shri Kanth Hotel, NH-48, Shalahwas, Rewari, Haryana', maps: '', embed: '' },
-    sai: { name: 'Hotel Sai, Bawal', query: 'Hotel Sai Bawal Haryana', maps: '', embed: '' },
+    // Exact pins: the Google Maps place of each hotel (Shri Kanth on NH-48 at Salhawas; Hotel Sai in IMT Bawal).
+    shrikanth: { name: 'Shri Kanth Hotel', query: 'Shri Kanth Hotel, NH-48, Shalahwas, Rewari, Haryana', maps: 'https://www.google.com/maps?cid=14996164247939816397', embed: '' },
+    sai: { name: 'Hotel Sai, Bawal', query: 'Hotel Sai IMT Bawal', maps: 'https://www.google.com/maps?cid=5366357532548066939', embed: '' },
   },
 
   // The built-in copy of the schedule. The live one comes from the planner (scheduleEndpoint below), where times are

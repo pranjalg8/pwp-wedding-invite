@@ -127,7 +127,8 @@
   };
   const renderProgramme = () => {
     programme.innerHTML = '';
-    const days = kind === 'day2' || kind === 'wedding' ? C.days.filter((d) => d.date === '2027-02-15') : C.days;
+    // A one-day card shows 15 Feb, plus any extra day the household is invited to (13 Feb at Shri Kanth).
+    const days = kind === 'day2' || kind === 'wedding' ? C.days.filter((d) => d.date === '2027-02-15' || d.extra) : C.days;
     days.forEach((day, i) => {
       const p = dayParts(day.date);
       const fns = dayEvents(day);
@@ -339,11 +340,23 @@
       // Start from the whole household, so nobody is left out by accident. They can lower the number.
       askRoom = !!j.room;
       if (Array.isArray(j.nights)) roomNights = j.nights;
+      // Days off the printed cards (13 Feb at Shri Kanth) come only to households invited to them, with their functions.
+      let added = false;
+      for (const d of Array.isArray(j.extra) ? j.extra : []) {
+        if (!d || !Array.isArray(d.functions) || !d.functions.length || C.days.some((x) => x.date === d.date)) continue;
+        C.days.push({ date: d.date, functions: d.functions, extra: true });
+        const legend = $('#legend-' + Number(d.date.slice(8)));
+        if (legend) legend.textContent = d.functions.map((f) => f.name).join(', ');
+        added = true;
+      }
+      C.days.sort((a, b) => a.date.localeCompare(b.date));
       if (j.kind) personalise(j.kind);
+      else if (added) renderProgramme();
       $('#stay-dates').hidden = askRoom;
       $('#room').hidden = true;
       dayFields().forEach((d) => {
-        d.hidden = !j.days.includes(d.dataset.day);
+        // A day off the cards is asked only when its functions came with it.
+        d.hidden = !j.days.includes(d.dataset.day) || !C.days.some((x) => x.date === d.dataset.day);
         const n = d.querySelector('input[type=number]');
         n.max = String(j.max);
         n.value = String(j.max);
