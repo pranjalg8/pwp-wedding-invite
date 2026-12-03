@@ -178,7 +178,7 @@
     .map((s) => {
       const v = C.venues[s.key];
       return `<li class="stay" data-rise><h3 translate="no">${esc(s.name)}</h3><p class="tag">${esc(s.tag)}</p>
-        <p>${esc(s.note)}</p><div class="lift">${s.lift ? 'Lift available' : 'No lift'}</div>
+        <p>${esc(s.note)}</p>${s.lift ? '<div class="lift">Lift available</div>' : ''}
         <div class="prow"><a class="link" target="_blank" rel="noopener" href="${mapsUrl(v)}">Map</a><a class="link" target="_blank" rel="noopener" href="${dirUrl(v)}">Directions</a></div></li>`;
     })
     .join('');
@@ -202,7 +202,7 @@
     renderProgramme();
     renderThemes();
     watch(document.querySelectorAll('#themes [data-rise]'));
-    $('#legend-15').textContent = k === 'wedding' ? 'Baraat, Varmala and Mandap, from 5 pm' : 'Haldi, Baraat, Varmala and Mandap';
+    $('#legend-15').textContent = k === 'wedding' ? 'Baraat, Varmala and Mandap, from 5:30 pm' : 'Haldi, Baraat, Varmala and Mandap';
     // Wedding-only guests are local and drive back: no rooms or stay options are offered to them.
     if (k === 'wedding') {
       $('section#stay').hidden = true;
@@ -211,8 +211,8 @@
     }
     if (oneDay) {
       $('#hero-date').textContent = 'Monday, 15 February 2027';
-      $('#hero-intro').textContent = k === 'wedding' ? 'The wedding, from 5 pm, at' : 'The wedding day, at';
-      $('#venue-when').innerHTML = k === 'wedding' ? '<span>Wedding</span> 15 February 2027, from 5 pm' : '<span>Wedding day</span> 15 February 2027';
+      $('#hero-intro').textContent = k === 'wedding' ? 'The wedding, from 5:30 pm, at' : 'The wedding day, at';
+      $('#venue-when').innerHTML = k === 'wedding' ? '<span>Wedding</span> 15 February 2027, from 5:30 pm' : '<span>Wedding day</span> 15 February 2027';
       form.travel.placeholder = 'By car, on the afternoon of 15 Feb…';
       start = new Date('2027-02-15T00:00:00+05:30').getTime();
       tick();
