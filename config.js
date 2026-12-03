@@ -26,25 +26,25 @@ window.INVITE = {
       date: '2027-02-14',
       label: 'Sunday 14 February',
       functions: [
-        { key: 'tilak', name: 'Tilak', part: 'Daytime', time: '11:00 am', start: '11:00', venue: 'main', blurb: 'A traditional ceremony that begins the celebrations.', dress: 'Festive Indian wear' },
-        { key: 'mehndi', name: 'Mehndi', part: 'Daytime', time: '11:00 am', start: '11:00', venue: 'main', blurb: 'Henna and festivities with relatives and friends.', dress: 'Festive Indian wear' },
-        { key: 'sagai', name: 'Sagai', part: 'Evening', time: '5:00 pm', start: '17:00', venue: 'main', blurb: 'The ring ceremony, with a few games between the two families.', dress: 'Festive Indian wear' },
-        { key: 'sangeet', name: 'Sangeet', part: 'Evening', time: '5:00 pm', start: '17:00', venue: 'main', blurb: 'An evening of performances, music and dancing.', dress: 'Glitz & Glamour: indo-western, bling' },
+        { key: 'mehndi', name: 'Mehndi', part: 'Daytime', time: '11:30 am to 2:30 pm', start: '11:30', end: '14:30', venue: 'main', blurb: 'Henna and festivities with relatives and friends.', dress: 'Festive Indian wear' },
+        { key: 'tilak', name: 'Tilak', part: 'Daytime', time: '2:00 pm to 4:00 pm', start: '14:00', end: '16:00', venue: 'main', blurb: 'A traditional ceremony that begins the celebrations.', dress: 'Festive Indian wear' },
+        { key: 'sangeet', name: 'Sangeet', part: 'Evening', time: '6:30 pm to 10:30 pm', start: '18:30', end: '22:30', venue: 'main', blurb: 'An evening of performances, music and dancing.', dress: 'Glitz & Glamour: indo-western, bling' },
+        { key: 'sagai', name: 'Sagai', part: 'Evening', time: '7:00 pm to 8:00 pm', start: '19:00', end: '20:00', venue: 'main', blurb: 'The ring ceremony, with a few games between the two families.', dress: 'Festive Indian wear' },
       ],
     },
     {
       date: '2027-02-15',
       label: 'Monday 15 February',
       functions: [
-        { key: 'haldi', name: 'Haldi', part: 'Daytime', time: '10:00 am', start: '10:00', venue: 'main', blurb: 'The haldi ceremony, in yellow and marigold.', dress: 'Yellow & marigold' },
-        { key: 'shaadi', name: 'Baraat, Varmala & Mandap', part: 'Evening', time: '5:00 pm', start: '17:00', venue: 'main', blurb: 'The baraat arrives, the garlands are exchanged and the wedding rituals take place.', dress: 'Wear whatever you love' },
+        { key: 'haldi', name: 'Haldi', part: 'Daytime', time: '11:30 am to 1:30 pm', start: '11:30', end: '13:30', venue: 'main', blurb: 'The haldi ceremony, in yellow and marigold.', dress: 'Yellow & marigold' },
+        { key: 'shaadi', name: 'Baraat, Varmala & Mandap', part: 'Evening until late', time: '5:30 pm', start: '17:30', venue: 'main', blurb: 'The baraat arrives, the garlands are exchanged and the wedding rituals take place.', dress: 'Wear whatever you love' },
       ],
     },
   ],
 
   stay: [
-    { key: 'main', name: 'Royal Pepper Hotels & Resorts', tag: 'At the venue', lift: true, note: 'Our main venue, with rooms on site for both nights. Check out on 16 February.' },
-    { key: 'shrikanth', name: 'Shri Kanth Hotel', tag: '1 km · about 5 minutes', lift: false, note: 'On NH-48 at Shalahwas. Roomy family rooms, available 13, 14 and 15 February. There is no lift, so we will place elders elsewhere.' },
+    { key: 'main', name: 'Royal Pepper Hotels & Resorts', tag: 'At the venue', note: 'Our main venue, with rooms on site for both nights. Check out on 16 February. Elders will be helped with any support they need.' },
+    { key: 'shrikanth', name: 'Shri Kanth Hotel', tag: '1 km · about 5 minutes', note: 'On NH-48 at Shalahwas. Roomy family rooms, available 13, 14 and 15 February. Elders will be helped with any support they need.' },
     { key: 'sai', name: 'Hotel Sai', tag: '10 km · about 11 minutes', lift: true, note: 'A comfortable hotel in Bawal for 14 and 15 February, with a lift. Check out on 16 February.' },
   ],
 
