@@ -168,7 +168,10 @@
             changed = true;
           }
         }
-        if (changed) renderProgramme();
+        if (changed) {
+          renderProgramme();
+          renderInvite();
+        }
       })
       .catch(() => {});
   }
@@ -195,13 +198,27 @@
   renderThemes();
   watch(document.querySelectorAll('#stay-grid [data-rise], #themes [data-rise]'));
 
+  // ---- the invitation's words, for the household's card (the two-day card until the link says otherwise)
+  const renderInvite = () => {
+    const w = (C.invitation || {})[kind || 'both'];
+    if (!w) return;
+    const day = C.days.find((d) => d.date === '2027-02-15');
+    const shaadi = day && day.functions.find((f) => f.key === 'shaadi');
+    const at = shaadi && shaadi.time && !/ to /.test(shaadi.time) ? `at ${shaadi.time}` : 'in the evening';
+    $('#invite-text').textContent = w.text.replace('{time}', at);
+    $('#invite-when').textContent = w.when;
+  };
+  renderInvite();
+
   // Narrow the schedule, themes and form to this household's card.
   const personalise = (k) => {
     kind = k;
     const oneDay = k === 'day2' || k === 'wedding';
     renderProgramme();
     renderThemes();
+    renderInvite();
     watch(document.querySelectorAll('#themes [data-rise]'));
+    if (k === 'day2') $('#stay-lead').textContent = 'We will arrange a room for the night of 15 February. Tell us in the RSVP if you need one.';
     $('#legend-15').textContent = k === 'wedding' ? 'Baraat, Varmala and Mandap, from 5:30 pm' : 'Haldi, Baraat, Varmala and Mandap';
     // Wedding-only guests are local and drive back: no rooms or stay options are offered to them.
     if (k === 'wedding') {
@@ -241,7 +258,7 @@
   // The household's code comes from its personal link (?code=). It is also kept in a cookie for this site only, so the
   // page still knows the household when opened later without the link; a new link replaces it. Guests never see it.
   const COOKIE = 'pwp_code';
-  const VALID = /^[A-Z2-9]{6,12}$/;
+  const VALID = /^[A-Z2-9]{6,14}$/; // old codes are 6 to 12 characters, the harder new ones up to 14
   const cookiePath = location.pathname.replace(/[^/]*$/, '') || '/';
   const readCode = () => {
     try {
@@ -264,6 +281,51 @@
   const saved = readCode().toUpperCase();
   const code = VALID.test(fromLink) ? fromLink : VALID.test(saved) ? saved : '';
   $('#code').value = code;
+  // ?card=both|day2|wedding previews a card for the family before links go out: the envelope, programme, stay and
+  // dress for that card, with the reply form left closed. It shows nothing beyond what the public page shows.
+  const preview = ['both', 'day2', 'wedding'].includes(params.get('card')) && !code ? params.get('card') : '';
+
+  // ---- the envelope: a household opening its personal link first gets the card in an envelope, once per visit
+  const opener = $('#opener');
+  const seen = () => {
+    try {
+      return sessionStorage.getItem('pwp_opened') === '1';
+    } catch {
+      return false;
+    }
+  };
+  if ((code && !seen()) || preview) {
+    opener.hidden = false;
+    document.documentElement.classList.add('is-sealed');
+    const btn = $('#open-card');
+    btn.focus({ preventScroll: true });
+    let opened = false;
+    const open = () => {
+      if (opened) return;
+      opened = true;
+      try {
+        sessionStorage.setItem('pwp_opened', '1');
+      } catch {
+        /* storage blocked: the envelope shows again next visit */
+      }
+      opener.classList.add('is-open');
+      setTimeout(() => opener.classList.add('is-gone'), calm ? 0 : 1250);
+      setTimeout(() => {
+        opener.hidden = true;
+        document.documentElement.classList.remove('is-sealed');
+        document.documentElement.classList.add('is-revealed');
+        $('.nav-mark').focus({ preventScroll: true });
+      }, calm ? 250 : 1900);
+    };
+    btn.addEventListener('click', open);
+    opener.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') open();
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        btn.focus();
+      }
+    });
+  }
   // Pranjal's friends get a plain room question instead of the arriving / leaving pickers (the planner says which).
   let askRoom = false;
   let roomNights = ['2027-02-14', '2027-02-15'];
@@ -352,7 +414,8 @@
       C.days.sort((a, b) => a.date.localeCompare(b.date));
       if (j.kind) personalise(j.kind);
       else if (added) renderProgramme();
-      $('#stay-dates').hidden = askRoom;
+      // Wedding-only guests have no stay, so they get no arriving / leaving pickers either.
+      $('#stay-dates').hidden = askRoom || j.kind === 'wedding';
       $('#room').hidden = true;
       dayFields().forEach((d) => {
         // A day off the cards is asked only when its functions came with it.
@@ -368,8 +431,16 @@
     }
   };
   if (code) lookup(code);
-  else if (C.rsvpEndpoint) {
-    say('Please open the personal link we sent you to reply. It already knows who you are.', '');
+  else if (preview) {
+    personalise(preview);
+    if (preview === 'wedding' || preview === 'day2') {
+      form.querySelector('.day[data-day="2027-02-14"]').hidden = true;
+      $('#stay-dates').hidden = true;
+    }
+    say('This is a preview of the ' + { both: 'two-day', day2: '15 February', wedding: 'wedding-only' }[preview] + ' card. Replies open from each family\'s personal link.', '');
+    $('#rsvp-submit').disabled = true;
+  } else if (C.rsvpEndpoint) {
+    say('To reply, please open the personal link we sent you.', '');
     $('#rsvp-submit').disabled = true;
   }
 
@@ -419,7 +490,7 @@
       const j = await r.json().catch(() => ({}));
       if (!r.ok) return say(j.error || 'Something went wrong. Please try again, or tell a family member.', 'err');
       if (j.open === false) return say(NOT_FOUND, 'err');
-      say('Thank you! Your RSVP is in. You can send it again to change your answer.', 'ok');
+      say('Thank you, we have your RSVP. If your plans change, just send it again.', 'ok');
     } catch {
       say('We could not send your RSVP. Please check your connection and try again, or tell a family member.', 'err');
     } finally {
