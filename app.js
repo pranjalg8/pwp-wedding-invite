@@ -37,34 +37,6 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // ---- motion: each part of a section rises in once as it scrolls into view. Without the script (or with reduced
-  // motion asked for) nothing is ever hidden.
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const io =
-    !calm && 'IntersectionObserver' in window
-      ? new IntersectionObserver(
-          (entries) =>
-            entries.forEach((e) => {
-              if (!e.isIntersecting) return;
-              e.target.classList.add('in');
-              io.unobserve(e.target);
-            }),
-          { rootMargin: '0px 0px -8% 0px' },
-        )
-      : null;
-  const watch = (nodes) => {
-    if (!io) return;
-    nodes.forEach((n) => io.observe(n));
-  };
-  if (io) {
-    document.documentElement.classList.add('js-motion');
-    // Stagger the parts of each section: heading, then text, then the rest.
-    document.querySelectorAll('section').forEach((s) =>
-      s.querySelectorAll('[data-rise]').forEach((n, i) => n.style.setProperty('--i', String(Math.min(i, 4)))),
-    );
-    watch(document.querySelectorAll('[data-rise]'));
-  }
-
   // ---- calendar files (all-day events, since times are not fixed yet)
   const ymd = (d) => d.replace(/-/g, '');
   const nextDay = (d) => {
@@ -133,7 +105,7 @@
       const p = dayParts(day.date);
       const fns = dayEvents(day);
       const places = [...new Set(fns.map((f) => venueOf(f).name))];
-      const art = el('article', { class: 'pday', 'data-day': day.date, 'data-rise': '', style: `--i:${i}` });
+      const art = el('article', { class: 'pday', 'data-day': day.date });
       art.innerHTML = `<div class="pdate"><div class="roundel" aria-hidden="true"><b>${p.num}</b><small>${esc(p.month)}</small></div>
           <div><h3>${esc(p.weekday)}</h3><p class="pwhere">${p.num} February 2027</p></div></div>
         <div><ol class="pfns">${fns
@@ -151,7 +123,6 @@
       $('button', art).addEventListener('click', () => download(`wedding-${day.date}.ics`, ics(fns)));
       programme.appendChild(art);
     });
-    watch(programme.querySelectorAll('[data-rise]'));
   };
   renderProgramme();
 
@@ -173,27 +144,16 @@
       .catch(() => {});
   }
 
-  // ---- stay
-  $('#stay-grid').innerHTML = C.stay
-    .map((s) => {
-      const v = C.venues[s.key];
-      return `<li class="stay" data-rise><h3 translate="no">${esc(s.name)}</h3><p class="tag">${esc(s.tag)}</p>
-        <p>${esc(s.note)}</p>${s.lift ? '<div class="lift">Lift available</div>' : ''}
-        <div class="prow"><a class="link" target="_blank" rel="noopener" href="${mapsUrl(v)}">Map</a><a class="link" target="_blank" rel="noopener" href="${dirUrl(v)}">Directions</a></div></li>`;
-    })
-    .join('');
-
   // ---- themes (a 15 Feb invite skips the Sangeet; wedding only skips the Haldi too)
   const renderThemes = () =>
     ($('#themes').innerHTML = C.themes
       .filter((t) => !((kind === 'day2' || kind === 'wedding') && t.name === 'Sangeet') && !(kind === 'wedding' && t.name === 'Haldi'))
       .map(
-      (t, i) => `<article class="theme" data-rise style="--i:${i}"><div class="swatches" aria-hidden="true">${t.colours.map((c) => `<i style="background:${c}"></i>`).join('')}</div>
+      (t, i) => `<article class="theme"><div class="swatches" aria-hidden="true">${t.colours.map((c) => `<i style="background:${c}"></i>`).join('')}</div>
       <div><h3>${esc(t.name)}: ${esc(t.mood)}</h3><p class="when">${esc(t.when)}</p><p>${esc(t.text)}</p></div></article>`,
     )
     .join(''));
   renderThemes();
-  watch(document.querySelectorAll('#stay-grid [data-rise], #themes [data-rise]'));
 
   // Narrow the schedule, themes and form to this household's card.
   const personalise = (k) => {
@@ -201,17 +161,10 @@
     const oneDay = k === 'day2' || k === 'wedding';
     renderProgramme();
     renderThemes();
-    watch(document.querySelectorAll('#themes [data-rise]'));
     $('#legend-15').textContent = k === 'wedding' ? 'Baraat, Varmala and Mandap, from 5:30 pm' : 'Haldi, Baraat, Varmala and Mandap';
-    // Wedding-only guests are local and drive back: no rooms or stay options are offered to them.
-    if (k === 'wedding') {
-      $('section#stay').hidden = true;
-      $('#nav-stay').hidden = true;
-      document.querySelectorAll('.stay-fact').forEach((li) => (li.hidden = true));
-    }
     if (oneDay) {
       $('#hero-date').textContent = 'Monday, 15 February 2027';
-      $('#hero-intro').textContent = k === 'wedding' ? 'The wedding, from 5:30 pm, at' : 'The wedding day, at';
+      $('#hero-intro').textContent = k === 'wedding' ? 'We warmly invite you to the wedding, from 5:30 pm, at' : 'We warmly invite you to the wedding day at';
       $('#venue-when').innerHTML = k === 'wedding' ? '<span>Wedding</span> 15 February 2027, from 5:30 pm' : '<span>Wedding day</span> 15 February 2027';
       form.travel.placeholder = 'By car, on the afternoon of 15 Feb…';
       start = new Date('2027-02-15T00:00:00+05:30').getTime();
@@ -369,7 +322,7 @@
   };
   if (code) lookup(code);
   else if (C.rsvpEndpoint) {
-    say('Please open the personal link we sent you to reply. It already knows who you are.', '');
+    say('Kindly reply from the personal link we sent you.', '');
     $('#rsvp-submit').disabled = true;
   }
 
