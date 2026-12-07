@@ -17,13 +17,18 @@
   --caps: 'Cinzel', 'Cormorant Garamond', serif;
 
   /* the five sizes */
-  --t-label: 14px;
-  --t-small: 17px;
-  --t-body: 20px;
-  --t-sub: 28px;
-  --t-head: clamp(48px, 9vw, 68px);
+  --t-label: 13px;
+  --t-small: 16px;
+  --t-body: 18px;
+  --t-sub: 24px;
+  --t-head: clamp(40px, 6vw, 58px);
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* phones: one step down on every size, and tighter sections */
+@media (max-width: 600px) {
+  :root { --t-small: 15px; --t-body: 17px; --t-sub: 21px; --t-head: 38px; }
 }
 
 * { box-sizing: border-box; }
@@ -37,11 +42,11 @@ h2 { font: 400 var(--t-head)/1.1 var(--script); color: var(--acc); }
 h3 { font: 700 var(--t-sub)/1.15 var(--serif); color: var(--ink); }
 p { margin: 0 0 12px; }
 .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
-.section { padding: 88px 0; }
+.section { padding: clamp(52px, 9vw, 88px) 0; }
 .section > .wrap > h2, .section > .wrap > .lead { text-align: center; }
 .section h2::after { content: ''; display: block; width: 72px; height: 10px; margin: 14px auto 0; background: radial-gradient(circle, var(--gold) 0 3px, transparent 3.5px) center / 10px 10px no-repeat, linear-gradient(var(--gold), var(--gold)) center / 100% 1px no-repeat; } /* taste-skill-ignore: the gold dot-and-rule ornament under headings on the card */
 .field { background: var(--field); }
-.lead { max-width: 640px; margin: 20px auto 44px; }
+.lead { max-width: 640px; margin: 16px auto clamp(28px, 5vw, 44px); }
 .note, .small { color: var(--soft); font-size: var(--t-small); }
 .skip { position: absolute; left: 16px; top: -60px; z-index: 50; padding: 10px 16px; background: var(--acc); color: #fff; border-radius: 8px; font-weight: 700; text-decoration: none; }
 .skip:focus { top: 12px; }
@@ -102,26 +107,28 @@ main:focus { outline: none; }
 .opener { position: fixed; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px 16px; text-align: center; background: radial-gradient(circle, color-mix(in srgb, var(--acc) 22%, transparent) 1.2px, transparent 1.6px) 0 0 / 22px 22px, var(--paper); transition: opacity 0.6s var(--ease), visibility 0.6s; } /* taste-skill-ignore: the dotted border pattern of the card */
 .opener[hidden] { display: none; }
 .opener.is-gone { opacity: 0; visibility: hidden; }
-.opener-from { margin: 0; font: 400 var(--t-head)/1 var(--script); color: var(--acc); }
+.opener-from { margin: 0; font: 400 var(--t-head)/1 var(--script); color: var(--acc); transition: opacity 0.3s, transform 0.4s var(--ease); }
 .opener-from span { color: var(--gold); }
-.opener-to { margin: 0 0 26px; font: 600 var(--t-label)/1.4 var(--caps); letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
-.envelope { position: relative; width: min(80vw, 380px); aspect-ratio: 1.45; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1100px; -webkit-tap-highlight-color: transparent; }
+.opener-to { margin: 0 0 18px; font: 600 var(--t-label)/1.4 var(--caps); letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); transition: opacity 0.3s; }
+.envelope { position: relative; width: min(78vw, 360px); aspect-ratio: 1.45; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1100px; -webkit-tap-highlight-color: transparent; }
 .envelope:focus-visible { outline: 3px solid var(--acc); outline-offset: 10px; border-radius: 8px; }
 .envelope > span { position: absolute; inset: 0; display: block; }
-.env-back { background: #e6bfa9; border-radius: 6px; box-shadow: 0 18px 40px -18px rgb(63 29 32 / 0.45); } /* taste-skill-ignore: the envelope rests on the page */
-.env-card { inset: 7% 7% auto !important; height: 88%; overflow: hidden; border-radius: 3px; background: var(--panel); transition: transform 0.9s 0.35s var(--ease); }
-.env-card img { display: block; width: 100%; height: auto; }
-.env-front { background: linear-gradient(160deg, #f1d4c3, #e9c3ae); clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%); border-radius: 6px; }
-.env-flap { z-index: 3; background: linear-gradient(180deg, #edcab6, #e2b49c); clip-path: polygon(0 0, 100% 0, 50% 60%); transform-origin: 50% 0; transition: transform 0.6s var(--ease), z-index 0s 0.3s; }
-.env-seal { z-index: 4; inset: auto !important; left: 50% !important; top: 60% !important; width: 76px; height: 76px; margin: -38px 0 0 -38px; display: grid !important; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b13a5c, var(--acc) 55%, var(--acc-dark)); box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--acc-dark) 70%, transparent), inset 0 0 0 6px color-mix(in srgb, var(--gold) 70%, transparent), 0 6px 14px -6px rgb(63 29 32 / 0.6); font: 400 var(--t-sub)/1 var(--script); color: #f7e7c4; transition: transform 0.35s var(--ease), opacity 0.35s; } /* taste-skill-ignore: the wax seal's rim and its small shadow */
+.env-back { z-index: 0; background: #e6bfa9; border-radius: 6px; box-shadow: 0 18px 40px -18px rgb(63 29 32 / 0.45); } /* taste-skill-ignore: the envelope rests on the page */
+.env-card { z-index: 2; inset: 6% 6% auto !important; height: 90%; overflow: hidden; border-radius: 3px; background: var(--panel); transition: transform 0.7s 0.45s var(--ease); }
+.env-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.env-front { z-index: 3; background: linear-gradient(160deg, #f1d4c3, #e9c3ae); clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%); border-radius: 6px; }
+.env-flap { z-index: 4; background: linear-gradient(180deg, #edcab6, #e2b49c); clip-path: polygon(0 0, 100% 0, 50% 60%); transform-origin: 50% 0; backface-visibility: hidden; transition: transform 0.45s var(--ease), opacity 0.2s 0.25s; }
+.env-seal { z-index: 5; inset: auto !important; left: 50% !important; top: 60% !important; width: 68px; height: 68px; margin: -34px 0 0 -34px; display: grid !important; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b13a5c, var(--acc) 55%, var(--acc-dark)); box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--acc-dark) 70%, transparent), inset 0 0 0 6px color-mix(in srgb, var(--gold) 70%, transparent), 0 6px 14px -6px rgb(63 29 32 / 0.6); font: 400 var(--t-sub)/1 var(--script); color: #f7e7c4; transition: transform 0.25s var(--ease), opacity 0.25s; } /* taste-skill-ignore: the wax seal's rim and its small shadow */
 .env-seal i { font-style: normal; color: var(--gold); margin: 0 1px; }
 .envelope:hover .env-seal { transform: scale(1.06); }
-.opener-hint { margin: 30px 0 0; font: italic 500 var(--t-small) var(--serif); color: var(--soft); animation: breathe 2.4s ease-in-out infinite; }
+.opener-hint { margin: 22px 0 0; font: italic 500 var(--t-small) var(--serif); color: var(--soft); animation: breathe 2.4s ease-in-out infinite; }
 @keyframes breathe { 50% { opacity: 0.45; } }
+/* opening, in order: names and hint fade, the seal breaks, the flap folds back and disappears, then the card rises */
+.opener.is-open .opener-from, .opener.is-open .opener-to { opacity: 0; transform: translateY(-8px); }
+.opener.is-open .opener-hint { opacity: 0; animation: none; transition: opacity 0.2s; }
 .opener.is-open .env-seal { opacity: 0; transform: scale(0.6); }
-.opener.is-open .env-flap { transform: rotateX(180deg); z-index: 0; }
-.opener.is-open .env-card { transform: translateY(-58%); }
-.opener.is-open .opener-hint { opacity: 0; animation: none; }
+.opener.is-open .env-flap { transform: rotateX(180deg); opacity: 0; }
+.opener.is-open .env-card { transform: translateY(-46%); }
 .is-revealed .hero-img { animation: settle 2.4s var(--ease) both; }
 
 /* the invitation: a framed page of the card, with a gold double rule */
@@ -150,8 +157,8 @@ main:focus { outline: none; }
 .pday { display: grid; grid-template-columns: 1fr; gap: 18px; padding: 28px 22px; border-radius: var(--radius); background: var(--field); }
 .pday[hidden] { display: none; }
 .pdate { display: flex; align-items: center; gap: 16px; }
-.roundel { flex: none; width: 104px; height: 104px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: var(--acc); color: #fff; box-shadow: inset 0 0 0 4px var(--acc), inset 0 0 0 6px var(--gold); } /* taste-skill-ignore: the gold ring of the card's date roundels (inset, not a drop shadow) */
-.roundel b { font: 700 48px/1 var(--serif); }
+.roundel { flex: none; width: clamp(80px, 18vw, 104px); height: clamp(80px, 18vw, 104px); border-radius: 50%; display: grid; place-content: center; text-align: center; background: var(--acc); color: #fff; box-shadow: inset 0 0 0 4px var(--acc), inset 0 0 0 6px var(--gold); } /* taste-skill-ignore: the gold ring of the card's date roundels (inset, not a drop shadow) */
+.roundel b { font: 700 clamp(36px, 8vw, 48px)/1 var(--serif); }
 .roundel small { font: 600 var(--t-label)/1.2 var(--caps); letter-spacing: 0.04em; }
 .pdate h3 { font-size: var(--t-sub); }
 .pwhere { color: var(--soft); font-size: var(--t-small); margin: 2px 0 0; }
