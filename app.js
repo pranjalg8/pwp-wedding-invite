@@ -194,7 +194,8 @@
   // The household's code comes from its personal link (?code=). It is also kept in a cookie for this site only, so the
   // page still knows the household when opened later without the link; a new link replaces it. Guests never see it.
   const COOKIE = 'pwp_code';
-  const VALID = /^[A-Z2-9]{6,12}$/;
+  // Name codes now end in 5 digits (up to 9 letters + 5 digits = 14); older 6 to 12 character codes still match.
+  const VALID = /^[A-Z2-9]{6,14}$/;
   const cookiePath = location.pathname.replace(/[^/]*$/, '') || '/';
   const readCode = () => {
     try {
@@ -305,7 +306,8 @@
       C.days.sort((a, b) => a.date.localeCompare(b.date));
       if (j.kind) personalise(j.kind);
       else if (added) renderProgramme();
-      $('#stay-dates').hidden = askRoom;
+      // Wedding-only guests drive back the same night, so they never see the arriving / leaving pickers.
+      $('#stay-dates').hidden = askRoom || j.kind === 'wedding';
       $('#room').hidden = true;
       dayFields().forEach((d) => {
         // A day off the cards is asked only when its functions came with it.
