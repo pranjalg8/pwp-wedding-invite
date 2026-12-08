@@ -1,0 +1,180 @@
+/* ---- copy address */
+.copy-msg { min-height: 1.5em; margin: 10px 0 0; font: italic 600 var(--t-small)/1.5 var(--serif); color: var(--acc); }
+.venue-extra { margin-top: 28px; }
+@media (min-width: 900px) { .venue-extra { max-width: calc((100% - 28px) * 1 / 2.15); } }
+
+/* ---- the sealed envelope (first visit only; see the script in the page head) */
+.envelope { display: none; }
+.sealed body { overflow: hidden; }
+.sealed .envelope {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 28px;
+  padding: 24px 16px; background: var(--paper); text-align: center;
+}
+.env { position: relative; width: min(86vw, 520px); aspect-ratio: 1.45; perspective: 1200px; }
+.env-back, .env-pocket, .env-flap { position: absolute; inset: 0; border-radius: 6px; }
+.env-back { background: var(--field); }
+/* the card inside: the top of R20's cover, tucked in until the flap opens */
+.env-slot { position: absolute; inset: 0; z-index: 1; clip-path: inset(-400% -20% 3px -20%); } /* clips only below the envelope */
+.env-card { position: absolute; left: 7%; width: 86%; height: auto; top: 6%; border-radius: 4px; }
+/* the front of the envelope: two side folds and the bottom fold, a shade deeper than the back */
+.env-pocket { z-index: 1; background: #ebcab6; clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%); }
+/* the top flap, edged in gold */
+.env-flap { bottom: auto; z-index: 2; height: 60%; background: var(--gold); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; }
+.env-flap-in { position: absolute; inset: 0 2px 3px; background: #f3dccb; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.seal {
+  position: absolute; left: 50%; top: 60%; z-index: 3; width: clamp(96px, 26vw, 132px); aspect-ratio: 1; padding: 0; border: 0;
+  background: none; border-radius: 50%; cursor: pointer; transform: translate(-50%, -50%);
+  transition: transform 0.2s var(--ease);
+}
+.seal svg { display: block; width: 100%; height: 100%; }
+.seal-mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; padding-bottom: 4%; font: 400 clamp(30px, 8.4vw, 42px)/1 var(--script); color: #e3c27a; }
+.seal-mark span { font-size: 0.7em; margin: 0 0.04em; }
+.seal:hover { transform: translate(-50%, -50%) scale(1.05); }
+.seal:active { transform: translate(-50%, -50%) scale(0.97); }
+.seal:focus-visible, .env-open:focus-visible { outline: 3px solid var(--acc); outline-offset: 4px; }
+.env-open { min-width: 220px; }
+
+/* opening: the seal lifts away, the flap folds back, the envelope fades up and off (about a second in all) */
+.opening .seal { animation: seal-off 0.3s var(--ease) forwards; }
+.opening .env-flap { animation: flap-open 0.5s 0.15s var(--ease) forwards; }
+.opening .env-card { animation: card-rise 0.55s 0.42s var(--ease) forwards; }
+.opening .envelope { animation: env-off 0.4s 0.75s var(--ease) forwards; }
+@keyframes card-rise { to { transform: translateY(-58%); } }
+@keyframes seal-off { to { opacity: 0; transform: translate(-50%, -70%) scale(0.8); } }
+@keyframes flap-open { to { transform: rotateX(180deg); z-index: 0; } }
+@keyframes env-off { to { opacity: 0; transform: translateY(-4%); } }
+@media (prefers-reduced-motion: reduce) {
+  .opening .seal, .opening .env-flap, .opening .env-card { animation: none; }
+  .opening .envelope { animation: env-fade 0.3s linear forwards; }
+}
+@keyframes env-fade { to { opacity: 0; } }
+/* the card's names rise in as the envelope lifts away, not unseen behind it */
+.sealed:not(.opening) .hero-text, .sealed:not(.opening) .hero-act { animation-play-state: paused; }
+
+/* ---- the couple's photos */
+.hero-us { gap: 20px; }
+.us-head { text-align: center; padding: 22px 16px 0; animation: lift 0.9s 0.25s var(--ease) both; }
+.us-head p { margin: 0; }
+.us-head .gan { font-size: var(--t-small); }
+.hero-us h1 { font-size: clamp(44px, 13vw, 68px); line-height: 1.15; margin: 6px 0 4px; white-space: nowrap; }
+.hero-us h1 span { display: inline; font-size: 0.7em; }
+.us-head .hero-date { font-size: var(--t-body); }
+.us-frame { width: min(92vw, 480px); padding: 6px; border: 2px solid var(--gold); border-radius: 999px 999px 8px 8px; overflow: hidden; }
+.us-main { display: block; width: 100%; height: auto; border-radius: 999px 999px 4px 4px; }
+.us-second-wrap { max-width: 1100px; margin: 0 auto; padding: 88px 16px; }
+.us-second { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+/* on a phone the couple would be tiny in the full width, so the frame comes in on them */
+@media (max-width: 639px) { .us-second { aspect-ratio: 4 / 5; object-fit: cover; object-position: 60% 100%; } }
+.sealed:not(.opening) .us-head { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .us-head { animation: none; } }
+@media (min-width: 900px) {
+  .hero-us { grid-template: auto auto / 1fr auto; gap: 20px 64px; align-content: center; }
+  .us-head { grid-area: 1 / 1; align-self: end; padding: 0; }
+  .hero-us .hero-act { grid-area: 2 / 1; align-self: start; justify-self: center; text-align: center; }
+  .hero-us .hero-cta { justify-content: center; }
+  .us-frame { grid-area: 1 / 2 / 3 / 3; width: min(42vw, 480px, calc((100svh - 124px) * 2 / 3)); }
+}
+
+/* ---- story strip and moments: framed prints side by side, never overlapping */
+.story h2 { text-align: center; font: italic 700 clamp(36px, 7vw, 52px)/1.1 var(--serif); } /* in the script face its I reads as a J */
+.polaroids { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 14px; }
+.polaroids li { background: #fff; padding: 8px 8px 30px; border: 1px solid #ead9c8; border-radius: 3px; }
+.polaroids img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 40%; }
+.polaroids li:nth-child(odd) { rotate: -1.2deg; }
+.polaroids li:nth-child(even) { rotate: 1.2deg; }
+.moments-title { text-align: center; margin: 64px 16px 20px; }
+.moments { list-style: none; margin: 0; padding: 4px 16px 18px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 16px; overscroll-behavior-x: contain; }
+.moments li { flex: none; scroll-snap-align: start; }
+.moments a { display: block; border-radius: 10px; overflow: hidden; background: var(--field); }
+.moments img { display: block; height: clamp(260px, 42vw, 380px); width: auto; }
+.moments a:focus-visible, .moments:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.viewing body { overflow: hidden; }
+.photo-view { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: var(--ink); }
+.photo-view[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 14px; }
+.photo-view img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; align-self: center; }
+@media (min-width: 900px) {
+  .polaroids { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .moments { padding-inline: max(16px, calc((100vw - 1068px) / 2)); }
+}
+
+/* ==== phone first (this page only): everything reads at 16px or more, taps at 44px or more, at 320px wide and up */
+:root { --t-label: 16px; }
+body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
+.gan { font-size: 17px; }
+.link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.nav-mark { display: inline-flex; align-items: center; min-height: 44px; }
+.nav nav a, .nav-rsvp { display: inline-flex; align-items: center; min-height: 44px; }
+.nav nav { mask-image: none; justify-content: flex-end; }
+.nav { padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
+.polaroids img { background: var(--field); }
+.us-main { background: var(--field); }
+/* a tiny preview shows until the photo arrives */
+.us-second { background: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAASABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwC35k7lgLaQ+oBU4/Wo412yMptZiv8AcwvH602yby5ZnlcENwBn3pim4fUWaF1CfMTk9eOlZKLRd0x898VfBhm+hH/16KhvC0moJIgTyxt59MUVpYm4tq7Ew5YnMhzz1qpvYzWxLEk+ZnJ60UUxDizER5Yn9yT19OlFFFUI/9k=) center / cover; }
+.moments img { height: min(clamp(300px, 96vw, 400px), 78svh); }
+
+@media (max-width: 699px) {
+  /* the sections as a bar at the thumb, all in view */
+  html { scroll-padding-top: 12px; }
+  .nav, .nav.is-stuck { inset: auto 0 0 0; gap: 0; background: var(--paper); border-top: 1px solid var(--gold); padding: 4px max(4px, env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left)); } /* taste-skill-ignore: the card's gold rule divides the bar from the page */
+  .nav-mark { display: none; }
+  .nav nav { overflow: visible; justify-content: space-around; gap: 0; }
+  .nav nav a { padding: 0 5px; min-height: 48px; justify-content: center; min-width: 44px; }
+  .nav-rsvp { padding: 0 14px; letter-spacing: 0.03em; }
+  .foot { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+  /* out of the way while typing */
+  body:has(:is(input:not([type='radio'], [type='checkbox']), textarea):focus) .nav { display: none; }
+  .hero { padding-top: calc(14px + env(safe-area-inset-top)); }
+  .section, #rsvp, .us-second-wrap { padding-block: 64px; }
+  .countdown { gap: 8px; }
+  .countdown div { min-width: 84px; padding-inline: 6px; }
+  .countdown small { font: 600 17px/1 var(--serif); letter-spacing: 0; }
+  .row .btn { width: 100%; padding: 8px 14px; line-height: 1.2; }
+  .btn { padding-inline: 20px; }
+}
+@media (max-width: 639px) { .us-second { background-image: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAYABMDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwB0s1rIfMWeMSZ5JPUVYintExJ58fm88hsVJqEghiB8uMZY9FHSo7Ce3vogmxNwJJ+QcislzF2QhvYgT++Q/wDAqKzpZI1ldcxDDEYMY9fpRWhBbuW81Y43Ee5ssADhsUlncWsdrH5KgESMAWPAz+PtRRTC5SnECysJMK3cBqKKKqwj/9k=); } }
+@media (max-width: 419px) {
+  .choices:not(.two-up) { grid-template-columns: 1fr; }
+  .facts li { grid-template-columns: 1fr; gap: 0; }
+  .pday { padding-inline: 18px; }
+  .stay { column-gap: 14px; }
+}
+/* a phone on its side */
+@media (orientation: landscape) and (max-height: 500px) {
+  .env { width: min(86vw, 520px, (100svh - 140px) * 1.45); }
+  .sealed .envelope { gap: 14px; padding-block: 12px; }
+  .seal { width: 84px; }
+  .seal-mark { font-size: 27px; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 899px) and (min-width: 560px) {
+  .hero-us { grid-template: auto auto / 1fr auto; gap: 8px 20px; padding: 72px 16px 72px; align-content: start; }
+  .us-head { grid-area: 1 / 1; padding: 0; }
+  .us-frame { align-self: start; }
+  .hero-us h1 { font-size: clamp(38px, 6.6vw, 52px); }
+  .hero-us .hero-act { grid-area: 2 / 1; padding: 0; }
+  .us-frame { grid-area: 1 / 2 / 3 / 3; width: min(38vw, 260px); }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 699px) { .hero-us { padding-top: 20px; } }
+
+/* ==== the quiet version */
+.hero-us .hero-cta { margin-top: 18px; }
+.programme { margin-top: 40px; }
+.pfns { gap: 18px; }
+.pfn { align-items: baseline; }
+.venue-one { max-width: 560px; margin: 36px auto 0; text-align: center; }
+.venue-one + .venue-one { margin-top: 20px; }
+.sk-when { color: var(--soft); font-style: italic; }
+#stay .lead { margin-bottom: 0; }
+.stay-names { list-style: none; max-width: 520px; margin: 24px auto 0; padding: 0; display: grid; gap: 4px; }
+.stay-names li { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 700; }
+.stay-names:empty { display: none; }
+.themes { margin-top: 40px; gap: 32px; }
+.theme { gap: 8px 32px; }
+.more summary { min-height: 48px; display: flex; align-items: center; gap: 10px; font: 700 var(--t-body)/1.3 var(--serif); color: var(--acc); cursor: pointer; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before { content: '+'; font-size: 26px; line-height: 1; }
+.more[open] summary::before { content: '–'; }
+.more .field-row { margin-top: 6px; }
+
+/* the couple's photos, off until app.js says this link shows them */
+html:not(.photos) .couple { display: none; }
+@media (min-width: 900px) { html:not(.photos) .hero-us { grid-template: auto auto / 1fr; min-height: 0; padding-top: 140px; } html:not(.photos) .us-head { align-self: end; } }
