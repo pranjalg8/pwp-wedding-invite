@@ -19,6 +19,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="art/cover-800.jpg" imagesrcset="art/cover-800.jpg 800w, art/cover-1400.jpg 1400w" imagesizes="(min-width: 900px) 46vw, 100vw" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    // With a personal link (or one opened before on this device), keep the page hidden until it knows the household,
+    // so nobody sees the two-day card flash before theirs. app.js shows it; this timer shows it anyway after 2.5 s.
+    (function () {
+      var d = document.documentElement;
+      if (/[?&](code|c)=/.test(location.search) || /(?:^|; )pwp_code=/.test(document.cookie)) {
+        d.classList.add('is-pending');
+        setTimeout(function () { d.classList.remove('is-pending'); }, 2500);
+      }
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the programme</a>
@@ -46,7 +57,8 @@
         </div>
       </div>
       <div class="hero-act">
-        <p class="hero-intro" id="hero-intro">With the blessings of our families, we warmly invite you to two days of celebration at</p>
+        <p class="hero-greet" id="hero-greet" hidden></p>
+        <p class="hero-intro" id="hero-intro">With our families' blessings, please join us for two days of celebration at</p>
         <p class="hero-place" translate="no">Royal Pepper Hotels &amp; Resorts</p>
         <p class="hero-addr">Kathuwas, on the Jaipur–Delhi Expressway</p>
         <p class="hashtag" translate="no">#TwoPsInaPod</p>
@@ -67,7 +79,7 @@
     <section class="section" id="schedule">
       <div class="wrap">
         <h2>The programme</h2>
-        <p class="lead">Every celebration is at <span translate="no">Royal Pepper</span>. Add a day to your calendar to keep the times close at hand.</p>
+        <p class="lead">Everything is at <span translate="no">Royal Pepper</span>.</p>
         <div class="programme" id="programme"></div>
       </div>
     </section>
@@ -82,7 +94,7 @@
             <ul class="facts">
               <li id="venue-when"><span>Both days</span> 14 and 15 February 2027</li>
             </ul>
-            <p class="maps-tip"><b>In Google Maps</b>, choose “<span translate="no">Royal Pepper Hotels &amp; Resorts, Jaipur–Delhi Expressway (Kathuwas)</span>”. Other places with the same name are in Delhi and Gurugram.</p>
+            <p class="maps-tip">Searching yourself? Pick the <b>Kathuwas</b> one, not Delhi or Gurugram.</p>
             <div class="row">
               <a class="btn btn-solid" id="map-main" target="_blank" rel="noopener" href="#">Open in Google Maps</a>
               <a class="btn btn-ghost" id="dir-main" target="_blank" rel="noopener" href="#">Get directions</a>
@@ -99,14 +111,14 @@
           <li><b>85 km</b> Nizamuddin and New Delhi stations</li>
           <li><b>103 km</b> Noida</li>
         </ul>
-        <p class="note">Do allow a little extra time for traffic on the expressway.</p>
+        <p class="note">Allow extra time for expressway traffic.</p>
       </div>
     </section>
 
     <section class="section field" id="theme">
       <div class="wrap">
         <h2>What to wear</h2>
-        <p class="lead">A few celebrations have a colour theme, should you wish to join in. Here are the shades.</p>
+        <p class="lead">Colour themes, if you'd like to join in.</p>
         <div class="themes" id="themes"></div>
       </div>
     </section>
@@ -123,7 +135,7 @@
         <img class="reply-top" src="art/arch-top.jpg" width="1200" height="253" loading="lazy" alt="" />
         <div class="reply-body">
         <h2>RSVP</h2>
-        <p class="lead">Your presence would mean the world to us. Kindly let us know who will be joining on each day.</p>
+        <p class="lead" id="rsvp-lead">Kindly let us know who's coming on each day.</p>
         <form id="rsvp-form" class="form" novalidate>
           <!-- The code comes from the personal link (or the last one opened on this device); guests never type or see it. -->
           <input type="hidden" name="code" id="code" />
@@ -211,9 +223,9 @@
 
   <footer class="foot">
     <p class="foot-names" translate="no">Pranjal &amp; Paridhi</p>
-    <p>14 – 15 February 2027 · Kathuwas, Haryana</p>
+    <p id="foot-when">14 – 15 February 2027 · Kathuwas, Haryana</p>
     <p class="hashtag" translate="no">#TwoPsInaPod</p>
-    <p class="small">With love, and with the blessings of our families. For anything at all, do reach out to any of us.</p>
+    <p class="small">With love from both our families.</p>
     <img class="foot-art" src="art/peacocks.jpg" width="1200" height="506" loading="lazy" alt="Two peacocks beside a lotus pond, from the wedding card" />
   </footer>
 

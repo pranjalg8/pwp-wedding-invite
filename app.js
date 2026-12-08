@@ -164,7 +164,9 @@
     $('#legend-15').textContent = k === 'wedding' ? 'Baraat, Varmala and Mandap, from 5:30 pm' : 'Haldi, Baraat, Varmala and Mandap';
     if (oneDay) {
       $('#hero-date').textContent = 'Monday, 15 February 2027';
-      $('#hero-intro').textContent = k === 'wedding' ? 'We warmly invite you to the wedding, from 5:30 pm, at' : 'We warmly invite you to the wedding day at';
+      document.title = 'Pranjal & Paridhi · 15 February 2027';
+      $('#foot-when').textContent = '15 February 2027 · Kathuwas, Haryana';
+      $('#hero-intro').textContent = k === 'wedding' ? 'Please join us for the wedding, from 5:30 pm, at' : 'Please join us for the wedding day at';
       $('#venue-when').innerHTML = k === 'wedding' ? '<span>Wedding</span> 15 February 2027, from 5:30 pm' : '<span>Wedding day</span> 15 February 2027';
       form.travel.placeholder = 'By car, on the afternoon of 15 Feb…';
       start = new Date('2027-02-15T00:00:00+05:30').getTime();
@@ -283,8 +285,18 @@
 
   // With a personal link, ask the planner which days this household is invited to and how many it can bring, and
   // show only those days. Replies may still be closed; then the form says so.
+  // The page stays hidden (index.html) while a personal link is looked up; show it once the lookup is done either way.
+  const reveal = () => document.documentElement.classList.remove('is-pending');
+  // The greeting comes from the planner ("Namaste Mohan ji", "Dear Kabir"); set as text, never as markup.
+  const greet = (line, max) => {
+    if (typeof line !== 'string' || !line.trim()) return;
+    const g = $('#hero-greet');
+    g.textContent = line.trim().slice(0, 60) + ',';
+    g.hidden = false;
+    if (max > 1) $('#rsvp-lead').textContent = "Kindly let us know who in your family is coming on each day.";
+  };
   const lookup = async (c) => {
-    if (!C.rsvpEndpoint || !c) return;
+    if (!C.rsvpEndpoint || !c) return reveal();
     try {
       const r = await fetch(C.rsvpEndpoint + '?code=' + encodeURIComponent(c.toUpperCase()));
       const j = await r.json().catch(() => ({}));
@@ -306,6 +318,7 @@
       C.days.sort((a, b) => a.date.localeCompare(b.date));
       if (j.kind) personalise(j.kind);
       else if (added) renderProgramme();
+      greet(j.greeting, j.max);
       // Wedding-only guests drive back the same night, so they never see the arriving / leaving pickers.
       $('#stay-dates').hidden = askRoom || j.kind === 'wedding';
       $('#room').hidden = true;
@@ -320,10 +333,13 @@
       say('', '');
     } catch {
       say('We could not check your link just now. You can still send the form.', '');
+    } finally {
+      reveal();
     }
   };
   if (code) lookup(code);
-  else if (C.rsvpEndpoint) {
+  else reveal();
+  if (!code && C.rsvpEndpoint) {
     say('Kindly reply from the personal link we sent you.', '');
     $('#rsvp-submit').disabled = true;
   }

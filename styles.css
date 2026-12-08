@@ -76,6 +76,9 @@ main:focus { outline: none; }
 @container (min-width: 470px) { .shubh { display: block; margin-top: 1.6cqw; } .hero h1 { font-size: 10cqw; } }
 
 .hero-act { text-align: center; padding: 0 16px; }
+.is-pending body { visibility: hidden; }
+.hero-greet { font: 700 var(--t-sub)/1.25 var(--serif); color: var(--acc); margin: 0 0 6px; text-wrap: balance; }
+.hero-greet[hidden] { display: none; }
 .hero-intro { font: italic 500 var(--t-body) var(--serif); color: var(--soft); margin: 0 0 4px; }
 .hero-place { font: 700 var(--t-sub)/1.2 var(--serif); color: var(--ink); margin: 0; text-wrap: balance; }
 .hero-addr { margin: 2px 0 8px; color: var(--soft); }
