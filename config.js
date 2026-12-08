@@ -26,7 +26,7 @@ window.INVITE = {
       date: '2027-02-14',
       label: 'Sunday 14 February',
       functions: [
-        { key: 'mehndi', name: 'Mehndi', part: 'Daytime', time: '11:30 am to 2:30 pm', start: '11:30', end: '14:30', venue: 'main', blurb: 'Henna and festivities with relatives and friends.', dress: 'Festive Indian wear' },
+        { key: 'mehndi', name: 'Mehndi', part: 'Daytime', time: '11:30 am to 2:30 pm', start: '11:30', end: '14:30', venue: 'main', blurb: 'An afternoon of henna, music and family.', dress: 'Festive Indian wear' },
         { key: 'tilak', name: 'Tilak', part: 'Daytime', time: '2:00 pm to 4:00 pm', start: '14:00', end: '16:00', venue: 'main', blurb: 'A traditional ceremony that begins the celebrations.', dress: 'Festive Indian wear' },
         { key: 'sangeet', name: 'Sangeet', part: 'Evening', time: '6:30 pm to 10:30 pm', start: '18:30', end: '22:30', venue: 'main', blurb: 'An evening of performances, music and dancing.', dress: 'Glitz & Glamour: indo-western, bling' },
         { key: 'sagai', name: 'Sagai', part: 'Evening', time: '7:00 pm to 8:00 pm', start: '19:00', end: '20:00', venue: 'main', blurb: 'The ring ceremony, with a few games between the two families.', dress: 'Festive Indian wear' },
@@ -42,14 +42,9 @@ window.INVITE = {
     },
   ],
 
-  stay: [
-    { key: 'main', name: 'Royal Pepper Hotels & Resorts', tag: 'At the venue', note: 'Our main venue, with rooms on site for both nights. Check out on 16 February. Elders will be helped with any support they need.' },
-    { key: 'shrikanth', name: 'Shri Kanth Hotel', tag: '1 km · about 5 minutes', note: 'On NH-48 at Shalahwas. Roomy family rooms, available 13, 14 and 15 February. Elders will be helped with any support they need.' },
-    { key: 'sai', name: 'Hotel Sai', tag: '10 km · about 11 minutes', lift: true, note: 'A comfortable hotel in Bawal for 14 and 15 February, with a lift. Check out on 16 February.' },
-  ],
 
   themes: [
-    { name: 'Haldi', when: '15 February, daytime', mood: 'Yellow & marigold', colours: ['#fff3b0', '#ffd84d', '#f6b73c', '#e8921a', '#c96f0a'], text: 'Yellow is the only theme. Think turmeric, mustard, lemon and marigold, and please skip other colours.' },
+    { name: 'Haldi', when: '15 February, daytime', mood: 'Yellow & marigold', colours: ['#fff3b0', '#ffd84d', '#f6b73c', '#e8921a', '#c96f0a'], text: 'Do join us in shades of yellow: turmeric, mustard, lemon and marigold.' },
     { name: 'Sangeet', when: '14 February, evening', mood: 'Glitz & Glamour', colours: ['#1b1b1f', '#c9a24b', '#7a1f2e', '#e8d8b5', '#b8b8c2'], text: 'Indo-western with plenty of bling. Sequins, sparkle, and a dancing-ready outfit.' },
     { name: 'The wedding', when: '15 February, evening', mood: 'Wear what you love', colours: ['#7a1f2e', '#f3e7d3', '#c9a24b', '#fffaf2', '#a62e4d'], text: 'No dress code. The couple will be in deep red and ivory, so you are welcome to match or contrast.' },
   ],
