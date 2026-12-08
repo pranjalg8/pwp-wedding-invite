@@ -287,7 +287,7 @@
   // show only those days. Replies may still be closed; then the form says so.
   // The page stays hidden (index.html) while a personal link is looked up; show it once the lookup is done either way.
   const reveal = () => document.documentElement.classList.remove('is-pending');
-  // The greeting comes from the planner ("Namaste Harish ji", "Dear Arush"); set as text, never as markup.
+  // The greeting comes from the planner ("Namaste Mohan ji", "Dear Kabir"); set as text, never as markup.
   const greet = (line, max) => {
     if (typeof line !== 'string' || !line.trim()) return;
     const g = $('#hero-greet');
