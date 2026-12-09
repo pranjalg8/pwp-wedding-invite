@@ -244,3 +244,18 @@ html:not(.photos) .couple { display: none; }
 .done-act { display: grid; gap: 10px; }
 .done-act .btn { width: 100%; }
 @media (prefers-reduced-motion: reduce) { .cards span { transition: none; } }
+
+/* ==== quieter type (v4 only): same faces and colours, smaller sizes, semibold instead of bold.
+   Body stays at 500, the lightest Cormorant weight loaded, so it does not go thin on a phone. Nothing under 15px. */
+:root { --t-label: 15px; --t-small: 17px; --t-body: 18px; --t-sub: 22px; --t-head: clamp(40px, 7vw, 52px); }
+body { line-height: 1.55; }
+h3, .day legend, .pfn h4, .hero-place, .hero-greet, .hero-date, .countdown b { font-weight: 600; }
+.story h2 { font: italic 600 clamp(30px, 6vw, 36px)/1.15 var(--serif); }
+.hero-us h1 { font-size: clamp(40px, 11.5vw, 52px); }
+@media (min-width: 900px) { .hero-us h1 { font-size: clamp(38px, 5vw, 52px); } }
+.hashtag { font-weight: 600; font-size: 20px; }
+.roundel b { font: 600 38px/1 var(--serif); }
+.link, .nav nav a, .choices span, .tick, .field-row > span, .count > span, .nights-label, .cards span,
+.more summary, .travel summary, .done-days b, .stay-names li, .form-msg, .skip, .field-err { font-weight: 600; }
+.maybe input:checked + span { font-weight: 600; }
+.stepper button { font-weight: 600; }
