@@ -19,6 +19,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="../art/cover-800.jpg" imagesrcset="../art/cover-800.jpg 800w, ../art/cover-1400.jpg 1400w" imagesizes="(min-width: 900px) 46vw, 100vw" />
+  <!-- Start early: with no personal link the main photo starts now; with one, the planner is asked now (the photos
+       wait for its answer, so a family page never downloads them). app.js picks up this request. -->
+  <link rel="preconnect" href="https://qutawbofxpcqxkxrzebv.supabase.co" crossorigin />
+  <script src="../config.js"></script>
+  <script>(function(){try{var V=/^[A-Z2-9]{6,14}$/,p=new URLSearchParams(location.search),c=(p.get('code')||p.get('c')||'').trim().toUpperCase();if(!V.test(c)){var m=document.cookie.match(/(?:^|; )pwp_code=([^;]*)/);c=m?decodeURIComponent(m[1]).toUpperCase():''}
+if(!V.test(c)){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='us-main-800.jpg';l.setAttribute('imagesrcset','us-main-800.jpg 800w, us-main-1200.jpg 1200w');l.setAttribute('imagesizes','(min-width: 900px) 480px, 92vw');l.setAttribute('fetchpriority','high');document.head.appendChild(l)}
+else if(window.INVITE&&INVITE.rsvpEndpoint){window.PWP_LOOKUP={code:c,res:fetch(INVITE.rsvpEndpoint+'?code='+encodeURIComponent(c))}}}catch(e){}})();</script>
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="seal.css" />
   <!-- The sealed envelope shows once per device. Without storage (or without script) the page opens straight away. -->
@@ -97,7 +104,7 @@
         <h1 translate="no">Pranjal <span>&amp;</span> Paridhi</h1>
         <p class="hero-date" id="hero-date">14 – 15 February 2027</p>
       </div>
-      <div class="us-frame couple"><img class="us-main" data-src="us-main-800.jpg" data-srcset="us-main-800.jpg 800w, us-main-1200.jpg 1200w" sizes="(min-width: 900px) 480px, 92vw" width="1200" height="1800" fetchpriority="high" alt="Pranjal and Paridhi holding hands and smiling at each other" /></div>
+      <div class="us-frame couple"><img class="us-main" data-src="us-main-800.jpg" data-srcset="us-main-800.jpg 800w, us-main-1200.jpg 1200w" sizes="(min-width: 900px) 480px, 92vw" width="1200" height="1800" fetchpriority="high" style="background:#8b756d url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoIAAwAA4BaJQBOgBtjkrsKAAD+TrXYJZz6fzM1pLcDAdG5Y23Sch3364en0Jj/6/jGTrBQTneyL0qZrdYihwAA) center/cover" alt="Pranjal and Paridhi holding hands and smiling at each other" /></div>
       <div class="hero-act">
         <p class="hero-place" translate="no">Royal Pepper, Kathuwas</p>
         <div class="hero-cta"><a class="btn btn-solid" href="#rsvp">RSVP</a></div>
@@ -111,13 +118,13 @@
       <div class="wrap">
         <h2 id="story-title" data-rise translate="no">#TwoPsInaPod</h2>
         <ul class="polaroids">
-          <li data-rise><img data-src="story-1.jpg" width="700" height="933" loading="lazy" decoding="async" alt="Pranjal and Paridhi together" /></li>
-          <li data-rise><img data-src="story-2.jpg" width="700" height="933" loading="lazy" decoding="async" alt="Pranjal and Paridhi together" /></li>
-          <li data-rise><img data-src="story-3.jpg" width="700" height="933" loading="lazy" decoding="async" alt="Pranjal and Paridhi together" /></li>
-          <li data-rise><img data-src="story-4.jpg" width="700" height="933" loading="lazy" decoding="async" alt="Pranjal and Paridhi together" /></li>
+          <li data-rise><img data-src="story-1.jpg" data-srcset="story-1-450.jpg 450w, story-1.jpg 700w" sizes="(min-width: 900px) 250px, 46vw" width="700" height="933" decoding="async" style="background:#5b657a url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoJAAwAA4BaJbACdEf/gecEPAAAy0Q2Vw2yknAvn+n2ht2x9X/MzspiLs1AonsQiESb4zPcXSobHf7ZVLve4eKSetkcT4UwAAA=) center/cover" alt="Pranjal and Paridhi together" /></li>
+          <li data-rise><img data-src="story-2.jpg" data-srcset="story-2-450.jpg 450w, story-2.jpg 700w" sizes="(min-width: 900px) 250px, 46vw" width="700" height="933" decoding="async" style="background:#948f7b url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAQCdASoJAAwAA4BaJZACdADzVG0QAP1RI/Wv5eTpgqYH3RzfMhuQB6yh7938IlrmU8BiB0+s92tGNIhIidb1LCztEEx3UKASyLegAAA=) center/cover" alt="Pranjal and Paridhi together" /></li>
+          <li data-rise><img data-src="story-3.jpg" data-srcset="story-3-450.jpg 450w, story-3.jpg 700w" sizes="(min-width: 900px) 250px, 46vw" width="700" height="933" decoding="async" style="background:#9b7b6e url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoJAAwAA4BaJZgCdAEektjS72d4AP6OARLIODFVC4TTSxAmVkvH42qcmhW91tp+ARO5bDJt7vZb24AA) center/cover" alt="Pranjal and Paridhi together" /></li>
+          <li data-rise><img data-src="story-4.jpg" data-srcset="story-4-450.jpg 450w, story-4.jpg 700w" sizes="(min-width: 900px) 250px, 46vw" width="700" height="933" decoding="async" style="background:#8a7b6c url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoJAAwAA4BaJQBOgMVV3Ct0RMAA4n3JpkLhQD0Bev3WhjymNBn9E5LognLuLGJAzKr0R1WmeDaCAJi/5sCJaubRhCUOH5nJnlYBeohCoAA=) center/cover" alt="Pranjal and Paridhi together" /></li>
         </ul>
       </div>
-      <!-- Filled by seal.js, so the photos load only when a guest gets near them. -->
+      <!-- Filled by seal.js; the photos start once the page is idle, before a guest scrolls to them. -->
       <div id="moments" hidden>
         <h3 class="moments-title" id="moments-title">Moments</h3>
         <ul class="moments" tabindex="0" aria-labelledby="moments-title"></ul>
@@ -162,7 +169,7 @@
     <!-- Kept away from the venue section, so nobody takes the palace for Royal Pepper. -->
     <div class="us-second-wrap couple"><picture>
       <source media="(max-width: 639px)" data-srcset="us-second-m.jpg" width="1080" height="1350" />
-      <img class="us-second" data-src="us-second-900.jpg" data-srcset="us-second-900.jpg 900w, us-second-1300.jpg 1308w" sizes="(min-width: 640px) 600px, 100vw" width="1308" height="1744" decoding="async" fetchpriority="low" alt="Pranjal and Paridhi in their roka outfits" />
+      <img class="us-second" data-src="us-second-900.jpg" data-srcset="us-second-900.jpg 900w, us-second-1300.jpg 1308w" sizes="(min-width: 640px) 600px, 100vw" width="1308" height="1744" decoding="async" alt="Pranjal and Paridhi in their roka outfits" />
     </picture></div>
 
     <section class="section" id="rsvp">
@@ -265,7 +272,6 @@
     <img class="foot-art" src="../art/peacocks.jpg" width="1200" height="506" loading="lazy" alt="Two peacocks beside a lotus pond, from the wedding card" />
   </footer>
 
-  <script src="../config.js"></script>
   <script src="app.js"></script>
   <script src="seal.js"></script>
 </body>
