@@ -296,20 +296,45 @@
   // show only those days. Replies may still be closed; then the form says so.
   // The couple's photos: not on family links (13 Feb households). With a code they wait for the planner's answer, so a
   // family page neither shows nor downloads them; if the answer does not come, they stay off.
+  // The main photo goes first; the story prints and the courtyard photo follow as soon as it is in (or after 2 s at
+  // most); then seal.js starts the moments, at low priority, so they never hold up the photos above them.
+  const setSrc = (n) => {
+    if (n.dataset.srcset) n.srcset = n.dataset.srcset;
+    if (n.dataset.src) n.src = n.dataset.src;
+    n.removeAttribute('data-src');
+    n.removeAttribute('data-srcset');
+  };
+  let photosOn = false;
   const showPhotos = () => {
+    if (photosOn) return;
+    photosOn = true;
     document.documentElement.classList.add('photos');
-    document.querySelectorAll('[data-src], [data-srcset]').forEach((n) => {
-      if (n.closest('.moments')) return; // seal.js loads these when they come near
-      if (n.dataset.srcset) n.srcset = n.dataset.srcset;
-      if (n.dataset.src) n.src = n.dataset.src;
-    });
+    const first = $('.us-main');
+    setSrc(first);
+    let restDone = false;
+    const rest = () => {
+      if (restDone) return;
+      restDone = true;
+      document.querySelectorAll('.couple [data-src], .couple [data-srcset]').forEach((n) => n.closest('.moments') || setSrc(n));
+      document.dispatchEvent(new Event('pwp:photos')); // seal.js starts the moments now
+    };
+    if (first.complete) rest();
+    else {
+      first.addEventListener('load', rest, { once: true });
+      first.addEventListener('error', rest, { once: true });
+      setTimeout(rest, 2000);
+    }
   };
   if (!code) showPhotos();
 
   const lookup = async (c) => {
     if (!C.rsvpEndpoint || !c) return;
     try {
-      const r = await fetch(C.rsvpEndpoint + '?code=' + encodeURIComponent(c.toUpperCase()));
+      const ask = () => fetch(C.rsvpEndpoint + '?code=' + encodeURIComponent(c.toUpperCase()));
+      // The head started this request already when the page opened with the same code.
+      const early = window.PWP_LOOKUP;
+      window.PWP_LOOKUP = null;
+      const r = early && early.code === c.toUpperCase() ? await early.res.catch(ask) : await ask();
       const j = await r.json().catch(() => ({}));
       if (!r.ok) return say(j.error || 'We could not check your link just now.', 'err');
       if (!j.open) return say(NOT_FOUND, 'err');
