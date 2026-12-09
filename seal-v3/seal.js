@@ -4,7 +4,7 @@
 
   // ---- moments: a sideways row in date order. Nothing is fetched until the row is about to come into view. A tap opens
   // the photo full screen (Esc, a tap or Close shuts it). Each photo is a plain link too.
-  const MOMENTS = [[1050, 1400], [1050, 1400], [1050, 1400], [1050, 1400], [1050, 1400], [1050, 1400], [1400, 1050], [1048, 1400], [1050, 1400], [1050, 1400], [1050, 1400], [1050, 1400], [1050, 1400]]; // [width, height] of each full photo
+  const MOMENTS = [[1050, 1400], [1050, 1400], [1050, 1400], [1050, 1400], [1050, 1400], [1400, 1050], [1050, 1400], [1050, 1400], [1050, 1400], [1050, 1400]]; // [width, height] of each full photo
   const box = $('#moments');
   if (box && 'IntersectionObserver' in window) {
     const row = $('.moments', box);
