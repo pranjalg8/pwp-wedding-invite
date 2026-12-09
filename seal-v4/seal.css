@@ -259,3 +259,8 @@ h3, .day legend, .pfn h4, .hero-place, .hero-greet, .hero-date, .countdown b { f
 .more summary, .travel summary, .done-days b, .stay-names li, .form-msg, .skip, .field-err { font-weight: 600; }
 .maybe input:checked + span { font-weight: 600; }
 .stepper button { font-weight: 600; }
+
+/* ==== room nights follow attendance: one quiet line, nothing to pick */
+.room-line { display: grid; gap: 10px; padding: 14px 16px; border-radius: 12px; background: var(--field); }
+.room-line[hidden] { display: none; }
+.room-line p { margin: 0; font: italic 500 var(--t-small)/1.45 var(--serif); color: var(--ink); }

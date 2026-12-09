@@ -154,9 +154,8 @@
   // ---- stay: one line, and hotels only where we know which apply. The 13 Feb households (family) see Shri Kanth;
   // nobody else does, and nobody does without a personal link.
   const ROOM_ARRANGED = "Your room is arranged; we'll confirm it after your RSVP.";
-  const ROOM_ASK = "Need a room? Tell us in the RSVP and we'll confirm it.";
-  const showStay = (family, askRoom) => {
-    $('#stay-line').textContent = askRoom ? ROOM_ASK : ROOM_ARRANGED;
+  const showStay = (family) => {
+    $('#stay-line').textContent = ROOM_ARRANGED;
     $('#venue-sk').hidden = !family;
     if (!family) return;
     const sk = C.venues.shrikanth;
@@ -229,35 +228,29 @@
   const saved = readCode().toUpperCase();
   const code = VALID.test(fromLink) ? fromLink : VALID.test(saved) ? saved : '';
   $('#code').value = code;
-  // Pranjal's friends get a plain room question instead of the arriving / leaving pickers (the planner says which).
+  // Pranjal's friends and 15 Feb whole-day guests have no arriving / leaving pickers (the planner says which). Room
+  // nights are not asked of anyone: they follow the days answered yes, within the nights the link allows.
   let askRoom = false;
-  let roomNights = ['2027-02-14', '2027-02-15'];
+  let roomNights = [];
   const dayFields = () => [...form.querySelectorAll('.day[data-day]')];
   const answerOf = (d) => (d.querySelector('input[type=radio]:checked') || {}).value;
   const isComing = (d) => !d.hidden && (answerOf(d) === 'yes' || answerOf(d) === 'maybe');
+  // The nights kept for them: days answered yes that the link has a room night for. "Not sure" gets none yet.
+  const nightsNow = () => dayFields().filter((d) => !d.hidden && answerOf(d) === 'yes' && roomNights.includes(d.dataset.day)).map((d) => d.dataset.day).sort();
+  const nightWords = (nights) => nights.map((n) => Number(n.slice(8))).join(' and ') + ' Feb';
+  const roomLine = (nights) => `Your room is arranged for the night${nights.length > 1 ? 's' : ''} of ${nightWords(nights)}; we'll confirm it after your RSVP.`;
   // Extras come only after a yes (or a "not sure yet"): the head count under that day, then the travel plans. A guest
   // who declines sees only the cards, their name and Send.
   const sync = () => {
     dayFields().forEach((d) => { d.querySelector('.count').hidden = !isComing(d); });
     const coming = dayFields().filter(isComing);
     $('#travel').hidden = coming.length === 0;
-    if (!askRoom) return;
-    const room = $('#room');
-    room.hidden = coming.length === 0;
-    const need = (form.querySelector('input[name=room]:checked') || {}).value;
-    $('#nights').hidden = need !== 'yes';
-    const days = coming.map((d) => d.dataset.day).filter((d) => roomNights.includes(d));
-    room.hidden = room.hidden || days.length === 0;
-    const ticks = [...form.querySelectorAll('.tick[data-night]')];
-    ticks.forEach((t) => {
-      t.hidden = !days.includes(t.dataset.night);
-      if (t.hidden) t.querySelector('input').checked = false;
-    });
-    // One possible night: saying yes means that night.
-    const open = ticks.filter((t) => !t.hidden);
-    if (open.length === 1 && need === 'yes') open[0].querySelector('input').checked = true;
-    const alone = coming.length > 0 && coming.every((d) => +d.querySelector('input[type=number]').value === 1);
-    $('#share-wrap').hidden = !alone;
+    const nights = nightsNow();
+    $('#room').hidden = nights.length === 0;
+    $('#room-text').textContent = nights.length ? roomLine(nights) : '';
+    const alone = nights.length > 0 && nights.every((n) => +form.querySelector(`.day[data-day="${n}"] input[type=number]`).value === 1);
+    $('#share-wrap').hidden = !askRoom || !alone;
+    if ($('#share-wrap').hidden) form.share.checked = false;
   };
   form.addEventListener('change', sync);
   form.addEventListener('input', sync);
@@ -305,7 +298,8 @@
       const day = d.querySelector('legend').firstChild.textContent.trim();
       line(day, WORDS[x.answer] + (x.answer !== 'no' && x.people ? ` · ${x.people} ${x.people === 1 ? 'person' : 'people'}` : ''));
     }
-    if (a.room && a.room.need) line('Room', a.room.need === 'yes' ? (a.room.nights || []).map((n) => 'Night of ' + short(n)).join(', ') || 'Yes' : 'No room needed');
+    const kept = Object.keys(a.days || {}).filter((d) => a.days[d].answer === 'yes' && roomNights.includes(d)).sort();
+    if (kept.length) line('Room', `Night${kept.length > 1 ? 's' : ''} of ${nightWords(kept)}${a.room && a.room.share ? ', happy to share' : ''}`);
     if (a.arrive_on && a.leave_on) line('Travel', `Arriving ${short(a.arrive_on)}, leaving ${short(a.leave_on)}`);
     if (a.note) line('Note', a.note);
     $('#done-title').textContent = fresh ? (a.name ? `Thank you, ${a.name.split(' ')[0]}!` : 'Thank you!') : 'Your reply';
@@ -324,12 +318,7 @@
       if (r) r.checked = true;
       if (x.answer !== 'no' && x.people) d.querySelector('input[type=number]').value = String(x.people);
     }
-    if (a.room && a.room.need) {
-      const r = form.querySelector(`input[name=room][value="${a.room.need}"]`);
-      if (r) r.checked = true;
-      form.querySelectorAll('input[name=night]').forEach((n) => { n.checked = (a.room.nights || []).includes(n.value); });
-      form.share.checked = !!a.room.share;
-    }
+    form.share.checked = !!(a.room && a.room.share);
     if (a.arrive_on) form.arrive_on.value = a.arrive_on;
     if (a.leave_on) form.leave_on.value = a.leave_on;
     if (a.note) form.note.value = a.note;
@@ -432,7 +421,7 @@
       const fmt = (d) => Number(d.slice(8));
       const shown = invited.filter((d) => /^2027-02-1[345]$/.test(d)).sort();
       if (shown.length) $('#rsvp-dates').textContent = (shown.length > 1 ? `${fmt(shown[0])} – ` : '') + `${fmt(shown[shown.length - 1])} February 2027`;
-      showStay(family, askRoom);
+      showStay(family);
       if (!family) showPhotos();
       if (Array.isArray(j.nights)) roomNights = j.nights;
       // Days off the printed cards (13 Feb at Shri Kanth) come only to households invited to them, with their functions.
@@ -491,13 +480,12 @@
       if (v !== 'no' && people < 1) return fail(d, n, 'Please tell us how many people are coming.');
       days[d.dataset.day] = { answer: v, people };
     }
+    // The server works the nights out from the answers; need and nights are sent too, so a server that still reads
+    // them gets the same result.
     let room;
-    if (askRoom && !$('#room').hidden) {
-      const need = (form.querySelector('input[name=room]:checked') || {}).value;
-      if (!need) return fail($('#room'), form.querySelector('input[name=room]'), 'Please tell us if you need a room.');
-      const nights = [...form.querySelectorAll('.tick[data-night]:not([hidden]) input:checked')].map((i) => i.value);
-      if (need === 'yes' && !nights.length) return fail($('#nights'), form.querySelector('.tick[data-night]:not([hidden]) input'), 'Please pick the nights you need a room.');
-      room = { need, nights: need === 'yes' ? nights : [], share: need === 'yes' && !$('#share-wrap').hidden && form.share.checked };
+    if (askRoom) {
+      const nights = nightsNow();
+      room = { need: nights.length ? 'yes' : 'no', nights, share: nights.length > 0 && !$('#share-wrap').hidden && form.share.checked };
     }
     if (!form.name.value.trim()) return fail($('#name-row'), form.name, 'Please tell us your name.');
     const arrive = askRoom ? '' : form.arrive_on.value, leave = askRoom ? '' : form.leave_on.value;

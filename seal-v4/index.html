@@ -232,26 +232,18 @@ else if(window.INVITE&&INVITE.rsvpEndpoint){window.PWP_LOOKUP={code:c,res:fetch(
             </div>
           </fieldset>
 
-          <!-- Pranjal's friends: a plain room question, once they say yes to a day. -->
-          <fieldset class="day room" id="room" hidden>
-            <legend>Staying over? <small>So we can plan rooms near <span translate="no">Royal Pepper</span></small></legend>
-            <div class="choices two-up" role="radiogroup" aria-label="Do you need a room">
-              <label><input type="radio" name="room" value="yes" /><span>Yes, we need a room</span></label>
-              <label><input type="radio" name="room" value="no" /><span>No, we'll head home</span></label>
-            </div>
-            <div class="nights" id="nights" hidden>
-              <span class="nights-label">Which nights?</span>
-              <label class="tick" data-night="2027-02-14"><input type="checkbox" name="night" value="2027-02-14" /><span>Night of Sunday 14 February</span></label>
-              <label class="tick" data-night="2027-02-15"><input type="checkbox" name="night" value="2027-02-15" /><span>Night of Monday 15 February</span></label>
-              <label class="tick" id="share-wrap" hidden><input type="checkbox" name="share" /><span>Coming alone? I'm happy to share a room with another friend</span></label>
-            </div>
-          </fieldset>
+          <!-- Room nights follow the days they say yes to (both days: 14 and 15 Feb; 15 Feb whole day: 15 Feb; wedding
+               only: none). Nothing to pick: one quiet line, and for a friend coming alone, whether they would share. -->
+          <div class="room-line" id="room" hidden>
+            <p id="room-text"></p>
+            <label class="tick" id="share-wrap" hidden><input type="checkbox" name="share" /><span>Coming alone? I'm happy to share a room with another friend</span></label>
+          </div>
 
           <!-- Only after a yes. Arriving and leaving are for family and Papa's guests (app.js hides them for the rest). -->
           <details class="travel" id="travel" hidden>
             <summary><span id="travel-title">Travel plans</span><small>Optional · you can add these later</small></summary>
             <div class="two" id="stay-dates">
-            <label class="field-row"><span>Arriving (first night you need a room)</span>
+            <label class="field-row"><span>Arriving</span>
               <select name="arrive_on">
                 <option value="">Not staying over</option>
                 <option value="2027-02-12">Fri 12 Feb</option>
@@ -260,7 +252,7 @@ else if(window.INVITE&&INVITE.rsvpEndpoint){window.PWP_LOOKUP={code:c,res:fetch(
                 <option value="2027-02-15">Mon 15 Feb</option>
               </select>
             </label>
-            <label class="field-row"><span>Leaving (morning you check out)</span>
+            <label class="field-row"><span>Leaving</span>
               <select name="leave_on">
                 <option value="">Not staying over</option>
                 <option value="2027-02-14">Sun 14 Feb</option>
