@@ -154,7 +154,7 @@ else if(window.INVITE&&INVITE.rsvpEndpoint){window.PWP_LOOKUP={code:c,res:fetch(
     <section class="section" id="stay">
       <div class="wrap">
         <h2 data-rise>Where you'll stay</h2>
-        <p class="lead" id="stay-line" data-rise>Need a room? Tell us in the RSVP and we'll confirm it.</p>
+        <p class="lead" id="stay-line" data-rise>We'll note a room for you from your RSVP and confirm it once rooms are allotted.</p>
         <ul class="stay-names" id="stay-grid"></ul>
       </div>
     </section>
@@ -233,10 +233,9 @@ else if(window.INVITE&&INVITE.rsvpEndpoint){window.PWP_LOOKUP={code:c,res:fetch(
           </fieldset>
 
           <!-- Room nights follow the days they say yes to (both days: 14 and 15 Feb; 15 Feb whole day: 15 Feb; wedding
-               only: none). Nothing to pick: one quiet line, and for a friend coming alone, whether they would share. -->
+               only: none). Nothing to pick: one quiet line; rooms are confirmed once allotted. -->
           <div class="room-line" id="room" hidden>
             <p id="room-text"></p>
-            <label class="tick" id="share-wrap" hidden><input type="checkbox" name="share" /><span>Coming alone? I'm happy to share a room with another friend</span></label>
           </div>
 
           <!-- Only after a yes. Arriving and leaving are for family and Papa's guests (app.js hides them for the rest). -->

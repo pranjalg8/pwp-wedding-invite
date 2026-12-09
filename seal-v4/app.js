@@ -153,9 +153,9 @@
 
   // ---- stay: one line, and hotels only where we know which apply. The 13 Feb households (family) see Shri Kanth;
   // nobody else does, and nobody does without a personal link.
-  const ROOM_ARRANGED = "Your room is arranged; we'll confirm it after your RSVP.";
+  const ROOM_NOTE = "We'll note a room for you from your RSVP and confirm it once rooms are allotted.";
   const showStay = (family) => {
-    $('#stay-line').textContent = ROOM_ARRANGED;
+    $('#stay-line').textContent = ROOM_NOTE;
     $('#venue-sk').hidden = !family;
     if (!family) return;
     const sk = C.venues.shrikanth;
@@ -238,7 +238,7 @@
   // The nights kept for them: days answered yes that the link has a room night for. "Not sure" gets none yet.
   const nightsNow = () => dayFields().filter((d) => !d.hidden && answerOf(d) === 'yes' && roomNights.includes(d.dataset.day)).map((d) => d.dataset.day).sort();
   const nightWords = (nights) => nights.map((n) => Number(n.slice(8))).join(' and ') + ' Feb';
-  const roomLine = (nights) => `Your room is arranged for the night${nights.length > 1 ? 's' : ''} of ${nightWords(nights)}; we'll confirm it after your RSVP.`;
+  const roomLine = (nights) => `We'll note a room for you for the night${nights.length > 1 ? 's' : ''} of ${nightWords(nights)} and confirm it once rooms are allotted.`;
   // Extras come only after a yes (or a "not sure yet"): the head count under that day, then the travel plans. A guest
   // who declines sees only the cards, their name and Send.
   const sync = () => {
@@ -248,9 +248,6 @@
     const nights = nightsNow();
     $('#room').hidden = nights.length === 0;
     $('#room-text').textContent = nights.length ? roomLine(nights) : '';
-    const alone = nights.length > 0 && nights.every((n) => +form.querySelector(`.day[data-day="${n}"] input[type=number]`).value === 1);
-    $('#share-wrap').hidden = !askRoom || !alone;
-    if ($('#share-wrap').hidden) form.share.checked = false;
   };
   form.addEventListener('change', sync);
   form.addEventListener('input', sync);
@@ -299,7 +296,7 @@
       line(day, WORDS[x.answer] + (x.answer !== 'no' && x.people ? ` · ${x.people} ${x.people === 1 ? 'person' : 'people'}` : ''));
     }
     const kept = Object.keys(a.days || {}).filter((d) => a.days[d].answer === 'yes' && roomNights.includes(d)).sort();
-    if (kept.length) line('Room', `Night${kept.length > 1 ? 's' : ''} of ${nightWords(kept)}${a.room && a.room.share ? ', happy to share' : ''}`);
+    if (kept.length) line('Room', `Night${kept.length > 1 ? 's' : ''} of ${nightWords(kept)} (to be confirmed)`);
     if (a.arrive_on && a.leave_on) line('Travel', `Arriving ${short(a.arrive_on)}, leaving ${short(a.leave_on)}`);
     if (a.note) line('Note', a.note);
     $('#done-title').textContent = fresh ? (a.name ? `Thank you, ${a.name.split(' ')[0]}!` : 'Thank you!') : 'Your reply';
@@ -318,7 +315,6 @@
       if (r) r.checked = true;
       if (x.answer !== 'no' && x.people) d.querySelector('input[type=number]').value = String(x.people);
     }
-    form.share.checked = !!(a.room && a.room.share);
     if (a.arrive_on) form.arrive_on.value = a.arrive_on;
     if (a.leave_on) form.leave_on.value = a.leave_on;
     if (a.note) form.note.value = a.note;
@@ -485,7 +481,7 @@
     let room;
     if (askRoom) {
       const nights = nightsNow();
-      room = { need: nights.length ? 'yes' : 'no', nights, share: nights.length > 0 && !$('#share-wrap').hidden && form.share.checked };
+      room = { need: nights.length ? 'yes' : 'no', nights };
     }
     if (!form.name.value.trim()) return fail($('#name-row'), form.name, 'Please tell us your name.');
     const arrive = askRoom ? '' : form.arrive_on.value, leave = askRoom ? '' : form.leave_on.value;
