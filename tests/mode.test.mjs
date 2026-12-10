@@ -40,3 +40,8 @@ test('Hindi times follow the card: part of day, then "बजे से"', () => 
 test('every English string has a Hindi draft', () => {
   assert.deepEqual(Object.keys(STRINGS.hi).sort(), Object.keys(STRINGS.en).sort());
 });
+test('Hindi names cover the planner keys still in use (mehndi, sagai, shaadi) and parts of the day', () => {
+  for (const k of ['tilak', 'sangeet', 'haldi', 'baraat', 'jaymala', 'mehndi', 'sagai', 'shaadi']) assert.ok(STRINGS.fn[k], k);
+  assert.equal(STRINGS.part.Daytime, 'दिन में');
+  assert.ok(STRINGS.part.Evening);
+});

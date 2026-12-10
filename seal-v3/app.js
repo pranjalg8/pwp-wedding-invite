@@ -110,7 +110,7 @@
   const programme = $('#programme');
   // "11:00 am" alone means it starts then; "11:00 am to 1:00 pm" is a range.
   const timeLabel = (f) =>
-    lang === 'hi' ? hiTime(f.start) || f.part : f.time ? (/ to /.test(f.time) ? f.time : `From ${f.time}`) : f.part;
+    lang === 'hi' ? hiTime(f.start) || STRINGS.part[f.part] || f.part : f.time ? (/ to /.test(f.time) ? f.time : `From ${f.time}`) : f.part;
   const fnName = (f) => (lang === 'hi' && STRINGS.fn[f.key]) || f.name;
   const locale = () => (lang === 'hi' ? 'hi-IN' : 'en-GB');
   const dayParts = (date) => {

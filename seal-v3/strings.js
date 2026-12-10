@@ -21,7 +21,11 @@
       date2: '14 – 15 फ़रवरी 2027', date1: 'सोमवार, 15 फ़रवरी 2027',
     },
     // Function names by planner key, from the card.
-    fn: { tilak: 'तिलक', sangeet: 'रिंग सेरेमनी एवं संगीत', haldi: 'हल्दी', baraat: 'बारात', jaymala: 'जयमाला' },
+    fn: { tilak: 'तिलक', sangeet: 'रिंग सेरेमनी एवं संगीत', haldi: 'हल्दी', baraat: 'बारात', jaymala: 'जयमाला',
+      // older planner rows, until Functions match the R-24 card
+      mehndi: 'मेहंदी', sagai: 'सगाई', shaadi: 'बारात एवं जयमाला' },
+    // When the planner hides the time, the page shows the part of the day.
+    part: { Daytime: 'दिन में', Evening: 'सायंकाल', 'Evening until late': 'सायंकाल से देर रात तक', Morning: 'प्रातः' },
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = { STRINGS };
   else root.STRINGS = STRINGS;
