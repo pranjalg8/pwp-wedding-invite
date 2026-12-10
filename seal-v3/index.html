@@ -17,8 +17,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8D%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="../art/cover-800.jpg" imagesrcset="../art/cover-800.jpg 800w, ../art/cover-1400.jpg 1400w" imagesizes="(min-width: 900px) 46vw, 100vw" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="../art/r24-cover-800.jpg" imagesrcset="../art/r24-cover-800.jpg 800w, ../art/r24-cover-1400.jpg 1400w" imagesizes="(min-width: 900px) 46vw, 100vw" />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="seal.css" />
   <!-- The sealed envelope shows once per device. Without storage (or without script) the page opens straight away. -->
@@ -31,7 +31,7 @@
     <div class="env">
       <div class="env-back"></div>
       <!-- Papa's card (R20) waits inside and rises out as the flap opens; it becomes the cover of the page. -->
-      <div class="env-slot"><img class="env-card" src="../art/cover-800.jpg" width="800" height="1131" alt="" decoding="async" /></div>
+      <div class="env-slot"><img class="env-card" src="../art/r24-cover-800.jpg" width="800" height="1131" alt="" decoding="async" /></div>
       <div class="env-pocket"></div>
       <div class="env-flap"><div class="env-flap-in"></div></div>
       <button class="seal" type="button" aria-label="Open invitation">
@@ -44,7 +44,7 @@
         <span class="seal-mark" translate="no">P<span>&amp;</span>P</span>
       </button>
     </div>
-    <button class="btn btn-solid env-open" type="button">Open invitation</button>
+    <button class="btn btn-solid env-open" type="button" data-t="open_invite">Open invitation</button>
   </div>
   <script>
     (function () {
@@ -77,30 +77,32 @@
       env.querySelector('.env-open').focus({ preventScroll: true, focusVisible: false });
     })();
   </script>
-  <a class="skip" href="#main">Skip to the programme</a>
+  <a class="skip" href="#main" data-t="skip">Skip to the programme</a>
   <header class="nav" id="nav">
     <a class="nav-mark" href="#top" aria-label="Back to top" translate="no">P<span>&amp;</span>P</a>
     <nav aria-label="Sections">
-      <a href="#schedule">Programme</a>
-      <a href="#venue">Venue</a>
-      <a href="#stay" id="nav-stay">Stay</a>
-      <a href="#theme">Dress</a>
+      <a href="#schedule" data-t="nav_programme">Programme</a>
+      <a href="#venue" data-t="nav_venue">Venue</a>
+      <a href="#stay" id="nav-stay" data-t="nav_stay">Stay</a>
+      <a href="#theme" data-t="nav_dress">Dress</a>
     </nav>
-    <a class="nav-rsvp" href="#rsvp">RSVP</a>
+    <a class="nav-rsvp" href="#rsvp" data-t="rsvp">RSVP</a>
   </header>
 
   <div id="top">
-    <!-- The couple's photo in an arch like the card's. Names and date stay on plain paper, never over the photo. -->
+    <!-- Friends: the couple's photo in an arch like the card's; names and date stay on plain paper, never over the photo.
+         Elders (roka photo or none): the R-24 card itself, the names set in the empty arch window as on the printed card. -->
     <section class="hero hero-us" aria-label="Pranjal and Paridhi are getting married">
+      <img class="card-art" data-src="../art/r24-hero-800.jpg" data-srcset="../art/r24-hero-800.jpg 800w, ../art/r24-hero-1200.jpg 1200w" sizes="(min-width: 560px) 520px, 100vw" width="800" height="1079" alt="" />
       <div class="us-head">
         <p class="gan" lang="sa" translate="no">॥ श्री गणेशाय नमः ॥</p>
         <h1 translate="no">Pranjal <span>&amp;</span> Paridhi</h1>
-        <p class="hero-date" id="hero-date">14 – 15 February 2027</p>
+        <p class="hero-date" id="hero-date" data-t="date2">14 – 15 February 2027</p>
       </div>
       <div class="us-frame couple"><img class="us-main" data-src="us-main-800.jpg" data-srcset="us-main-800.jpg 800w, us-main-1200.jpg 1200w" sizes="(min-width: 900px) 480px, 92vw" width="1200" height="1800" fetchpriority="high" alt="Pranjal and Paridhi holding hands and smiling at each other" /></div>
       <div class="hero-act">
         <p class="hero-place" translate="no">Royal Pepper, Kathuwas</p>
-        <div class="hero-cta"><a class="btn btn-solid" href="#rsvp">RSVP</a></div>
+        <div class="hero-cta"><a class="btn btn-solid" href="#rsvp" data-t="rsvp">RSVP</a></div>
       </div>
     </section>
   </div>
@@ -126,18 +128,18 @@
 
     <section class="section" id="schedule">
       <div class="wrap">
-        <h2 data-rise>The programme</h2>
+        <h2 data-rise data-t="programme">The programme</h2>
         <div class="programme" id="programme"></div>
       </div>
     </section>
 
     <section class="section field" id="venue">
       <div class="wrap">
-        <h2 data-rise>The venue</h2>
+        <h2 data-rise data-t="venue">The venue</h2>
         <div class="venue-text venue-one" data-rise>
           <h3 translate="no">Royal Pepper Hotels &amp; Resorts</h3>
           <p class="address">87 Milestone, Jaipur–Delhi Expressway, Kathuwas, near Rewari, Haryana</p>
-          <a class="btn btn-solid" id="map-main" target="_blank" rel="noopener" href="#">Open in Maps</a>
+          <a class="btn btn-solid" id="map-main" target="_blank" rel="noopener" href="#" data-t="maps">Open in Maps</a>
         </div>
         <!-- Filled by app.js for the households invited to 13 Feb (family) only. -->
         <div class="venue-text venue-one" id="venue-sk" hidden></div>
@@ -146,7 +148,7 @@
 
     <section class="section" id="stay">
       <div class="wrap">
-        <h2 data-rise>Where you'll stay</h2>
+        <h2 data-rise data-t="stay">Where you'll stay</h2>
         <p class="lead" id="stay-line" data-rise>Need a room? Tell us in the RSVP and we'll confirm it.</p>
         <ul class="stay-names" id="stay-grid"></ul>
       </div>
@@ -154,7 +156,7 @@
 
     <section class="section field" id="theme">
       <div class="wrap">
-        <h2 data-rise>What to wear</h2>
+        <h2 data-rise data-t="dress">What to wear</h2>
         <div class="themes" id="themes"></div>
       </div>
     </section>
@@ -169,45 +171,45 @@
       <div class="reply">
         <img class="reply-top" src="../art/arch-top.jpg" width="1200" height="253" loading="lazy" alt="" />
         <div class="reply-body">
-        <h2>RSVP</h2>
-        <p class="lead">Who is coming on each day?</p>
+        <h2 data-t="rsvp">RSVP</h2>
+        <p class="lead" data-t="rsvp_lead">Who is coming on each day?</p>
         <form id="rsvp-form" class="form" novalidate>
           <!-- The code comes from the personal link (or the last one opened on this device); guests never type or see it. -->
           <input type="hidden" name="code" id="code" />
           <label class="field-row" id="name-row">
-            <span>Your name</span>
+            <span data-t="your_name">Your name</span>
             <input name="name" id="name" autocomplete="name" required maxlength="80" spellcheck="false" />
           </label>
 
           <!-- Shown only to households invited to 13 Feb (the planner says which); the legend lists that day's functions. -->
           <fieldset class="day" data-day="2027-02-13" hidden>
-            <legend>Saturday 13 February <small id="legend-13"></small></legend>
+            <legend><span data-t="d13">Saturday 13 February</span> <small id="legend-13"></small></legend>
             <div class="choices" role="radiogroup" aria-label="13 February">
-              <label><input type="radio" name="d13" value="yes" /><span>Joyfully coming</span></label>
-              <label><input type="radio" name="d13" value="maybe" /><span>Not sure yet</span></label>
-              <label><input type="radio" name="d13" value="no" /><span>Can't make it</span></label>
+              <label><input type="radio" name="d13" value="yes" /><span data-t="yes">Joyfully coming</span></label>
+              <label><input type="radio" name="d13" value="maybe" /><span data-t="maybe">Not sure yet</span></label>
+              <label><input type="radio" name="d13" value="no" /><span data-t="no">Can't make it</span></label>
             </div>
-            <label class="count"><span>How many people</span><input type="number" name="n13" min="1" max="20" value="1" inputmode="numeric" /></label>
+            <label class="count"><span data-t="how_many">How many people</span><input type="number" name="n13" min="1" max="20" value="1" inputmode="numeric" /></label>
           </fieldset>
 
           <fieldset class="day" data-day="2027-02-14">
-            <legend>Sunday 14 February <small>Tilak, Mehndi, Sagai and Sangeet</small></legend>
+            <legend><span data-t="d14">Sunday 14 February</span> <small data-t="fn14">Tilak, Ring ceremony and Sangeet</small></legend>
             <div class="choices" role="radiogroup" aria-label="14 February">
-              <label><input type="radio" name="d14" value="yes" /><span>Joyfully coming</span></label>
-              <label><input type="radio" name="d14" value="maybe" /><span>Not sure yet</span></label>
-              <label><input type="radio" name="d14" value="no" /><span>Can't make it</span></label>
+              <label><input type="radio" name="d14" value="yes" /><span data-t="yes">Joyfully coming</span></label>
+              <label><input type="radio" name="d14" value="maybe" /><span data-t="maybe">Not sure yet</span></label>
+              <label><input type="radio" name="d14" value="no" /><span data-t="no">Can't make it</span></label>
             </div>
-            <label class="count"><span>How many people</span><input type="number" name="n14" min="1" max="20" value="1" inputmode="numeric" /></label>
+            <label class="count"><span data-t="how_many">How many people</span><input type="number" name="n14" min="1" max="20" value="1" inputmode="numeric" /></label>
           </fieldset>
 
           <fieldset class="day" data-day="2027-02-15">
-            <legend>Monday 15 February <small id="legend-15">Haldi, Baraat, Varmala and Mandap</small></legend>
+            <legend><span data-t="d15">Monday 15 February</span> <small id="legend-15" data-t="fn15">Haldi, Baraat and Jaymala</small></legend>
             <div class="choices" role="radiogroup" aria-label="15 February">
-              <label><input type="radio" name="d15" value="yes" /><span>Joyfully coming</span></label>
-              <label><input type="radio" name="d15" value="maybe" /><span>Not sure yet</span></label>
-              <label><input type="radio" name="d15" value="no" /><span>Can't make it</span></label>
+              <label><input type="radio" name="d15" value="yes" /><span data-t="yes">Joyfully coming</span></label>
+              <label><input type="radio" name="d15" value="maybe" /><span data-t="maybe">Not sure yet</span></label>
+              <label><input type="radio" name="d15" value="no" /><span data-t="no">Can't make it</span></label>
             </div>
-            <label class="count"><span>How many people</span><input type="number" name="n15" min="1" max="20" value="1" inputmode="numeric" /></label>
+            <label class="count"><span data-t="how_many">How many people</span><input type="number" name="n15" min="1" max="20" value="1" inputmode="numeric" /></label>
           </fieldset>
 
           <fieldset class="day room" id="room" hidden>
@@ -245,11 +247,11 @@
             </label>
           </div>
           <details class="more">
-            <summary>Anything else?</summary>
-            <label class="field-row"><span>Food, travel or anything we should know (optional)</span><textarea name="note" rows="3" maxlength="300"></textarea></label>
+            <summary data-t="more">Anything else?</summary>
+            <label class="field-row"><span data-t="note">Food, travel or anything we should know (optional)</span><textarea name="note" rows="3" maxlength="300"></textarea></label>
           </details>
           <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label>
-          <button class="btn btn-solid" type="submit" id="rsvp-submit">Send RSVP</button>
+          <button class="btn btn-solid" type="submit" id="rsvp-submit" data-t="send">Send RSVP</button>
           <p class="form-msg" id="rsvp-msg" role="status" aria-live="polite"></p>
         </form>
         </div>
@@ -260,12 +262,14 @@
 
   <footer class="foot">
     <p class="foot-names" translate="no">Pranjal &amp; Paridhi</p>
-    <p id="foot-date">14 – 15 February 2027</p>
+    <p id="foot-date" data-t="date2">14 – 15 February 2027</p>
     <p class="hashtag" translate="no">#TwoPsInaPod</p>
     <img class="foot-art" src="../art/peacocks.jpg" width="1200" height="506" loading="lazy" alt="Two peacocks beside a lotus pond, from the wedding card" />
   </footer>
 
   <script src="../config.js"></script>
+  <script src="mode.js"></script>
+  <script src="strings.js"></script>
   <script src="app.js"></script>
   <script src="seal.js"></script>
 </body>

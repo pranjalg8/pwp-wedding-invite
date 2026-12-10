@@ -19,6 +19,8 @@ window.INVITE = {
     sai: { name: 'Hotel Sai, Bawal', query: 'Hotel Sai IMT Bawal', maps: 'https://www.google.com/maps?cid=5366357532548066939', embed: '' },
   },
 
+  // The built-in copy of the schedule: the R-24 card's times (Papa, 9 Dec 2026). The 14 Feb Tilak time is open until
+  // Papa decides; change it here and in the planner's Functions.
   // The built-in copy of the schedule. The live one comes from the planner (scheduleEndpoint below), where times are
   // added under Functions and shown here once "Show the time on the invite" is on.
   days: [
@@ -26,18 +28,17 @@ window.INVITE = {
       date: '2027-02-14',
       label: 'Sunday 14 February',
       functions: [
-        { key: 'mehndi', name: 'Mehndi', part: 'Daytime', time: '11:30 am to 2:30 pm', start: '11:30', end: '14:30', venue: 'main', blurb: 'An afternoon of henna, music and family.', dress: 'Festive Indian wear' },
-        { key: 'tilak', name: 'Tilak', part: 'Daytime', time: '2:00 pm to 4:00 pm', start: '14:00', end: '16:00', venue: 'main', blurb: 'A traditional ceremony that begins the celebrations.', dress: 'Festive Indian wear' },
-        { key: 'sangeet', name: 'Sangeet', part: 'Evening', time: '6:30 pm to 10:30 pm', start: '18:30', end: '22:30', venue: 'main', blurb: 'An evening of performances, music and dancing.', dress: 'Glitz & Glamour: indo-western, bling' },
-        { key: 'sagai', name: 'Sagai', part: 'Evening', time: '7:00 pm to 8:00 pm', start: '19:00', end: '20:00', venue: 'main', blurb: 'The ring ceremony, with a few games between the two families.', dress: 'Festive Indian wear' },
+        { key: 'tilak', name: 'Tilak', part: 'Daytime', time: '12:00 noon', start: '12:00', venue: 'main', blurb: 'A traditional ceremony that begins the celebrations.', dress: 'Festive Indian wear' },
+        { key: 'sangeet', name: 'Ring ceremony & Sangeet', part: 'Evening', time: '5:00 pm', start: '17:00', venue: 'main', blurb: 'The ring ceremony, then an evening of performances, music and dancing.', dress: 'Glitz & Glamour: indo-western, bling' },
       ],
     },
     {
       date: '2027-02-15',
       label: 'Monday 15 February',
       functions: [
-        { key: 'haldi', name: 'Haldi', part: 'Daytime', time: '11:30 am to 1:30 pm', start: '11:30', end: '13:30', venue: 'main', blurb: 'The haldi ceremony, in yellow and marigold.', dress: 'Yellow & marigold' },
-        { key: 'shaadi', name: 'Baraat, Varmala & Mandap', part: 'Evening until late', time: '5:30 pm', start: '17:30', venue: 'main', blurb: 'The baraat arrives, the garlands are exchanged and the wedding rituals take place.', dress: 'Wear whatever you love' },
+        { key: 'haldi', name: 'Haldi', part: 'Daytime', time: '10:00 am', start: '10:00', venue: 'main', blurb: 'The haldi ceremony, in yellow and marigold.', dress: 'Yellow & marigold' },
+        { key: 'baraat', name: 'Baraat', part: 'Evening', time: '5:00 pm', start: '17:00', venue: 'main', blurb: 'The baraat arrives.', dress: 'Wear whatever you love' },
+        { key: 'jaymala', name: 'Jaymala', part: 'Evening', time: '7:00 pm', start: '19:00', venue: 'main', blurb: 'The garlands are exchanged and the wedding rituals follow.', dress: 'Wear whatever you love' },
       ],
     },
   ],

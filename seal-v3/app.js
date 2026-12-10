@@ -9,6 +9,15 @@
     return n;
   };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  // The page's language (mode.js decides it from the planner's answer); STRINGS come from strings.js.
+  let lang = 'en';
+  const T = (k) => (window.STRINGS && STRINGS[lang][k]) || STRINGS.en[k];
+  const applyLang = (l) => {
+    lang = l === 'hi' && window.STRINGS ? 'hi' : 'en';
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach((n) => (n.textContent = T(n.dataset.t)));
+    if (lang === 'hi') renderProgramme(); // only ever called after the page has set up (from the lookup)
+  };
 
   // ---- maps
   const q = (v) => encodeURIComponent(v.query);
@@ -92,7 +101,7 @@
   };
   // With a personal link, the page shows only what that household is invited to. 'wedding' is 15 Feb from the Baraat.
   let kind = null;
-  const shownFns = (day) => (kind === 'wedding' && day.date === '2027-02-15' ? day.functions.filter((f) => f.key === 'shaadi') : day.functions);
+  const shownFns = (day) => (kind === 'wedding' && day.date === '2027-02-15' ? day.functions.filter((f) => f.key !== 'haldi') : day.functions);
   const dayEvents = (day) => shownFns(day).map((f) => ({ ...f, date: day.date }));
   // A function's venue is a key into config.js (the built-in copy) or a venue object from the planner.
   const venueOf = (f) => (typeof f.venue === 'string' ? C.venues[f.venue] : f.venue) || C.venues.main;
@@ -100,13 +109,16 @@
   // ---- programme: every day the household is invited to, laid out like the programme page of the card
   const programme = $('#programme');
   // "11:00 am" alone means it starts then; "11:00 am to 1:00 pm" is a range.
-  const timeLabel = (f) => (f.time ? (/ to /.test(f.time) ? f.time : `From ${f.time}`) : f.part);
+  const timeLabel = (f) =>
+    lang === 'hi' ? hiTime(f.start) || STRINGS.part[f.part] || f.part : f.time ? (/ to /.test(f.time) ? f.time : `From ${f.time}`) : f.part;
+  const fnName = (f) => (lang === 'hi' && STRINGS.fn[f.key]) || f.name;
+  const locale = () => (lang === 'hi' ? 'hi-IN' : 'en-GB');
   const dayParts = (date) => {
     const d = new Date(date + 'T12:00:00+05:30');
     return {
       num: d.getUTCDate(),
-      weekday: d.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'Asia/Kolkata' }),
-      month: d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'Asia/Kolkata' }),
+      weekday: d.toLocaleDateString(locale(), { weekday: 'long', timeZone: 'Asia/Kolkata' }),
+      month: d.toLocaleDateString(locale(), { month: 'short', timeZone: 'Asia/Kolkata' }),
     };
   };
   const renderProgramme = () => {
@@ -119,13 +131,13 @@
       const places = [...new Set(fns.map((f) => venueOf(f).name))];
       const art = el('article', { class: 'pday', 'data-day': day.date, 'data-rise': '', style: `--i:${i}` });
       art.innerHTML = `<div class="pdate"><div class="roundel" aria-hidden="true"><b>${p.num}</b><small>${esc(p.month)}</small></div>
-          <div><h3>${esc(p.weekday)}</h3><p class="pwhere">${places.some((n) => n !== C.venues.main.name && n !== 'Royal Pepper') ? places.map(esc).join(', ') : `${p.num} February 2027`}</p></div></div>
+          <div><h3>${esc(p.weekday)}</h3><p class="pwhere">${places.some((n) => n !== C.venues.main.name && n !== 'Royal Pepper') ? places.map(esc).join(', ') : `${p.num} ${lang === 'hi' ? 'फ़रवरी' : 'February'} 2027`}</p></div></div>
         <div><ol class="pfns">${fns
           .map(
-            (f) => `<li class="pfn"><div class="ptime">${esc(timeLabel(f))}</div><h4>${esc(f.name)}</h4></li>`,
+            (f) => `<li class="pfn"><div class="ptime">${esc(timeLabel(f))}</div><h4>${esc(fnName(f))}</h4></li>`,
           )
           .join('')}</ol>
-        <div class="prow"><button class="link" type="button">Add to calendar</button></div></div>`;
+        <div class="prow"><button class="link" type="button">${esc(T('add_cal'))}</button></div></div>`;
       $('button', art).addEventListener('click', () => download(`wedding-${day.date}.ics`, ics(fns)));
       programme.appendChild(art);
     });
@@ -187,15 +199,15 @@
     renderProgramme();
     renderThemes();
     watch(document.querySelectorAll('#themes [data-rise]'));
-    $('#legend-15').textContent = k === 'wedding' ? 'Baraat, Varmala and Mandap, from 5 pm' : 'Haldi, Baraat, Varmala and Mandap';
+    $('#legend-15').textContent = T(k === 'wedding' ? 'fn15w' : 'fn15');
     // Wedding-only guests are local and drive back: no rooms or stay options are offered to them.
     if (k === 'wedding') {
       $('section#stay').hidden = true;
       $('#nav-stay').hidden = true;
     }
     if (oneDay) {
-      $('#hero-date').textContent = 'Monday, 15 February 2027';
-      $('#foot-date').textContent = '15 February 2027';
+      $('#hero-date').textContent = T('date1');
+      $('#foot-date').textContent = T('date1');
     }
   };
 
@@ -296,15 +308,26 @@
   // show only those days. Replies may still be closed; then the form says so.
   // The couple's photos: not on family links (13 Feb households). With a code they wait for the planner's answer, so a
   // family page neither shows nor downloads them; if the answer does not come, they stay off.
-  const showPhotos = () => {
+  // mode.photos: 'all' (couple photo, story, moments, roka), 'roka' (the roka photo only) or 'none'.
+  const showPhotos = (which = 'all') => {
+    // Anyone shown no couple photo up top opens on the card's painting instead (see .card in seal.css).
+    if (which !== 'all') {
+      const art = $('.card-art');
+      document.documentElement.classList.add('card');
+      art.srcset = art.dataset.srcset;
+      art.src = art.dataset.src;
+    }
+    if (which === 'none') return;
     document.documentElement.classList.add('photos');
+    if (which === 'roka') document.documentElement.classList.add('photos-roka');
     document.querySelectorAll('[data-src], [data-srcset]').forEach((n) => {
-      if (n.closest('.moments')) return; // seal.js loads these when they come near
+      if (n.closest('.moments') || n.classList.contains('card-art')) return; // seal.js loads moments when they come near
+      if (which === 'roka' && !n.closest('.us-second-wrap')) return;
       if (n.dataset.srcset) n.srcset = n.dataset.srcset;
       if (n.dataset.src) n.src = n.dataset.src;
     });
   };
-  if (!code) showPhotos();
+  if (!code) showPhotos(pageMode(null).photos);
 
   const lookup = async (c) => {
     if (!C.rsvpEndpoint || !c) return;
@@ -312,6 +335,8 @@
       const r = await fetch(C.rsvpEndpoint + '?code=' + encodeURIComponent(c.toUpperCase()));
       const j = await r.json().catch(() => ({}));
       if (!r.ok) return say(j.error || 'We could not check your link just now.', 'err');
+      const mode = pageMode(j);
+      applyLang(mode.lang);
       if (!j.open) return say(NOT_FOUND, 'err');
       if (!j.days.length) return say('We could not find your invitation days. Please tell a family member.', 'err');
       // Start from the whole household, so nobody is left out by accident. They can lower the number.
@@ -320,7 +345,7 @@
       const invited = askRoom ? j.days.filter((d) => d !== '2027-02-13') : j.days;
       const family = invited.includes('2027-02-13');
       showStay(family, askRoom);
-      if (!family) showPhotos();
+      showPhotos(mode.photos);
       if (Array.isArray(j.nights)) roomNights = j.nights;
       // Days off the printed cards (13 Feb at Shri Kanth) come only to households invited to them, with their functions.
       let added = false;
