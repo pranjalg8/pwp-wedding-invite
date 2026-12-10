@@ -178,3 +178,10 @@ body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 /* the couple's photos, off until app.js says this link shows them */
 html:not(.photos) .couple { display: none; }
 @media (min-width: 900px) { html:not(.photos) .hero-us { grid-template: auto auto / 1fr; min-height: 0; padding-top: 140px; } html:not(.photos) .us-head { align-self: end; } }
+
+/* roka-only links (elders): just the roka photo, no couple photo, story or moments */
+html.photos-roka .us-frame, html.photos-roka #story { display: none; }
+@media (min-width: 900px) { html.photos-roka .hero-us { grid-template: auto auto / 1fr; min-height: 0; padding-top: 140px; } html.photos-roka .us-head { align-self: end; } }
+/* Hindi pages */
+html[lang="hi"] body { font-family: 'Tiro Devanagari Hindi', 'Cormorant Garamond', serif; }
+html[lang="hi"] h2, html[lang="hi"] h3, html[lang="hi"] h4, html[lang="hi"] .nav a, html[lang="hi"] .btn { font-family: 'Tiro Devanagari Hindi', serif; letter-spacing: 0; text-transform: none; }
