@@ -53,3 +53,12 @@ test('no moments section on any invite page', () => {
   assert.doesNotMatch(both, /moments|id="photos"|seal\.js/i);
   assert.ok(!existsSync(new URL('../seal-v3/seal.js', import.meta.url)));
 });
+
+test('dress: only the Haldi shows colours; the Sangeet and the wedding have none', async () => {
+  globalThis.window = {};
+  await import('../config.js');
+  const by = Object.fromEntries(window.INVITE.themes.map((t) => [t.name, t.colours]));
+  assert.deepEqual(by.Sangeet, []);
+  assert.deepEqual(by['The wedding'], []);
+  assert.ok(by.Haldi.includes('#fff44f') && !by.Haldi.includes('#c96f0a'));
+});

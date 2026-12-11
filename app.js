@@ -149,7 +149,7 @@
     ($('#themes').innerHTML = C.themes
       .filter((t) => !((kind === 'day2' || kind === 'wedding') && t.name === 'Sangeet') && !(kind === 'wedding' && t.name === 'Haldi'))
       .map(
-      (t, i) => `<article class="theme"><div class="swatches" aria-hidden="true">${t.colours.map((c) => `<i style="background:${c}"></i>`).join('')}</div>
+      (t, i) => `<article class="theme${t.colours && t.colours.length ? '' : ' plain'}">${t.colours && t.colours.length ? `<div class="swatches" aria-hidden="true">${t.colours.map((c) => `<i style="background:${c}"></i>`).join('')}</div>` : ''}
       <div><h3>${esc(t.name)}: ${esc(t.mood)}</h3><p class="when">${esc(t.when)}</p><p>${esc(t.text)}</p></div></article>`,
     )
     .join(''));
