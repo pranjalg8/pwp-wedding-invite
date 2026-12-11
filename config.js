@@ -45,9 +45,9 @@ window.INVITE = {
 
 
   themes: [
-    { name: 'Haldi', when: '15 February, daytime', mood: 'Yellow & marigold', colours: ['#fff3b0', '#ffd84d', '#f6b73c', '#e8921a', '#c96f0a'], text: 'Do join us in shades of yellow: turmeric, mustard, lemon and marigold.' },
-    { name: 'Sangeet', when: '14 February, evening', mood: 'Glitz & Glamour', colours: ['#1b1b1f', '#c9a24b', '#7a1f2e', '#e8d8b5', '#b8b8c2'], text: 'Indo-western with plenty of bling. Sequins, sparkle, and a dancing-ready outfit.' },
-    { name: 'The wedding', when: '15 February, evening', mood: 'Wear what you love', colours: ['#7a1f2e', '#f3e7d3', '#c9a24b', '#fffaf2', '#a62e4d'], text: 'No dress code. The couple will be in deep red and ivory, so you are welcome to match or contrast.' },
+    { name: 'Haldi', when: '15 February, daytime', mood: 'Yellow & marigold', colours: ['#fff3b0', '#fff44f', '#ffd84d', '#f6b73c', '#e8921a'], text: 'Do join us in shades of yellow: turmeric, mustard, lemon and marigold.' },
+    { name: 'Sangeet', when: '14 February, evening', mood: 'Glitz & Glamour', colours: [], text: 'Indo-western with plenty of bling. Sequins, sparkle, and a dancing-ready outfit.' },
+    { name: 'The wedding', when: '15 February, evening', mood: 'Wear what you love', colours: [], text: 'No dress code. The couple will be in deep red and ivory, so you are welcome to match or contrast.' },
   ],
 
   // Where the reply form sends answers. Replies are only accepted while they are switched open in the planner

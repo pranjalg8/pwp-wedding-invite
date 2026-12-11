@@ -149,7 +149,7 @@
     ($('#themes').innerHTML = C.themes
       .filter((t) => !((kind === 'day2' || kind === 'wedding') && t.name === 'Sangeet') && !(kind === 'wedding' && t.name === 'Haldi'))
       .map(
-      (t, i) => `<article class="theme"><div class="swatches" aria-hidden="true">${t.colours.map((c) => `<i style="background:${c}"></i>`).join('')}</div>
+      (t, i) => `<article class="theme${t.colours && t.colours.length ? '' : ' plain'}">${t.colours && t.colours.length ? `<div class="swatches" aria-hidden="true">${t.colours.map((c) => `<i style="background:${c}"></i>`).join('')}</div>` : ''}
       <div><h3>${esc(t.name)}: ${esc(t.mood)}</h3><p class="when">${esc(t.when)}</p><p>${esc(t.text)}</p></div></article>`,
     )
     .join(''));
@@ -173,22 +173,6 @@
       tick();
     }
   };
-
-  // ---- gallery (photos/manifest.json: { "photos": [{ "src": "photos/one.jpg", "alt": "…" }] })
-  const gal = $('#gallery');
-  // The section stays hidden until there are photos to show.
-  fetch('photos/manifest.json')
-    .then((r) => r.json())
-    .then((m) => {
-      if (!m.photos || !m.photos.length) return;
-      // width and height reserve the space (4:5, as the frames are cropped) so the page does not jump as photos load.
-      gal.innerHTML = m.photos
-        .map((p) => `<figure><img loading="lazy" decoding="async" width="${+p.width || 800}" height="${+p.height || 1000}" src="${esc(p.src)}" alt="${esc(p.alt || 'Pranjal and Paridhi')}" /></figure>`)
-        .join('');
-      $('#photos').hidden = false;
-      $('#nav-photos').hidden = false;
-    })
-    .catch(() => {});
 
   // ---- rsvp
   const form = $('#rsvp-form');

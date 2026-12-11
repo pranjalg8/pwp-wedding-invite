@@ -75,26 +75,15 @@
   .us-frame { grid-area: 1 / 2 / 3 / 3; width: min(42vw, 480px, calc((100svh - 124px) * 2 / 3)); }
 }
 
-/* ---- story strip and moments: framed prints side by side, never overlapping */
+/* ---- story strip: framed prints side by side, never overlapping */
 .story h2 { text-align: center; font: italic 700 clamp(36px, 7vw, 52px)/1.1 var(--serif); } /* in the script face its I reads as a J */
 .polaroids { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 14px; }
 .polaroids li { background: #fff; padding: 8px 8px 30px; border: 1px solid #ead9c8; border-radius: 3px; }
 .polaroids img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 40%; }
 .polaroids li:nth-child(odd) { rotate: -1.2deg; }
 .polaroids li:nth-child(even) { rotate: 1.2deg; }
-.moments-title { text-align: center; margin: 64px 16px 20px; }
-.moments { list-style: none; margin: 0; padding: 4px 16px 18px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 16px; overscroll-behavior-x: contain; }
-.moments li { flex: none; scroll-snap-align: start; }
-.moments a { display: block; border-radius: 10px; overflow: hidden; background: var(--field); }
-.moments img { display: block; height: clamp(260px, 42vw, 380px); width: auto; }
-.moments a:focus-visible, .moments:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
-.viewing body { overflow: hidden; }
-.photo-view { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: var(--ink); }
-.photo-view[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 14px; }
-.photo-view img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; align-self: center; }
 @media (min-width: 900px) {
   .polaroids { grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .moments { padding-inline: max(16px, calc((100vw - 1068px) / 2)); }
 }
 
 /* ==== phone first (this page only): everything reads at 16px or more, taps at 44px or more, at 320px wide and up */
@@ -110,7 +99,6 @@ body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 .us-main { background: var(--field); }
 /* a tiny preview shows until the photo arrives */
 .us-second { background: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAYABIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDJkvLg7vKJbapY4GcAVjX11NKx87I2gcA8HPNdlplldaDd3dxdjcjw7EaE55984rB1JI5Z4luGLBh9Dniue6TsdUabcXPsYG/2X/vqirrW+nqxAfgHHQUVdkRzPuekyzLJatbXBOxhgOByv+NV7PQYDL51wY50IO0Dkc4oopWu7gptRcVsx58NaRk/6En6/wCNFFFMzP/Z) center / cover; }
-.moments img { height: min(clamp(300px, 96vw, 400px), 78svh); }
 
 @media (max-width: 699px) {
   /* the sections as a bar at the thumb, all in view */
@@ -174,7 +162,7 @@ body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 html:not(.photos) .couple { display: none; }
 @media (min-width: 900px) { html:not(.photos) .hero-us { grid-template: auto auto / 1fr; min-height: 0; padding-top: 140px; } html:not(.photos) .us-head { align-self: end; } }
 
-/* roka-only links (elders): just the roka photo, no couple photo, story or moments */
+/* roka-only links (elders): just the roka photo, no couple photo or story */
 html.photos-roka .us-frame, html.photos-roka #story { display: none; }
 @media (min-width: 900px) { html.photos-roka .hero-us { grid-template: auto auto / 1fr; min-height: 0; padding-top: 140px; } html.photos-roka .us-head { align-self: end; } }
 /* Hindi pages */

@@ -160,17 +160,13 @@ main:focus { outline: none; }
 /* dress: the shades as colour circles, as Paridhi suggested */
 .themes { display: grid; gap: 44px; max-width: 860px; margin: 0 auto; }
 .theme { display: grid; gap: 16px 32px; grid-template-columns: 1fr; align-items: center; }
-@media (min-width: 700px) { .theme { grid-template-columns: 250px 1fr; } }
+@media (min-width: 700px) { .theme { grid-template-columns: 250px 1fr; } .theme.plain { grid-template-columns: 1fr; } }
 .swatches { display: flex; }
 .swatches i { width: 56px; height: 56px; border-radius: 50%; margin-right: -10px; border: 3px solid var(--field); }
 .theme h3 { color: var(--acc); }
 .theme .when { font: 600 var(--t-label)/1.4 var(--caps); letter-spacing: 0.06em; color: var(--soft); margin: 4px 0 8px; }
 .theme p { margin: 0; }
 
-/* gallery */
-.gallery { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
-.gallery figure { margin: 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; background: var(--field); }
-.gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* RSVP: an inside page of the card, the arch at the top and the lotus pond at the foot */
 #rsvp { padding: 88px 16px; background: var(--field); }
