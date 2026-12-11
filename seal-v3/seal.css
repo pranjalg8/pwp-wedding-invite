@@ -136,7 +136,6 @@ body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
   .choices:not(.two-up) { grid-template-columns: 1fr; }
   .facts li { grid-template-columns: 1fr; gap: 0; }
   .pday { padding-inline: 18px; }
-  .stay { column-gap: 14px; }
 }
 /* a phone on its side */
 @media (orientation: landscape) and (max-height: 500px) {
@@ -163,10 +162,6 @@ body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 .venue-one { max-width: 560px; margin: 36px auto 0; text-align: center; }
 .venue-one + .venue-one { margin-top: 20px; }
 .sk-when { color: var(--soft); font-style: italic; }
-#stay .lead { margin-bottom: 0; }
-.stay-names { list-style: none; max-width: 520px; margin: 24px auto 0; padding: 0; display: grid; gap: 4px; }
-.stay-names li { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 700; }
-.stay-names:empty { display: none; }
 .themes { margin-top: 40px; gap: 32px; }
 .theme { gap: 8px 32px; }
 .more summary { min-height: 48px; display: flex; align-items: center; gap: 10px; font: 700 var(--t-body)/1.3 var(--serif); color: var(--acc); cursor: pointer; list-style: none; }
@@ -183,6 +178,9 @@ html:not(.photos) .couple { display: none; }
 html.photos-roka .us-frame, html.photos-roka #story { display: none; }
 @media (min-width: 900px) { html.photos-roka .hero-us { grid-template: auto auto / 1fr; min-height: 0; padding-top: 140px; } html.photos-roka .us-head { align-self: end; } }
 /* Hindi pages */
+/* the couple's names on a Hindi page, in Amita as on Papa's card (प्रांजल संग परिधि) */
+.names-hi, html[lang="hi"] .hero-us h1.names-hi { font-family: 'Amita', 'Tiro Devanagari Hindi', serif; font-weight: 700; letter-spacing: 0; }
+.names-hi span { font-weight: 400; }
 html[lang="hi"] body { font-family: 'Tiro Devanagari Hindi', 'Cormorant Garamond', serif; }
 html[lang="hi"] h2, html[lang="hi"] h3, html[lang="hi"] h4, html[lang="hi"] .nav a, html[lang="hi"] .btn { font-family: 'Tiro Devanagari Hindi', serif; letter-spacing: 0; text-transform: none; }
 

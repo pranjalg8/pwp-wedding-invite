@@ -210,7 +210,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .nights { display: grid; gap: 8px; margin-top: 14px; }
 .tick { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 8px 14px; border-radius: 12px; background: #fff; font: 700 var(--t-small)/1.3 var(--serif); cursor: pointer; }
 .tick input { width: 22px; height: 22px; accent-color: var(--acc); flex: none; }
-.tick[hidden], .nights[hidden], .room[hidden], .two[hidden], .day[hidden], section[hidden] { display: none; }
+.tick[hidden], .nights[hidden], .room[hidden], .two[hidden], .day[hidden], section[hidden], .form[hidden], .lead[hidden] { display: none; }
 .form > .btn { justify-self: center; min-width: 220px; }
 .form-msg { min-height: 26px; margin: 0; font-weight: 700; text-align: center; }
 .form-msg.ok { color: #2d6a46; }

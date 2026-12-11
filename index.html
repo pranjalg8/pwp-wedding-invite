@@ -136,6 +136,8 @@
         <div class="reply-body">
         <h2>RSVP</h2>
         <p class="lead" id="rsvp-lead">Kindly let us know who's coming on each day.</p>
+        <!-- Shown in place of the form when the page has no personal link: the form cannot be sent without one. -->
+        <p class="lead" id="rsvp-nolink" hidden>Kindly reply from the personal link we sent you. It already knows who you are.</p>
         <form id="rsvp-form" class="form" novalidate>
           <!-- The code comes from the personal link (or the last one opened on this device); guests never type or see it. -->
           <input type="hidden" name="code" id="code" />
