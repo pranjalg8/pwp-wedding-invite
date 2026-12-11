@@ -62,3 +62,16 @@ test('dress: only the Haldi shows colours; the Sangeet and the wedding have none
   assert.deepEqual(by['The wedding'], []);
   assert.ok(by.Haldi.includes('#fff44f') && !by.Haldi.includes('#c96f0a'));
 });
+
+test('a Hindi / English switch sits at the top and remembers the pick', () => {
+  const nav = html.slice(html.indexOf('<header class="nav"'), html.indexOf('</header>'));
+  assert.match(nav, /<button class="nav-lang" type="button" id="lang-switch"[^>]*hidden>/);
+  assert.match(app, /\$\('#lang-switch'\)\.addEventListener\('click'/);
+  assert.match(app, /localStorage\.setItem\(LANG_KEY, next\)/);
+  // the guest's own pick wins over the language the link was made in
+  assert.match(app, /applyLang\(chosenLang\(\) \|\| mode\.lang\)/);
+  // switching back to English redraws the programme and dress too
+  assert.doesNotMatch(app, /if \(lang === 'hi'\) \{\s*renderProgramme/);
+  const css = readFileSync(new URL('../seal-v3/seal.css', import.meta.url), 'utf8');
+  assert.match(css, /\.nav-lang\[hidden\] \{ display: none; \}/);
+});
