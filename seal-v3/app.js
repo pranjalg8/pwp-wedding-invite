@@ -12,7 +12,9 @@
   // The page's language (mode.js decides it from the planner's answer); STRINGS come from strings.js.
   let lang = 'en';
   const T = (k) => (window.STRINGS && STRINGS[lang][k]) || STRINGS.en[k];
+  let ready = false; // set once the programme, themes and venue exist, so a switch can redraw them
   const applyLang = (l) => {
+    const was = lang;
     lang = l === 'hi' && window.STRINGS ? 'hi' : 'en';
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-t]').forEach((n) => (n.textContent = T(n.dataset.t)));
@@ -21,12 +23,26 @@
       n.innerHTML = lang === 'hi' ? 'प्रांजल <span>संग</span> परिधि' : 'Pranjal <span>&amp;</span> Paridhi';
       n.classList.toggle('names-hi', lang === 'hi');
     });
-    // only ever called after the page has set up (from the lookup), so these exist
-    if (lang === 'hi') {
-      renderProgramme();
-      renderThemes();
-      if (!$('#venue-sk').hidden) showVenueSk();
+    // The switch at the top offers the other language, named in that language.
+    const sw = $('#lang-switch');
+    if (sw) {
+      sw.hidden = !window.STRINGS;
+      sw.textContent = lang === 'hi' ? 'English' : 'हिंदी';
+      sw.lang = lang === 'hi' ? 'en' : 'hi';
+      sw.setAttribute('aria-label', lang === 'hi' ? 'Read in English' : 'हिंदी में पढ़ें');
     }
+    if (!ready || (lang === was && lang !== 'hi')) return;
+    renderProgramme();
+    renderThemes();
+    watch(document.querySelectorAll('#themes [data-rise]'));
+    if (!$('#venue-sk').hidden) showVenueSk();
+    // Days off the printed cards (13 Feb) name their functions in the legend of their RSVP row.
+    C.days
+      .filter((d) => d.extra)
+      .forEach((d) => {
+        const legend = $('#legend-' + Number(d.date.slice(8)));
+        if (legend) legend.textContent = d.functions.map(fnName).join(lang === 'hi' ? ' एवं ' : ', ');
+      });
   };
 
   // ---- maps
@@ -209,10 +225,16 @@
     renderProgramme();
     renderThemes();
     watch(document.querySelectorAll('#themes [data-rise]'));
-    $('#legend-15').textContent = T(k === 'wedding' ? 'fn15w' : 'fn15');
+    // data-t too, so switching language keeps this household's wording
+    const set = (sel, key) => {
+      const n = $(sel);
+      n.dataset.t = key;
+      n.textContent = T(key);
+    };
+    set('#legend-15', k === 'wedding' ? 'fn15w' : 'fn15');
     if (oneDay) {
-      $('#hero-date').textContent = T('date1');
-      $('#foot-date').textContent = T('date1');
+      set('#hero-date', 'date1');
+      set('#foot-date', 'date1');
     }
   };
 
@@ -339,7 +361,7 @@
       const j = await r.json().catch(() => ({}));
       if (!r.ok) return say(j.error || T('m_check_failed'), 'err');
       const mode = pageMode(j);
-      applyLang(mode.lang);
+      applyLang(chosenLang() || mode.lang);
       if (!j.open) return say(T('m_not_found'), 'err');
       if (!j.days.length) return say(T('m_no_days'), 'err');
       // Start from the whole household, so nobody is left out by accident. They can lower the number.
@@ -378,6 +400,26 @@
       say(T('m_check_later'), '');
     }
   };
+  // ---- language switch: a guest's own pick wins over the language their link was made in, on this device.
+  const LANG_KEY = 'pwp_lang';
+  function chosenLang() {
+    try {
+      const v = localStorage.getItem(LANG_KEY);
+      return v === 'en' || v === 'hi' ? v : '';
+    } catch {
+      return '';
+    }
+  }
+  ready = true;
+  applyLang(chosenLang() || 'en');
+  $('#lang-switch').addEventListener('click', () => {
+    const next = lang === 'hi' ? 'en' : 'hi';
+    try {
+      localStorage.setItem(LANG_KEY, next);
+    } catch {}
+    applyLang(next);
+  });
+
   if (code) lookup(code);
   else if (C.rsvpEndpoint) {
     form.hidden = true;
