@@ -339,9 +339,11 @@
   };
   if (code) lookup(code);
   else reveal();
+  // Without a personal link the form cannot be sent, so it is replaced by one line instead of shown disabled.
   if (!code && C.rsvpEndpoint) {
-    say('Kindly reply from the personal link we sent you.', '');
-    $('#rsvp-submit').disabled = true;
+    form.hidden = true;
+    $('#rsvp-lead').hidden = true;
+    $('#rsvp-nolink').hidden = false;
   }
 
   form.addEventListener('submit', async (e) => {

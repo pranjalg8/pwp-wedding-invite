@@ -17,7 +17,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8D%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Amita:wght@400;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="../art/r24-cover-800.jpg" imagesrcset="../art/r24-cover-800.jpg 800w, ../art/r24-cover-1400.jpg 1400w" imagesizes="(min-width: 900px) 46vw, 100vw" />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="seal.css" />
@@ -83,7 +83,6 @@
     <nav aria-label="Sections">
       <a href="#schedule" data-t="nav_programme">Programme</a>
       <a href="#venue" data-t="nav_venue">Venue</a>
-      <a href="#stay" id="nav-stay" data-t="nav_stay">Stay</a>
       <a href="#theme" data-t="nav_dress">Dress</a>
     </nav>
     <a class="nav-rsvp" href="#rsvp" data-t="rsvp">RSVP</a>
@@ -96,12 +95,12 @@
       <img class="card-art" data-src="../art/r24-hero-800.jpg" data-srcset="../art/r24-hero-800.jpg 800w, ../art/r24-hero-1200.jpg 1200w" sizes="(min-width: 560px) 520px, 100vw" width="800" height="1079" alt="" />
       <div class="us-head">
         <p class="gan" lang="sa" translate="no">॥ श्री गणेशाय नमः ॥</p>
-        <h1 translate="no">Pranjal <span>&amp;</span> Paridhi</h1>
+        <h1 class="names" translate="no">Pranjal <span>&amp;</span> Paridhi</h1>
         <p class="hero-date" id="hero-date" data-t="date2">14 – 15 February 2027</p>
       </div>
       <div class="us-frame couple"><img class="us-main" data-src="us-main-800.jpg" data-srcset="us-main-800.jpg 800w, us-main-1200.jpg 1200w" sizes="(min-width: 900px) 480px, 92vw" width="1200" height="1800" fetchpriority="high" alt="Pranjal and Paridhi holding hands and smiling at each other" /></div>
       <div class="hero-act">
-        <p class="hero-place" translate="no">Royal Pepper, Kathuwas</p>
+        <p class="hero-place" translate="no" data-t="hero_place">Royal Pepper, Kathuwas</p>
         <div class="hero-cta"><a class="btn btn-solid" href="#rsvp" data-t="rsvp">RSVP</a></div>
       </div>
     </section>
@@ -137,20 +136,12 @@
       <div class="wrap">
         <h2 data-rise data-t="venue">The venue</h2>
         <div class="venue-text venue-one" data-rise>
-          <h3 translate="no">Royal Pepper Hotels &amp; Resorts</h3>
-          <p class="address">87 Milestone, Jaipur–Delhi Expressway, Kathuwas, near Rewari, Haryana</p>
+          <h3 translate="no" data-t="rp_name">Royal Pepper Hotels &amp; Resorts</h3>
+          <p class="address" data-t="rp_address">87 Milestone, Jaipur–Delhi Expressway, Kathuwas, near Rewari, Haryana</p>
           <a class="btn btn-solid" id="map-main" target="_blank" rel="noopener" href="#" data-t="maps">Open in Maps</a>
         </div>
         <!-- Filled by app.js for the households invited to 13 Feb (family) only. -->
         <div class="venue-text venue-one" id="venue-sk" hidden></div>
-      </div>
-    </section>
-
-    <section class="section" id="stay">
-      <div class="wrap">
-        <h2 data-rise data-t="stay">Where you'll stay</h2>
-        <p class="lead" id="stay-line" data-rise>Need a room? Tell us in the RSVP and we'll confirm it.</p>
-        <ul class="stay-names" id="stay-grid"></ul>
       </div>
     </section>
 
@@ -172,7 +163,9 @@
         <img class="reply-top" src="../art/arch-top.jpg" width="1200" height="253" loading="lazy" alt="" />
         <div class="reply-body">
         <h2 data-t="rsvp">RSVP</h2>
-        <p class="lead" data-t="rsvp_lead">Who is coming on each day?</p>
+        <p class="lead" id="rsvp-lead" data-t="rsvp_lead">Who is coming on each day?</p>
+        <!-- Shown in place of the form when the page has no personal link: the form cannot be sent without one. -->
+        <p class="lead nolink" id="rsvp-nolink" data-t="no_link" hidden>Please open the personal link we sent you to reply. It already knows who you are.</p>
         <form id="rsvp-form" class="form" novalidate>
           <!-- The code comes from the personal link (or the last one opened on this device); guests never type or see it. -->
           <input type="hidden" name="code" id="code" />
@@ -213,36 +206,36 @@
           </fieldset>
 
           <fieldset class="day room" id="room" hidden>
-            <legend>Staying over? <small>So we can plan rooms near <span translate="no">Royal Pepper</span></small></legend>
+            <legend><span data-t="room_q">Staying over?</span> <small data-t="room_why">So we can plan rooms near Royal Pepper</small></legend>
             <div class="choices two-up" role="radiogroup" aria-label="Do you need a room">
-              <label><input type="radio" name="room" value="yes" /><span>Yes, we need a room</span></label>
-              <label><input type="radio" name="room" value="no" /><span>No, we'll head home</span></label>
+              <label><input type="radio" name="room" value="yes" /><span data-t="room_yes">Yes, we need a room</span></label>
+              <label><input type="radio" name="room" value="no" /><span data-t="room_no">No, we'll head home</span></label>
             </div>
             <div class="nights" id="nights" hidden>
-              <span class="nights-label">Which nights?</span>
-              <label class="tick" data-night="2027-02-14"><input type="checkbox" name="night" value="2027-02-14" /><span>Night of Sunday 14 February</span></label>
-              <label class="tick" data-night="2027-02-15"><input type="checkbox" name="night" value="2027-02-15" /><span>Night of Monday 15 February</span></label>
-              <label class="tick" id="share-wrap" hidden><input type="checkbox" name="share" /><span>Coming alone? I'm happy to share a room with another friend</span></label>
+              <span class="nights-label" data-t="nights_q">Which nights?</span>
+              <label class="tick" data-night="2027-02-14"><input type="checkbox" name="night" value="2027-02-14" /><span data-t="night14">Night of Sunday 14 February</span></label>
+              <label class="tick" data-night="2027-02-15"><input type="checkbox" name="night" value="2027-02-15" /><span data-t="night15">Night of Monday 15 February</span></label>
+              <label class="tick" id="share-wrap" hidden><input type="checkbox" name="share" /><span data-t="share">Coming alone? I'm happy to share a room with another friend</span></label>
             </div>
           </fieldset>
 
           <div class="two" id="stay-dates">
-            <label class="field-row"><span>Arriving (first night you need a room)</span>
+            <label class="field-row"><span data-t="arrive">Arriving (first night you need a room)</span>
               <select name="arrive_on">
-                <option value="">Not staying over</option>
-                <option value="2027-02-12">Fri 12 Feb</option>
-                <option value="2027-02-13">Sat 13 Feb</option>
-                <option value="2027-02-14">Sun 14 Feb</option>
-                <option value="2027-02-15">Mon 15 Feb</option>
+                <option value="" data-t="not_staying">Not staying over</option>
+                <option value="2027-02-12" data-t="o12">Fri 12 Feb</option>
+                <option value="2027-02-13" data-t="o13">Sat 13 Feb</option>
+                <option value="2027-02-14" data-t="o14">Sun 14 Feb</option>
+                <option value="2027-02-15" data-t="o15">Mon 15 Feb</option>
               </select>
             </label>
-            <label class="field-row"><span>Leaving (morning you check out)</span>
+            <label class="field-row"><span data-t="leave">Leaving (morning you check out)</span>
               <select name="leave_on">
-                <option value="">Not staying over</option>
-                <option value="2027-02-14">Sun 14 Feb</option>
-                <option value="2027-02-15">Mon 15 Feb</option>
-                <option value="2027-02-16">Tue 16 Feb</option>
-                <option value="2027-02-17">Wed 17 Feb</option>
+                <option value="" data-t="not_staying">Not staying over</option>
+                <option value="2027-02-14" data-t="o14">Sun 14 Feb</option>
+                <option value="2027-02-15" data-t="o15">Mon 15 Feb</option>
+                <option value="2027-02-16" data-t="o16">Tue 16 Feb</option>
+                <option value="2027-02-17" data-t="o17">Wed 17 Feb</option>
               </select>
             </label>
           </div>
@@ -261,7 +254,7 @@
   </main>
 
   <footer class="foot">
-    <p class="foot-names" translate="no">Pranjal &amp; Paridhi</p>
+    <p class="foot-names names" translate="no">Pranjal &amp; Paridhi</p>
     <p id="foot-date" data-t="date2">14 – 15 February 2027</p>
     <p class="hashtag" translate="no">#TwoPsInaPod</p>
     <img class="foot-art" src="../art/peacocks.jpg" width="1200" height="506" loading="lazy" alt="Two peacocks beside a lotus pond, from the wedding card" />

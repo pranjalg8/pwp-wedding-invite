@@ -16,7 +16,17 @@
     lang = l === 'hi' && window.STRINGS ? 'hi' : 'en';
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-t]').forEach((n) => (n.textContent = T(n.dataset.t)));
-    if (lang === 'hi') renderProgramme(); // only ever called after the page has set up (from the lookup)
+    // The couple's names as Papa's card writes them: "प्रांजल संग परिधि", in Amita (loaded in index.html).
+    document.querySelectorAll('.names').forEach((n) => {
+      n.innerHTML = lang === 'hi' ? 'प्रांजल <span>संग</span> परिधि' : 'Pranjal <span>&amp;</span> Paridhi';
+      n.classList.toggle('names-hi', lang === 'hi');
+    });
+    // only ever called after the page has set up (from the lookup), so these exist
+    if (lang === 'hi') {
+      renderProgramme();
+      renderThemes();
+      if (!$('#venue-sk').hidden) showVenueSk();
+    }
   };
 
   // ---- maps
@@ -105,6 +115,9 @@
   const dayEvents = (day) => shownFns(day).map((f) => ({ ...f, date: day.date }));
   // A function's venue is a key into config.js (the built-in copy) or a venue object from the planner.
   const venueOf = (f) => (typeof f.venue === 'string' ? C.venues[f.venue] : f.venue) || C.venues.main;
+  // A venue's name on a Hindi page (the two the family uses; any other venue keeps its own name).
+  const VENUE_HI = { 'Shri Kanth Hotel': 'sk_name', 'Royal Pepper Hotels & Resorts': 'rp_name', 'Royal Pepper': 'rp_short' };
+  const placeName = (n) => (lang === 'hi' && VENUE_HI[n] ? T(VENUE_HI[n]) : n);
 
   // ---- programme: every day the household is invited to, laid out like the programme page of the card
   const programme = $('#programme');
@@ -131,7 +144,7 @@
       const places = [...new Set(fns.map((f) => venueOf(f).name))];
       const art = el('article', { class: 'pday', 'data-day': day.date, 'data-rise': '', style: `--i:${i}` });
       art.innerHTML = `<div class="pdate"><div class="roundel" aria-hidden="true"><b>${p.num}</b><small>${esc(p.month)}</small></div>
-          <div><h3>${esc(p.weekday)}</h3><p class="pwhere">${places.some((n) => n !== C.venues.main.name && n !== 'Royal Pepper') ? places.map(esc).join(', ') : `${p.num} ${lang === 'hi' ? 'फ़रवरी' : 'February'} 2027`}</p></div></div>
+          <div><h3>${esc(p.weekday)}</h3><p class="pwhere">${places.some((n) => n !== C.venues.main.name && n !== 'Royal Pepper') ? places.map((n) => esc(placeName(n))).join(', ') : `${p.num} ${lang === 'hi' ? 'फ़रवरी' : 'February'} 2027`}</p></div></div>
         <div><ol class="pfns">${fns
           .map(
             (f) => `<li class="pfn"><div class="ptime">${esc(timeLabel(f))}</div><h4>${esc(fnName(f))}</h4></li>`,
@@ -163,30 +176,27 @@
       .catch(() => {});
   }
 
-  // ---- stay: one line, and hotels only where we know which apply. The 13 Feb households (family) see Shri Kanth;
-  // nobody else does, and nobody does without a personal link.
-  const ROOM_ARRANGED = "Your room is arranged; we'll confirm it after your RSVP.";
-  const ROOM_ASK = "Need a room? Tell us in the RSVP and we'll confirm it.";
-  const showStay = (family, askRoom) => {
-    $('#stay-line').textContent = askRoom ? ROOM_ASK : ROOM_ARRANGED;
-    $('#venue-sk').hidden = !family;
-    if (!family) return;
+  // ---- the 13 Feb venue: only the households invited that day (family) see Shri Kanth, and nobody does without a
+  // personal link. There is no Stay section or room facts on the page (Pranjal, 7 Dec): rooms are asked only in the RSVP.
+  const showVenueSk = () => {
     const sk = C.venues.shrikanth;
-    $('#venue-sk').innerHTML = `<h3 translate="no">${esc(sk.name)}</h3><p class="address">NH-48, Shalahwas, near Rewari, Haryana</p>
-      <p class="sk-when">Family functions, 13 February</p>
-      <a class="btn btn-solid" target="_blank" rel="noopener" href="${mapsUrl(sk)}">Open in Maps</a>`;
-    $('#stay-grid').innerHTML = [C.venues.main, sk]
-      .map((v) => `<li><span translate="no">${esc(v.name)}</span><a class="link" target="_blank" rel="noopener" aria-label="Map of ${esc(v.name)}" href="${mapsUrl(v)}">Map</a></li>`)
-      .join('');
+    $('#venue-sk').innerHTML = `<h3 translate="no">${esc(placeName(sk.name))}</h3><p class="address">${esc(T('sk_address'))}</p>
+      <p class="sk-when">${esc(T('sk_when'))}</p>
+      <a class="btn btn-solid" target="_blank" rel="noopener" href="${mapsUrl(sk)}">${esc(T('maps'))}</a>`;
+  };
+  const showFamilyVenue = (family) => {
+    $('#venue-sk').hidden = !family;
+    if (family) showVenueSk();
   };
 
   // ---- themes (a 15 Feb invite skips the Sangeet; wedding only skips the Haldi too)
+  const themeText = (t, field) => (lang === 'hi' && STRINGS.theme && STRINGS.theme[t.name] && STRINGS.theme[t.name][field]) || t[field];
   const renderThemes = () =>
     ($('#themes').innerHTML = C.themes
       .filter((t) => !((kind === 'day2' || kind === 'wedding') && t.name === 'Sangeet') && !(kind === 'wedding' && t.name === 'Haldi'))
       .map(
       (t, i) => `<article class="theme" data-rise style="--i:${i}"><div class="swatches" aria-hidden="true">${t.colours.map((c) => `<i style="background:${c}"></i>`).join('')}</div>
-      <div><h3>${esc(t.name)}</h3><p>${esc(t.mood)}</p></div></article>`,
+      <div><h3>${esc(themeText(t, 'name'))}</h3><p>${esc(themeText(t, 'mood'))}</p></div></article>`,
     )
     .join(''));
   renderThemes();
@@ -200,11 +210,6 @@
     renderThemes();
     watch(document.querySelectorAll('#themes [data-rise]'));
     $('#legend-15').textContent = T(k === 'wedding' ? 'fn15w' : 'fn15');
-    // Wedding-only guests are local and drive back: no rooms or stay options are offered to them.
-    if (k === 'wedding') {
-      $('section#stay').hidden = true;
-      $('#nav-stay').hidden = true;
-    }
     if (oneDay) {
       $('#hero-date').textContent = T('date1');
       $('#foot-date').textContent = T('date1');
@@ -300,9 +305,7 @@
     if (e.target.getAttribute('aria-invalid')) clearErrs();
   });
 
-  if (!C.rsvpEndpoint) say('RSVP opens soon. We will send your personal link when it does.', '');
-
-  const NOT_FOUND = 'We could not open RSVP for this link. Please ask a family member to send your personal link again.';
+  if (!C.rsvpEndpoint) say(T('m_soon'), '');
 
   // With a personal link, ask the planner which days this household is invited to and how many it can bring, and
   // show only those days. Replies may still be closed; then the form says so.
@@ -334,17 +337,17 @@
     try {
       const r = await fetch(C.rsvpEndpoint + '?code=' + encodeURIComponent(c.toUpperCase()));
       const j = await r.json().catch(() => ({}));
-      if (!r.ok) return say(j.error || 'We could not check your link just now.', 'err');
+      if (!r.ok) return say(j.error || T('m_check_failed'), 'err');
       const mode = pageMode(j);
       applyLang(mode.lang);
-      if (!j.open) return say(NOT_FOUND, 'err');
-      if (!j.days.length) return say('We could not find your invitation days. Please tell a family member.', 'err');
+      if (!j.open) return say(T('m_not_found'), 'err');
+      if (!j.days.length) return say(T('m_no_days'), 'err');
       // Start from the whole household, so nobody is left out by accident. They can lower the number.
       askRoom = !!j.room;
       // 13 Feb belongs to the family. The planner gives it to no friend; this keeps it off their links regardless.
       const invited = askRoom ? j.days.filter((d) => d !== '2027-02-13') : j.days;
       const family = invited.includes('2027-02-13');
-      showStay(family, askRoom);
+      showFamilyVenue(family);
       showPhotos(mode.photos);
       if (Array.isArray(j.nights)) roomNights = j.nights;
       // Days off the printed cards (13 Feb at Shri Kanth) come only to households invited to them, with their functions.
@@ -353,7 +356,7 @@
         if (!d || !invited.includes(d.date) || !Array.isArray(d.functions) || !d.functions.length || C.days.some((x) => x.date === d.date)) continue;
         C.days.push({ date: d.date, functions: d.functions, extra: true });
         const legend = $('#legend-' + Number(d.date.slice(8)));
-        if (legend) legend.textContent = d.functions.map((f) => f.name).join(', ');
+        if (legend) legend.textContent = d.functions.map(fnName).join(lang === 'hi' ? ' एवं ' : ', ');
         added = true;
       }
       C.days.sort((a, b) => a.date.localeCompare(b.date));
@@ -372,42 +375,43 @@
       sync();
       say('', '');
     } catch {
-      say('We could not check your link just now. You can still send the form.', '');
+      say(T('m_check_later'), '');
     }
   };
   if (code) lookup(code);
   else if (C.rsvpEndpoint) {
-    say('Please open the personal link we sent you to reply. It already knows who you are.', '');
-    $('#rsvp-submit').disabled = true;
+    form.hidden = true;
+    $('#rsvp-lead').hidden = true;
+    $('#rsvp-nolink').hidden = false;
   }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!C.rsvpEndpoint) return say('RSVP is not open yet. Please check back when we send your personal link.', 'err');
-    if (!form.code.value.trim()) return say('Please open the personal link we sent you to reply.', 'err');
+    if (!C.rsvpEndpoint) return say(T('m_not_open'), 'err');
+    if (!form.code.value.trim()) return say(T('no_link'), 'err');
     clearErrs();
-    if (!form.name.value.trim()) return fail($('#name-row'), form.name, 'Please tell us your name.');
+    if (!form.name.value.trim()) return fail($('#name-row'), form.name, T('e_name'));
     const days = {};
     for (const d of dayFields()) {
       if (d.hidden) continue;
       const v = (d.querySelector('input[type=radio]:checked') || {}).value;
-      if (!v) return fail(d, d.querySelector('input[type=radio]'), 'Please choose an answer for this day.');
+      if (!v) return fail(d, d.querySelector('input[type=radio]'), T('e_answer'));
       const n = d.querySelector('input[type=number]');
       const people = v === 'no' ? 0 : +n.value || 0;
-      if (v !== 'no' && people < 1) return fail(d, n, 'Please tell us how many people are coming.');
+      if (v !== 'no' && people < 1) return fail(d, n, T('e_people'));
       days[d.dataset.day] = { answer: v, people };
     }
     let room;
     if (askRoom && !$('#room').hidden) {
       const need = (form.querySelector('input[name=room]:checked') || {}).value;
-      if (!need) return fail($('#room'), form.querySelector('input[name=room]'), 'Please tell us if you need a room.');
+      if (!need) return fail($('#room'), form.querySelector('input[name=room]'), T('e_room'));
       const nights = [...form.querySelectorAll('.tick[data-night]:not([hidden]) input:checked')].map((i) => i.value);
-      if (need === 'yes' && !nights.length) return fail($('#nights'), form.querySelector('.tick[data-night]:not([hidden]) input'), 'Please pick the nights you need a room.');
+      if (need === 'yes' && !nights.length) return fail($('#nights'), form.querySelector('.tick[data-night]:not([hidden]) input'), T('e_nights'));
       room = { need, nights: need === 'yes' ? nights : [], share: need === 'yes' && !$('#share-wrap').hidden && form.share.checked };
     }
     const arrive = askRoom ? '' : form.arrive_on.value, leave = askRoom ? '' : form.leave_on.value;
-    if ((arrive && !leave) || (!arrive && leave)) return fail($('#stay-dates'), arrive ? form.leave_on : form.arrive_on, 'Please pick both the arriving and the leaving day, or neither.');
-    if (arrive && leave && leave <= arrive) return fail($('#stay-dates'), form.leave_on, 'The leaving day has to be after the arriving day.');
+    if ((arrive && !leave) || (!arrive && leave)) return fail($('#stay-dates'), arrive ? form.leave_on : form.arrive_on, T('e_both_days'));
+    if (arrive && leave && leave <= arrive) return fail($('#stay-dates'), form.leave_on, T('e_leave_after'));
     const body = {
       code: form.code.value.trim().toUpperCase(),
       name: form.name.value.trim(),
@@ -421,15 +425,15 @@
     };
     const btn = $('#rsvp-submit');
     btn.disabled = true;
-    say('Sending…', '');
+    say(T('m_sending'), '');
     try {
       const r = await fetch(C.rsvpEndpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok) return say(j.error || 'Something went wrong. Please try again, or tell a family member.', 'err');
-      if (j.open === false) return say(NOT_FOUND, 'err');
-      say('Thank you! Your RSVP is in. You can send it again to change your answer.', 'ok');
+      if (!r.ok) return say(j.error || T('m_failed'), 'err');
+      if (j.open === false) return say(T('m_not_found'), 'err');
+      say(T('m_thanks'), 'ok');
     } catch {
-      say('We could not send your RSVP. Please check your connection and try again, or tell a family member.', 'err');
+      say(T('m_offline'), 'err');
     } finally {
       btn.disabled = false;
     }

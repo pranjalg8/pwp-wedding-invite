@@ -1,0 +1,49 @@
+// The seal-v3 page's labels and layout, read from the files (no browser needed).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { STRINGS } = require('../seal-v3/strings.js');
+const html = readFileSync(new URL('../seal-v3/index.html', import.meta.url), 'utf8');
+const app = readFileSync(new URL('../seal-v3/app.js', import.meta.url), 'utf8');
+const config = readFileSync(new URL('../config.js', import.meta.url), 'utf8');
+
+test('every English label has a Hindi one, and no Hindi label is left over', () => {
+  assert.deepEqual(Object.keys(STRINGS.hi).sort(), Object.keys(STRINGS.en).sort());
+  for (const [k, v] of Object.entries(STRINGS.hi)) assert.ok(v && v.trim(), `empty Hindi label ${k}`);
+});
+test('every data-t on the page and every T() in app.js has a label', () => {
+  const keys = [...html.matchAll(/data-t="([^"]+)"/g), ...app.matchAll(/\bT\('([^']+)'\)/g)].map((m) => m[1]);
+  assert.ok(keys.length > 40);
+  for (const k of keys) assert.ok(k in STRINGS.en, `missing label ${k}`);
+});
+test('no Stay section or Stay link on the page; the room question stays in the RSVP', () => {
+  assert.doesNotMatch(html, /id="stay"|id="nav-stay"|stay-grid/);
+  assert.match(html, /id="room"/);
+});
+test('a plain link replaces the form with one line', () => {
+  assert.match(html, /id="rsvp-nolink"[^>]*hidden/);
+  assert.match(app, /form\.hidden = true/);
+});
+test('the 13 Feb functions have the card name on Hindi pages', () => {
+  assert.equal(STRINGS.fn.mandap_cheekat, 'मंडपाच्छादन एवं मातृकापूजन');
+});
+test('the village near Shri Kanth is spelled one way', () => {
+  const all = html + app + config + JSON.stringify(STRINGS);
+  assert.doesNotMatch(all, /Shalahwas|Shahlawas/);
+});
+test('Amita, the card names font, is loaded', () => {
+  assert.match(html, /family=Amita/);
+});
+test('a hidden form or line really hides (the grid rule would otherwise win)', () => {
+  const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.match(css, /\.form\[hidden\]/);
+  assert.match(css, /\.lead\[hidden\]/);
+});
+test('the main page also replaces the form on a plain link', () => {
+  const rootHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const rootApp = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  assert.match(rootHtml, /id="rsvp-nolink"[^>]*hidden/);
+  assert.match(rootApp, /form\.hidden = true/);
+});
