@@ -57,4 +57,14 @@ window.INVITE = {
   // The schedule (names, part of the day, times once switched on, venues, dress codes) comes from the planner. The
   // `days` above are the copy shown until it loads, or if it cannot be reached.
   scheduleEndpoint: 'https://qutawbofxpcqxkxrzebv.supabase.co/functions/v1/invite-schedule',
+
+  // "Kindly reply by" under the RSVP heading (after.js), two weeks before 14 Feb. It disappears once the day is over;
+  // the form itself stays open until replies are switched off in the planner. Use the same date in the planner's
+  // reminder wording (web/src/lib/whatsapp.ts, REPLY_BY).
+  replyBy: '2027-01-31',
+
+  // From this moment the page becomes a thank-you page (after.js): the form and countdown go. Preview with ?after=1.
+  thanksFrom: '2027-02-16T12:00:00+05:30',
+  // The shared photo album, once there is one (https only). Empty: no photos button on the thank-you page.
+  thanksAlbum: '',
 };
