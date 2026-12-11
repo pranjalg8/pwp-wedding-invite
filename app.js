@@ -174,22 +174,6 @@
     }
   };
 
-  // ---- gallery (photos/manifest.json: { "photos": [{ "src": "photos/one.jpg", "alt": "…" }] })
-  const gal = $('#gallery');
-  // The section stays hidden until there are photos to show.
-  fetch('photos/manifest.json')
-    .then((r) => r.json())
-    .then((m) => {
-      if (!m.photos || !m.photos.length) return;
-      // width and height reserve the space (4:5, as the frames are cropped) so the page does not jump as photos load.
-      gal.innerHTML = m.photos
-        .map((p) => `<figure><img loading="lazy" decoding="async" width="${+p.width || 800}" height="${+p.height || 1000}" src="${esc(p.src)}" alt="${esc(p.alt || 'Pranjal and Paridhi')}" /></figure>`)
-        .join('');
-      $('#photos').hidden = false;
-      $('#nav-photos').hidden = false;
-    })
-    .catch(() => {});
-
   // ---- rsvp
   const form = $('#rsvp-form');
   const msg = $('#rsvp-msg');

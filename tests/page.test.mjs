@@ -1,7 +1,7 @@
 // The seal-v3 page's labels and layout, read from the files (no browser needed).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { STRINGS } = require('../seal-v3/strings.js');
@@ -46,4 +46,10 @@ test('the main page also replaces the form on a plain link', () => {
   const rootApp = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
   assert.match(rootHtml, /id="rsvp-nolink"[^>]*hidden/);
   assert.match(rootApp, /form\.hidden = true/);
+});
+
+test('no moments section on any invite page', () => {
+  const both = html + readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(both, /moments|id="photos"|seal\.js/i);
+  assert.ok(!existsSync(new URL('../seal-v3/seal.js', import.meta.url)));
 });

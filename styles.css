@@ -167,10 +167,6 @@ main:focus { outline: none; }
 .theme .when { font: 600 var(--t-label)/1.4 var(--caps); letter-spacing: 0.06em; color: var(--soft); margin: 4px 0 8px; }
 .theme p { margin: 0; }
 
-/* gallery */
-.gallery { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
-.gallery figure { margin: 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; background: var(--field); }
-.gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* RSVP: an inside page of the card, the arch at the top and the lotus pond at the foot */
 #rsvp { padding: 88px 16px; background: var(--field); }

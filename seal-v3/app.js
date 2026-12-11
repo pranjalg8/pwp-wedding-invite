@@ -311,7 +311,7 @@
   // show only those days. Replies may still be closed; then the form says so.
   // The couple's photos: not on family links (13 Feb households). With a code they wait for the planner's answer, so a
   // family page neither shows nor downloads them; if the answer does not come, they stay off.
-  // mode.photos: 'all' (couple photo, story, moments, roka), 'roka' (the roka photo only) or 'none'.
+  // mode.photos: 'all' (couple photo, story, roka), 'roka' (the roka photo only) or 'none'.
   const showPhotos = (which = 'all') => {
     // Anyone shown no couple photo up top opens on the card's painting instead (see .card in seal.css).
     if (which !== 'all') {
@@ -324,7 +324,7 @@
     document.documentElement.classList.add('photos');
     if (which === 'roka') document.documentElement.classList.add('photos-roka');
     document.querySelectorAll('[data-src], [data-srcset]').forEach((n) => {
-      if (n.closest('.moments') || n.classList.contains('card-art')) return; // seal.js loads moments when they come near
+      if (n.classList.contains('card-art')) return;
       if (which === 'roka' && !n.closest('.us-second-wrap')) return;
       if (n.dataset.srcset) n.srcset = n.dataset.srcset;
       if (n.dataset.src) n.src = n.dataset.src;
