@@ -225,3 +225,22 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
   .btn, .nav-rsvp, .choices span { transition: none; }
 }
 @media print { .nav, .hero-cta, .skip { display: none; } }
+
+/* ---- numbers: the `font` shorthand used across this sheet resets font-variant-numeric, so Cormorant fell back to its
+   old-style figures (the 14 in a date roundel read as "I4", and counts sank below the line in the form). Feature
+   settings are not reset by the shorthand and are inherited, so this keeps every figure lining, form fields included. */
+body, input, select, textarea, button { font-feature-settings: 'lnum' 1, 'kern' 1; }
+
+/* ---- Hindi pages: one Devanagari face throughout. Only headings, the nav and buttons were set in Tiro; labels, day
+   names, choices, fields, times and the date roundels fell through to whatever Devanagari font the phone has, so one
+   page mixed two or three faces. Pointing the shared font names at Tiro fixes every element that uses them. */
+html[lang='hi'] {
+  --serif: 'Tiro Devanagari Hindi', 'Cormorant Garamond', serif;
+  --caps: 'Tiro Devanagari Hindi', 'Cinzel', serif;
+}
+/* Devanagari has no true italic here: the browser only slants it. Upright reads as intended. */
+html[lang='hi'] :is(.day legend small, .pfn .dress, .hero-intro, .sk-when, .copy-msg, .more summary) { font-style: normal; }
+/* letter-spacing breaks the headline bar that joins Devanagari letters */
+html[lang='hi'] :is(.ptime, .roundel small, .theme .when, .facts span, .countdown small, .nav-rsvp, .btn) { letter-spacing: 0; text-transform: none; }
+/* English words that stay English on a Hindi page keep the English face */
+html[lang='hi'] .story h2, html[lang='hi'] .nav-lang:lang(en) { font-family: 'Cormorant Garamond', Georgia, serif; }
