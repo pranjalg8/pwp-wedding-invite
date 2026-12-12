@@ -234,3 +234,7 @@ html.card .us-head {
 
 /* RSVP: a little air between the arch art and the heading; Hindi letters touched the picture. */
 .reply-body { padding-top: 22px; }
+
+/* Swatch circles overlap with a ring in the section colour; the dress
+   section is now cream, so the ring follows it instead of showing blush. */
+#theme .swatches i { border-color: var(--paper); }
