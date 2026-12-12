@@ -110,7 +110,7 @@
         `UID:pp-wedding-${e.key}-${i}@invite`,
         `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
         ...when(e),
-        `SUMMARY:${e.name} (Pranjal & Paridhi)`.replace(/([,;])/g, '\\$1'),
+        `SUMMARY:${fnName(e)} (Pranjal & Paridhi)`.replace(/([,;])/g, '\\$1'),
         `LOCATION:${venueOf(e).name}`.replace(/([,;])/g, '\\$1'),
         `DESCRIPTION:${e.time || e.part}.${e.start ? '' : ' Timing to be confirmed.'}`.replace(/([,;])/g, '\\$1'),
         'END:VEVENT',
@@ -140,7 +140,8 @@
   // "11:00 am" alone means it starts then; "11:00 am to 1:00 pm" is a range.
   const timeLabel = (f) =>
     lang === 'hi' ? hiTime(f.start) || STRINGS.part[f.part] || f.part : f.time ? (/ to /.test(f.time) ? f.time : `From ${f.time}`) : f.part;
-  const fnName = (f) => (lang === 'hi' && STRINGS.fn[f.key]) || f.name;
+  const fnName = (f) => (lang === 'hi' ? STRINGS.fn[f.key] : STRINGS.fnEn[f.key]) || f.name;
+  const fnBlurb = (f) => (STRINGS.blurb[lang] || STRINGS.blurb.en)[f.key] || '';
   const locale = () => (lang === 'hi' ? 'hi-IN' : 'en-GB');
   const dayParts = (date) => {
     const d = new Date(date + 'T12:00:00+05:30');
@@ -160,10 +161,10 @@
       const places = [...new Set(fns.map((f) => venueOf(f).name))];
       const art = el('article', { class: 'pday', 'data-day': day.date, 'data-rise': '', style: `--i:${i}` });
       art.innerHTML = `<div class="pdate"><div class="roundel" aria-hidden="true"><b>${p.num}</b><small>${esc(p.month)}</small></div>
-          <div><h3>${esc(p.weekday)}</h3><p class="pwhere">${places.some((n) => n !== C.venues.main.name && n !== 'Royal Pepper') ? places.map((n) => esc(placeName(n))).join(', ') : `${p.num} ${lang === 'hi' ? 'फ़रवरी' : 'February'} 2027`}</p></div></div>
+          <div><h3>${esc(p.weekday)}</h3>${places.some((n) => n !== C.venues.main.name && n !== 'Royal Pepper') ? `<p class="pwhere">${places.map((n) => esc(placeName(n))).join(', ')}</p>` : ''}</div></div>
         <div><ol class="pfns">${fns
           .map(
-            (f) => `<li class="pfn"><div class="ptime">${esc(timeLabel(f))}</div><h4>${esc(fnName(f))}</h4></li>`,
+            (f) => `<li class="pfn"><div class="ptime">${esc(timeLabel(f))}</div><div><h4>${esc(fnName(f))}</h4>${fnBlurb(f) ? `<p class="pblurb">${esc(fnBlurb(f))}</p>` : ''}</div></li>`,
           )
           .join('')}</ol>
         <div class="prow"><button class="link" type="button">${esc(T('add_cal'))}</button></div></div>`;
@@ -206,7 +207,8 @@
   };
 
   // ---- themes (a 15 Feb invite skips the Sangeet; wedding only skips the Haldi too)
-  const themeText = (t, field) => (lang === 'hi' && STRINGS.theme && STRINGS.theme[t.name] && STRINGS.theme[t.name][field]) || t[field];
+  const themeText = (t, field) =>
+    (lang === 'hi' ? STRINGS.theme && STRINGS.theme[t.name] && STRINGS.theme[t.name][field] : field === 'name' && t.title) || t[field];
   const renderThemes = () =>
     ($('#themes').innerHTML = C.themes
       .filter((t) => !((kind === 'day2' || kind === 'wedding') && t.name === 'Sangeet') && !(kind === 'wedding' && t.name === 'Haldi'))
