@@ -256,6 +256,8 @@
     <img class="foot-art" src="../art/peacocks.jpg" width="1200" height="506" loading="lazy" alt="Two peacocks beside a lotus pond, from the wedding card" />
   </footer>
 
+  <!-- PREVIEW BRANCH ONLY (never merged): fakes the planner's answer so the layout can be checked off the live site. ?demo=elder|friend -->
+  <script>(function(){var d=new URLSearchParams(location.search).get('demo');if(!d)return;var R={elder:{open:true,days:['2027-02-14','2027-02-15'],kind:'both',room:false,max:3,lang:'hi',photos:'roka'},friend:{open:true,days:['2027-02-15'],kind:'wedding',room:true,max:2,lang:'en',photos:'all'}};var j=R[d]||R.elder;var f=window.fetch;window.fetch=function(u,o){if(String(u).indexOf('invite-rsvp')>-1&&(!o||!o.method||o.method==='GET'))return Promise.resolve(new Response(JSON.stringify(j),{status:200,headers:{'Content-Type':'application/json'}}));if(String(u).indexOf('invite-rsvp')>-1)return Promise.reject(new Error('preview: no RSVP'));return f.apply(this,arguments)};})();</script>
   <script src="../config.js"></script>
   <script src="mode.js"></script>
   <script src="strings.js"></script>
