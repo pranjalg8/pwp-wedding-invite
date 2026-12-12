@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://pranjalg8.github.io/pwp-wedding-invite/og.png" />
   <meta name="theme-color" content="#f7f0e6" />
   <meta name="color-scheme" content="light" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8D%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="pp-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Amita:wght@400;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
@@ -25,7 +25,7 @@
   <script>try{if(!localStorage.getItem('pwp_opened_v3'))document.documentElement.classList.add('sealed')}catch(e){}</script>
 </head>
 <body>
-  <!-- A closed envelope with a "P & P" wax seal. One tap on the seal or the button opens it. Its own small script, so
+  <!-- A closed envelope with a wax seal stamped with the P & P monogram. One tap on the seal or the button opens it. Its own small script, so
        it opens even if app.js fails to load. -->
   <div class="envelope" id="envelope" role="dialog" aria-modal="true" aria-label="An invitation from Pranjal and Paridhi">
     <div class="env">
@@ -41,7 +41,7 @@
           <circle cx="50" cy="50" r="34" fill="none" stroke="#5e0f28" stroke-width="2.4" opacity=".55"/>
           <circle cx="50" cy="50" r="31" fill="none" stroke="#c9a14f" stroke-width=".9" opacity=".8"/>
         </svg>
-        <span class="seal-mark" translate="no">P<span>&amp;</span>P</span>
+        <img class="seal-mark" src="pp-seal.webp" width="320" height="320" alt="" decoding="async" />
       </button>
     </div>
     <button class="btn btn-solid env-open" type="button" data-t="open_invite">Open invitation</button>
@@ -79,7 +79,7 @@
   </script>
   <a class="skip" href="#main" data-t="skip">Skip to the programme</a>
   <header class="nav" id="nav">
-    <a class="nav-mark" href="#top" aria-label="Back to top" translate="no">P<span>&amp;</span>P</a>
+    <a class="nav-mark" href="#top" aria-label="Back to top"><img src="pp-mark.webp" width="44" height="44" alt="" decoding="async" /></a>
     <nav aria-label="Sections">
       <a href="#schedule" data-t="nav_programme">Programme</a>
       <a href="#venue" data-t="nav_venue">Venue</a>
@@ -252,7 +252,7 @@
   <footer class="foot">
     <p class="foot-names names" translate="no">Pranjal &amp; Paridhi</p>
     <p id="foot-date" data-t="date2">14 – 15 February 2027</p>
-    <p class="hashtag" translate="no">#TwoPsInaPod</p>
+    <img class="foot-logo" src="pp-logo.webp" width="560" height="560" loading="lazy" alt="P &amp; P monogram, #TwoPeasInAPod" />
     <img class="foot-art" src="../art/peacocks.jpg" width="1200" height="506" loading="lazy" alt="Two peacocks beside a lotus pond, from the wedding card" />
   </footer>
 
