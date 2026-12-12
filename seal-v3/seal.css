@@ -205,12 +205,11 @@ html.card .hero-us .hero-act { grid-area: 2 / 1; justify-self: center; align-sel
    the middle. Dress now sits on the cream page, and the page alternates again. */
 #theme.field { background: var(--paper); }
 
-/* Dress on a phone: centred under its centred heading, like the venue card above it. The swatches overlap by 10px, so
-   the row is nudged right by the same amount to sit truly centred. */
-@media (max-width: 699px) {
-  .theme { justify-items: center; text-align: center; }
-  .swatches { justify-content: center; padding-left: 10px; }
-}
+/* Dress: each theme sat left-aligned under the centred heading (only Haldi has swatches, so on a wide screen the other
+   two hung at the far left). Every theme now stacks swatches over the words and centres, like the venue card above.
+   The swatches overlap by 10px, so the row is nudged right by the same amount to sit truly centred. */
+.theme, .theme.plain { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+.swatches { justify-content: center; padding-left: 10px; }
 
 /* Elders' links: the names and date sat near the top of the card's arch window, with its lower half empty. The block
    is now as tall as the empty window (86% to 122% of the width down; the art is 800 x 1079) and centres in it. */
