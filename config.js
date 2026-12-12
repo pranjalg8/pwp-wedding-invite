@@ -36,7 +36,7 @@ window.INVITE = {
       date: '2027-02-15',
       label: 'Monday 15 February',
       functions: [
-        { key: 'haldi', name: 'Haldi', part: 'Daytime', time: '10:00 am', start: '10:00', venue: 'main', blurb: 'The haldi ceremony, in yellow and marigold.', dress: 'Yellow & marigold' },
+        { key: 'haldi', name: 'Phoolon ki Holi', part: 'Daytime', time: '10:00 am', start: '10:00', venue: 'main', blurb: 'Our haldi, played with flower petals.', dress: 'Yellow & marigold' },
         { key: 'baraat', name: 'Baraat', part: 'Evening', time: '5:00 pm', start: '17:00', venue: 'main', blurb: 'The baraat arrives.', dress: 'Wear whatever you love' },
         { key: 'jaymala', name: 'Jaymala', part: 'Evening', time: '7:00 pm', start: '19:00', venue: 'main', blurb: 'The garlands are exchanged and the wedding rituals follow.', dress: 'Wear whatever you love' },
       ],
@@ -45,9 +45,9 @@ window.INVITE = {
 
 
   themes: [
-    { name: 'Haldi', when: '15 February, daytime', mood: 'Yellow & marigold', colours: ['#fff3b0', '#fff44f', '#ffd84d', '#f6b73c', '#e8921a'], text: 'Do join us in shades of yellow: turmeric, mustard, lemon and marigold.' },
+    { name: 'Haldi', title: 'Phoolon ki Holi', when: '15 February, daytime', mood: 'Yellow & marigold', colours: ['#fff3b0', '#fff44f', '#ffd84d', '#f6b73c', '#e8921a'], text: 'Do join us in shades of yellow: turmeric, mustard, lemon and marigold.' },
     { name: 'Sangeet', when: '14 February, evening', mood: 'Glitz & Glamour', colours: [], text: 'Indo-western with plenty of bling. Sequins, sparkle, and a dancing-ready outfit.' },
-    { name: 'The wedding', when: '15 February, evening', mood: 'Wear what you love', colours: [], text: 'No dress code. The couple will be in deep red and ivory, so you are welcome to match or contrast.' },
+    { name: 'The wedding', when: '15 February, evening', mood: 'Wear what you love', colours: [], text: 'Wear what you love. The couple will be in deep red and ivory, so you are welcome to match or contrast.' },
   ],
 
   // Where the reply form sends answers. Replies are only accepted while they are switched open in the planner

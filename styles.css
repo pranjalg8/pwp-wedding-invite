@@ -111,8 +111,12 @@ main:focus { outline: none; }
 .programme { display: grid; gap: 28px; max-width: 920px; margin: 0 auto; }
 .pday { display: grid; grid-template-columns: 1fr; gap: 18px; padding: 28px 22px; border-radius: var(--radius); background: var(--field); }
 .pday[hidden] { display: none; }
-.pdate { display: flex; align-items: center; gap: 16px; }
+/* The day name sits centred under its roundel on every screen (review, 12 Dec: it hung off to the left), and the date
+   is not repeated under it, since the roundel already says it. */
+.pdate { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 .roundel { flex: none; width: 104px; height: 104px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: var(--acc); color: #fff; box-shadow: inset 0 0 0 4px var(--acc), inset 0 0 0 6px var(--gold); } /* taste-skill-ignore: the gold ring of the card's date roundels (inset, not a drop shadow) */
+.roundel { gap: 6px; }
+/* A clear gap between the day and the month, so "15 Feb" never runs together as "5 Feb". */
 .roundel b { font: 700 48px/1 var(--serif); }
 .roundel small { font: 600 var(--t-label)/1.2 var(--caps); letter-spacing: 0.04em; }
 .pdate h3 { font-size: var(--t-sub); }
@@ -123,11 +127,13 @@ main:focus { outline: none; }
 .ptime { font: 600 var(--t-label)/1.5 var(--caps); letter-spacing: 0.06em; color: var(--acc); }
 .pfn h4 { font: 700 var(--t-sub)/1.2 var(--serif); }
 .pfn p { margin: 4px 0 0; }
+.pfn .pblurb { margin: 4px 0 0; color: var(--soft); font-size: var(--t-small); font-style: italic; line-height: 1.5; max-width: 46ch; }
+html[lang='hi'] .pfn .pblurb { font-style: normal; }
 .pfn .dress { color: var(--soft); font-size: var(--t-small); font-style: italic; }
 .prow { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 8px; }
 @media (min-width: 760px) {
   .pday { grid-template-columns: 200px 1fr; gap: 28px; padding: 36px; }
-  .pdate { flex-direction: column; align-items: flex-start; }
+  .pdate { align-self: start; }
   .pfn { grid-template-columns: 150px 1fr; }
   .pfn .ptime { padding-top: 6px; }
   .prow { grid-column: 2; }

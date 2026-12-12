@@ -75,3 +75,17 @@ test('a Hindi / English switch sits at the top and remembers the pick', () => {
   const css = readFileSync(new URL('../seal-v3/seal.css', import.meta.url), 'utf8');
   assert.match(css, /\.nav-lang\[hidden\] \{ display: none; \}/);
 });
+
+test('review 12 Dec: Phoolon ki Holi, a line under every guest function, no repeated date under the day', async () => {
+  const { STRINGS } = (await import('../seal-v3/strings.js')).default;
+  assert.equal(STRINGS.fnEn.haldi, 'Phoolon ki Holi');
+  assert.equal(STRINGS.fn.haldi, 'फूलों की होली');
+  for (const k of ['tilak', 'sangeet', 'haldi', 'baraat', 'shaadi', 'jaymala']) {
+    assert.ok(STRINGS.blurb.en[k] && STRINGS.blurb.hi[k], k);
+  }
+  const fs = await import('node:fs');
+  const app = fs.readFileSync(new URL('../seal-v3/app.js', import.meta.url), 'utf8');
+  assert.ok(!/February'\} 2027/.test(app));
+  const cfg = fs.readFileSync(new URL('../config.js', import.meta.url), 'utf8');
+  assert.ok(!/No dress code/.test(cfg));
+});

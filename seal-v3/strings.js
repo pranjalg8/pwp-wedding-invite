@@ -8,7 +8,7 @@
       maps: 'Open in Maps', rsvp_lead: 'Who is coming on each day?', your_name: 'Your name', yes: 'Joyfully coming', maybe: 'Not sure yet',
       no: "Can't make it", how_many: 'How many people', more: 'Anything else?', note: 'Food, travel or anything we should know (optional)',
       send: 'Send RSVP', add_cal: 'Add to calendar', d13: 'Saturday 13 February', d14: 'Sunday 14 February', d15: 'Monday 15 February',
-      fn14: 'Tilak, Ring ceremony and Sangeet', fn15: 'Haldi, Baraat and Jaymala', fn15w: 'Baraat and Jaymala, from 5 pm',
+      fn14: 'Tilak, Ring ceremony and Sangeet', fn15: 'Phoolon ki Holi, Baraat and Jaymala', fn15w: 'Baraat and Jaymala, from 5 pm',
       date2: '14 – 15 February 2027', date1: 'Monday, 15 February 2027',
       // venues
       hero_place: 'Royal Pepper, Kathuwas', rp_name: 'Royal Pepper Hotels & Resorts', rp_short: 'Royal Pepper',
@@ -41,7 +41,7 @@
       maps: 'मैप में देखें', rsvp_lead: 'किस दिन कौन पधार रहे हैं?', your_name: 'आपका नाम', yes: 'अवश्य आएँगे', maybe: 'अभी निश्चित नहीं',
       no: 'नहीं आ पाएँगे', how_many: 'कितने लोग', more: 'कुछ और?', note: 'भोजन, यात्रा या कोई और बात (वैकल्पिक)',
       send: 'उत्तर भेजें', add_cal: 'कैलेंडर में जोड़ें', d13: 'शनिवार, 13 फ़रवरी', d14: 'रविवार, 14 फ़रवरी', d15: 'सोमवार, 15 फ़रवरी',
-      fn14: 'तिलक, रिंग सेरेमनी एवं संगीत', fn15: 'हल्दी, बारात एवं जयमाला', fn15w: 'बारात एवं जयमाला, सायंकाल 5:00 बजे से',
+      fn14: 'तिलक, रिंग सेरेमनी एवं संगीत', fn15: 'फूलों की होली, बारात एवं जयमाला', fn15w: 'बारात एवं जयमाला, सायंकाल 5:00 बजे से',
       date2: '14 – 15 फ़रवरी 2027', date1: 'सोमवार, 15 फ़रवरी 2027',
       hero_place: 'रॉयल पेपर, कठूवास', rp_name: 'रॉयल पेपर होटल्स एंड रिसॉर्ट्स', rp_short: 'रॉयल पेपर',
       rp_address: '87 माइलस्टोन, जयपुर–दिल्ली एक्सप्रेसवे, कठूवास, निकट रेवाड़ी, हरियाणा',
@@ -66,12 +66,38 @@
       e_both_days: 'कृपया आगमन और प्रस्थान दोनों दिन चुनें, या कोई नहीं।', e_leave_after: 'प्रस्थान का दिन आगमन के बाद का होना चाहिए।',
     },
     // Function names by planner key, from the card.
-    fn: { mandap_cheekat: 'मंडपाच्छादन एवं मातृकापूजन', tilak: 'तिलक', sangeet: 'रिंग सेरेमनी एवं संगीत', haldi: 'हल्दी', baraat: 'बारात', jaymala: 'जयमाला',
+    fn: { mandap_cheekat: 'मंडपाच्छादन एवं मातृकापूजन', tilak: 'तिलक', sangeet: 'रिंग सेरेमनी एवं संगीत', haldi: 'फूलों की होली', baraat: 'बारात', jaymala: 'जयमाला',
       // older planner rows, until Functions match the R-24 card
-      mehndi: 'मेहंदी', sagai: 'सगाई', shaadi: 'बारात' },
+      mehndi: 'मेहंदी', sagai: 'रिंग सेरेमनी', shaadi: 'बारात' },
+    // English names by planner key where the invite says it differently from the planner (review, 12 Dec): the haldi
+    // is played with flower petals, and the roka is done, so the sagai is a ring ceremony.
+    fnEn: { haldi: 'Phoolon ki Holi', mehndi: 'Mehandi', sagai: 'Ring ceremony', shaadi: 'Baraat' },
+    // One line under each function, by planner key (review, 12 Dec: short, a little poetic). HINDI IS A DRAFT.
+    blurb: {
+      en: {
+        tilak: "The bride's family marks the groom's forehead with a tilak, their first blessing on the two of us.",
+        sangeet: 'Two rings, one promise, then a night of music, dance and sparkle.',
+        sagai: 'Two rings, one promise.',
+        haldi: 'Our haldi, played with flower petals, laughter and marigold in the air.',
+        baraat: 'The groom rides in to the beat of the dhol, the whole baraat dancing with him.',
+        shaadi: 'The groom rides in to the beat of the dhol, the whole baraat dancing with him.',
+        jaymala: 'Garlands exchanged, two hearts becoming one.',
+        mehndi: 'Henna on your hands, songs in the air.',
+      },
+      hi: {
+        tilak: 'कन्या पक्ष द्वारा वर का तिलक, इस नए रिश्ते का पहला आशीर्वाद।',
+        sangeet: 'दो अंगूठियाँ, एक वचन; फिर संगीत, नृत्य और रौनक भरी शाम।',
+        sagai: 'दो अंगूठियाँ, एक वचन।',
+        haldi: 'फूलों की पंखुड़ियों संग हल्दी, हँसी और गेंदे की महक।',
+        baraat: 'ढोल की थाप पर नाचती बारात, दूल्हे राजा के संग।',
+        shaadi: 'ढोल की थाप पर नाचती बारात, दूल्हे राजा के संग।',
+        jaymala: 'वरमाला का आदान-प्रदान, दो दिलों का एक होना।',
+        mehndi: 'हाथों में मेहंदी, होंठों पर गीत।',
+      },
+    },
     // Dress-code names and moods by config.js theme name.
     theme: {
-      Haldi: { name: 'हल्दी', mood: 'पीला एवं गेंदा' },
+      Haldi: { name: 'फूलों की होली', mood: 'पीला एवं गेंदा' },
       Sangeet: { name: 'संगीत', mood: 'चमक-दमक' },
       'The wedding': { name: 'विवाह', mood: 'जो मन भाए, वही पहनें' },
     },
