@@ -89,3 +89,8 @@ test('review 12 Dec: Phoolon ki Holi, a line under every guest function, no repe
   const cfg = fs.readFileSync(new URL('../config.js', import.meta.url), 'utf8');
   assert.ok(!/No dress code/.test(cfg));
 });
+
+test('every local script and stylesheet link carries the version of the file it loads', async () => {
+  const { stamp } = await import('../tools/stamp.mjs');
+  assert.deepEqual(stamp({ write: false }), [], 'run: node tools/stamp.mjs');
+});
