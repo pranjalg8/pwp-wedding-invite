@@ -15,9 +15,9 @@
       rp_address: '87 Milestone, Jaipur–Delhi Expressway, Kathuwas, near Rewari, Haryana',
       sk_name: 'Shri Kanth Hotel', sk_address: 'NH-48, Salhawas, near Rewari, Haryana', sk_when: 'Family functions, 13 February',
       // rooms (asked only in the RSVP)
-      room_q: 'Staying over?', room_why: 'So we can plan rooms near Royal Pepper', room_yes: 'Yes, we need a room', room_no: "No, we'll head home",
-      nights_q: 'Which nights?', night14: 'Night of Sunday 14 February', night15: 'Night of Monday 15 February',
-      share: "Coming alone? I'm happy to share a room with another friend",
+      room_two: "We'll note a room for you for the nights of 14 and 15 Feb and confirm it once rooms are allotted.",
+      room_14: "We'll note a room for you for the night of 14 Feb and confirm it once rooms are allotted.",
+      room_15: "We'll note a room for you for the night of 15 Feb and confirm it once rooms are allotted.",
       arrive: 'Arriving (first night you need a room)', leave: 'Leaving (morning you check out)', not_staying: 'Not staying over',
       o12: 'Fri 12 Feb', o13: 'Sat 13 Feb', o14: 'Sun 14 Feb', o15: 'Mon 15 Feb', o16: 'Tue 16 Feb', o17: 'Wed 17 Feb',
       // form messages
@@ -32,7 +32,7 @@
       m_failed: 'Something went wrong. Please try again, or tell a family member.',
       m_offline: 'We could not send your RSVP. Please check your connection and try again, or tell a family member.',
       e_name: 'Please tell us your name.', e_answer: 'Please choose an answer for this day.', e_people: 'Please tell us how many people are coming.',
-      e_room: 'Please tell us if you need a room.', e_nights: 'Please pick the nights you need a room.',
+     
       e_both_days: 'Please pick both the arriving and the leaving day, or neither.', e_leave_after: 'The leaving day has to be after the arriving day.',
     },
     hi: {
@@ -46,9 +46,9 @@
       hero_place: 'रॉयल पेपर, कठूवास', rp_name: 'रॉयल पेपर होटल्स एंड रिसॉर्ट्स', rp_short: 'रॉयल पेपर',
       rp_address: '87 माइलस्टोन, जयपुर–दिल्ली एक्सप्रेसवे, कठूवास, निकट रेवाड़ी, हरियाणा',
       sk_name: 'श्री कंठ होटल', sk_address: 'एनएच-48, सालहावास, निकट रेवाड़ी, हरियाणा', sk_when: 'पारिवारिक कार्यक्रम, 13 फ़रवरी',
-      room_q: 'क्या आप रुकेंगे?', room_why: 'ताकि हम रॉयल पेपर के पास कमरों की व्यवस्था कर सकें', room_yes: 'हाँ, हमें कमरा चाहिए', room_no: 'नहीं, हम घर लौट जाएँगे',
-      nights_q: 'किन रातों के लिए?', night14: 'रविवार, 14 फ़रवरी की रात', night15: 'सोमवार, 15 फ़रवरी की रात',
-      share: 'अकेले आ रहे हैं? मैं किसी और मित्र के साथ कमरा साझा कर सकता/सकती हूँ',
+      room_two: 'हम 14 और 15 फ़रवरी की रातों के लिए आपका कमरा नोट कर लेंगे और कमरे तय होते ही पुष्टि करेंगे।',
+      room_14: 'हम 14 फ़रवरी की रात के लिए आपका कमरा नोट कर लेंगे और कमरे तय होते ही पुष्टि करेंगे।',
+      room_15: 'हम 15 फ़रवरी की रात के लिए आपका कमरा नोट कर लेंगे और कमरे तय होते ही पुष्टि करेंगे।',
       arrive: 'आगमन (पहली रात जिसके लिए कमरा चाहिए)', leave: 'प्रस्थान (जिस सुबह कमरा छोड़ेंगे)', not_staying: 'नहीं रुकेंगे',
       o12: 'शुक्र, 12 फ़र.', o13: 'शनि, 13 फ़र.', o14: 'रवि, 14 फ़र.', o15: 'सोम, 15 फ़र.', o16: 'मंगल, 16 फ़र.', o17: 'बुध, 17 फ़र.',
       no_link: 'उत्तर देने के लिए कृपया हमारा भेजा हुआ व्यक्तिगत लिंक खोलें। उसमें आपकी जानकारी पहले से है।',
@@ -62,7 +62,7 @@
       m_failed: 'कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें, या परिवार में किसी को बताएँ।',
       m_offline: 'आपका उत्तर नहीं भेजा जा सका। कृपया इंटरनेट जाँचकर फिर कोशिश करें, या परिवार में किसी को बताएँ।',
       e_name: 'कृपया अपना नाम बताएँ।', e_answer: 'कृपया इस दिन के लिए एक उत्तर चुनें।', e_people: 'कृपया बताएँ कितने लोग आ रहे हैं।',
-      e_room: 'कृपया बताएँ कि क्या आपको कमरा चाहिए।', e_nights: 'कृपया वे रातें चुनें जिनके लिए कमरा चाहिए।',
+     
       e_both_days: 'कृपया आगमन और प्रस्थान दोनों दिन चुनें, या कोई नहीं।', e_leave_after: 'प्रस्थान का दिन आगमन के बाद का होना चाहिए।',
     },
     // Function names by planner key, from the card.

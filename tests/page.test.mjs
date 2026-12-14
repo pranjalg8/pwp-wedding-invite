@@ -94,3 +94,15 @@ test('every local script and stylesheet link carries the version of the file it 
   const { stamp } = await import('../tools/stamp.mjs');
   assert.deepEqual(stamp({ write: false }), [], 'run: node tools/stamp.mjs');
 });
+
+test('rooms 9 Dec: nights follow the days they are coming; no night picker, no share tick, never "arranged"', () => {
+  const rootHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const rootApp = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  for (const page of [html, rootHtml]) {
+    assert.match(page, /<p class="lead room-line" id="room"[^>]*hidden><\/p>/);
+    assert.doesNotMatch(page, /name="room"|name="night"|name="share"|Staying over/);
+  }
+  for (const lang of ['en', 'hi']) for (const k of ['room_two', 'room_14', 'room_15']) assert.ok(STRINGS[lang][k], `${lang}.${k}`);
+  for (const text of [app, rootApp, JSON.stringify(STRINGS.en)]) assert.doesNotMatch(text, /room is arranged|happy to share/i);
+  for (const js of [app, rootApp]) assert.match(js, /answerOf\(d\) === 'yes'\)\.map\(\(d\) => d\.dataset\.day\)\.filter\(\(d\) => roomNights\.includes\(d\)\)/);
+});

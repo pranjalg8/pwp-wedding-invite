@@ -201,19 +201,8 @@
             <label class="count"><span data-t="how_many">How many people</span><input type="number" name="n15" min="1" max="20" value="1" inputmode="numeric" /></label>
           </fieldset>
 
-          <fieldset class="day room" id="room" hidden>
-            <legend><span data-t="room_q">Staying over?</span> <small data-t="room_why">So we can plan rooms near Royal Pepper</small></legend>
-            <div class="choices two-up" role="radiogroup" aria-label="Do you need a room">
-              <label><input type="radio" name="room" value="yes" /><span data-t="room_yes">Yes, we need a room</span></label>
-              <label><input type="radio" name="room" value="no" /><span data-t="room_no">No, we'll head home</span></label>
-            </div>
-            <div class="nights" id="nights" hidden>
-              <span class="nights-label" data-t="nights_q">Which nights?</span>
-              <label class="tick" data-night="2027-02-14"><input type="checkbox" name="night" value="2027-02-14" /><span data-t="night14">Night of Sunday 14 February</span></label>
-              <label class="tick" data-night="2027-02-15"><input type="checkbox" name="night" value="2027-02-15" /><span data-t="night15">Night of Monday 15 February</span></label>
-              <label class="tick" id="share-wrap" hidden><input type="checkbox" name="share" /><span data-t="share">Coming alone? I'm happy to share a room with another friend</span></label>
-            </div>
-          </fieldset>
+          <!-- Room nights follow the days they are coming (9 Dec): nobody picks nights. Filled in by app.js. -->
+          <p class="lead room-line" id="room" aria-live="polite" hidden></p>
 
           <div class="two" id="stay-dates">
             <label class="field-row"><span data-t="arrive">Arriving (first night you need a room)</span>
@@ -258,8 +247,8 @@
 
   <script src="../config.js?v=1561a06a"></script>
   <script src="mode.js?v=a4f2e132"></script>
-  <script src="strings.js?v=8b755248"></script>
-  <script src="app.js?v=59795272"></script>
+  <script src="strings.js?v=2c5bca40"></script>
+  <script src="app.js?v=0d858288"></script>
   <script src="../after.js?v=bc568660"></script>
 </body>
 </html>

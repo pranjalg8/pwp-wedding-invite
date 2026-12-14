@@ -169,19 +169,8 @@
             <label class="count"><span>How many people</span><input type="number" name="n15" min="1" max="20" value="1" inputmode="numeric" /></label>
           </fieldset>
 
-          <fieldset class="day room" id="room" hidden>
-            <legend>Staying the night?</legend>
-            <div class="choices two-up" role="radiogroup" aria-label="Do you need a room">
-              <label><input type="radio" name="room" value="yes" /><span>Yes, please</span></label>
-              <label><input type="radio" name="room" value="no" /><span>No, we'll travel back</span></label>
-            </div>
-            <div class="nights" id="nights" hidden>
-              <span class="nights-label">Which nights?</span>
-              <label class="tick" data-night="2027-02-14"><input type="checkbox" name="night" value="2027-02-14" /><span>Night of Sunday 14 February</span></label>
-              <label class="tick" data-night="2027-02-15"><input type="checkbox" name="night" value="2027-02-15" /><span>Night of Monday 15 February</span></label>
-              <label class="tick" id="share-wrap" hidden><input type="checkbox" name="share" /><span>Coming on your own? Happy to share with a friend</span></label>
-            </div>
-          </fieldset>
+          <!-- Room nights follow the days they are coming (9 Dec): nobody picks nights. Filled in by app.js. -->
+          <p class="lead room-line" id="room" aria-live="polite" hidden></p>
 
           <div class="two" id="stay-dates">
             <label class="field-row"><span>If staying: first night</span>
@@ -224,7 +213,7 @@
   </footer>
 
   <script src="config.js?v=1561a06a"></script>
-  <script src="app.js?v=c00e1225"></script>
+  <script src="app.js?v=9ec0e151"></script>
   <script src="after.js?v=bc568660"></script>
 </body>
 </html>

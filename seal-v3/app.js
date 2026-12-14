@@ -275,27 +275,16 @@
   let roomNights = ['2027-02-14', '2027-02-15'];
   const dayFields = () => [...form.querySelectorAll('.day[data-day]')];
   const answerOf = (d) => (d.querySelector('input[type=radio]:checked') || {}).value;
+  const roomNightsNow = () => (askRoom ? dayFields().filter((d) => !d.hidden && answerOf(d) === 'yes').map((d) => d.dataset.day).filter((d) => roomNights.includes(d)) : []);
   const sync = () => {
     dayFields().forEach((d) => d.classList.toggle('is-off', answerOf(d) === 'no'));
     if (!askRoom) return;
-    const coming = dayFields().filter((d) => !d.hidden && answerOf(d) !== 'no');
+    // Room nights follow attendance (9 Dec): a yes for a day keeps that night's room, even if they leave early.
+    // "Not sure" keeps none until it turns into a yes. Nobody picks nights; we confirm once rooms are allotted.
+    const nights = roomNightsNow();
     const room = $('#room');
-    // Nobody to put up if they can't come on any day; otherwise wait until at least one day is answered.
-    room.hidden = coming.length === 0 || !dayFields().some((d) => !d.hidden && answerOf(d));
-    const need = (form.querySelector('input[name=room]:checked') || {}).value;
-    $('#nights').hidden = need !== 'yes';
-    const days = coming.map((d) => d.dataset.day).filter((d) => roomNights.includes(d));
-    room.hidden = room.hidden || days.length === 0;
-    const ticks = [...form.querySelectorAll('.tick[data-night]')];
-    ticks.forEach((t) => {
-      t.hidden = !days.includes(t.dataset.night);
-      if (t.hidden) t.querySelector('input').checked = false;
-    });
-    // One possible night: saying yes means that night.
-    const open = ticks.filter((t) => !t.hidden);
-    if (open.length === 1 && need === 'yes') open[0].querySelector('input').checked = true;
-    const alone = coming.length > 0 && coming.every((d) => +d.querySelector('input[type=number]').value === 1);
-    $('#share-wrap').hidden = !alone;
+    room.hidden = nights.length === 0;
+    room.textContent = nights.length ? T(nights.length === 2 ? 'room_two' : nights[0] === '2027-02-14' ? 'room_14' : 'room_15') : '';
   };
   form.addEventListener('change', sync);
   form.addEventListener('input', sync);
@@ -446,12 +435,10 @@
       days[d.dataset.day] = { answer: v, people };
     }
     let room;
-    if (askRoom && !$('#room').hidden) {
-      const need = (form.querySelector('input[name=room]:checked') || {}).value;
-      if (!need) return fail($('#room'), form.querySelector('input[name=room]'), T('e_room'));
-      const nights = [...form.querySelectorAll('.tick[data-night]:not([hidden]) input:checked')].map((i) => i.value);
-      if (need === 'yes' && !nights.length) return fail($('#nights'), form.querySelector('.tick[data-night]:not([hidden]) input'), T('e_nights'));
-      room = { need, nights: need === 'yes' ? nights : [], share: need === 'yes' && !$('#share-wrap').hidden && form.share.checked };
+    if (askRoom) {
+      // Sent so the reply stores the same nights whichever server version reads it; the server works them out too.
+      const nights = roomNightsNow();
+      room = { need: nights.length ? 'yes' : 'no', nights, share: false };
     }
     const arrive = askRoom ? '' : form.arrive_on.value, leave = askRoom ? '' : form.leave_on.value;
     if ((arrive && !leave) || (!arrive && leave)) return fail($('#stay-dates'), arrive ? form.leave_on : form.arrive_on, T('e_both_days'));
