@@ -1,0 +1,48 @@
+// The jharokha page (the draft with the envelope, the date shutters and music), read from its files.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { STRINGS } = require('../seal-v3/strings.js');
+const { EXTRA } = require('../jharokha/words.js');
+const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+const html = read('../jharokha/index.html');
+const live = read('../seal-v3/index.html');
+const scenes = read('../jharokha/scenes.js');
+const css = read('../jharokha/jharokha.css');
+
+test('every label on the jharokha page exists, in English and in Hindi', () => {
+  assert.deepEqual(Object.keys(EXTRA.hi).sort(), Object.keys(EXTRA.en).sort());
+  for (const lang of ['en', 'hi']) for (const [k, v] of Object.entries(EXTRA[lang])) assert.ok(v && v.trim(), `empty ${lang} label ${k}`);
+  const keys = [...html.matchAll(/data-t="([^"]+)"/g), ...scenes.matchAll(/'(jh_[a-z_]+)'/g)].map((m) => m[1]);
+  assert.ok(keys.length > 40);
+  for (const k of keys) assert.ok(k in STRINGS.en || k in EXTRA.en, `missing label ${k}`);
+});
+test('its own labels never replace one of the live page', () => {
+  for (const k of Object.keys(EXTRA.en)) assert.ok(!(k in STRINGS.en), `${k} is already a live label`);
+});
+test('the reply form is the live one: same fields, same ids', () => {
+  const form = (s) => s.match(/<form id="rsvp-form"[\s\S]*?<\/form>/)[0];
+  const names = (s) => [...form(s).matchAll(/\b(?:name|id)="([^"]+)"/g)].map((m) => m[1]).sort();
+  assert.deepEqual(names(html), names(live));
+});
+test('it runs the live scripts, so replies, personal links and languages work the same way', () => {
+  for (const f of ['../config.js', '../seal-v3/mode.js', '../seal-v3/strings.js', '../seal-v3/app.js', '../after.js']) assert.ok(html.includes(`src="${f}?v=`), `${f} is not loaded`);
+  for (const id of ['nav', 'map-main', 'lang-switch', 'programme', 'themes', 'venue-sk', 'rsvp-msg', 'rsvp-lead', 'rsvp-nolink', 'hero-date', 'foot-date']) assert.match(html, new RegExp(`id="${id}"`));
+});
+test('music never plays on a hidden page: it stops when the tab is hidden, the phone is locked or the page is closed', () => {
+  assert.match(scenes, /visibilitychange/);
+  assert.match(scenes, /pagehide/);
+  assert.match(scenes, /document\.hidden/);
+  assert.match(html, /<audio id="music"[^>]*preload="none"/);
+  assert.doesNotMatch(html, /<audio[^>]*autoplay/);
+});
+test('no guest details, keys or outside scripts on the page', () => {
+  assert.doesNotMatch(html + scenes, /<script[^>]+src="https?:/);
+  assert.doesNotMatch(html, /\?code=[A-Z0-9]/);
+});
+test('people who ask for less motion get a still page', () => {
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(scenes, /prefers-reduced-motion: reduce/);
+});

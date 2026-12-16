@@ -12,8 +12,17 @@ All text lives in `config.js`: functions per day, dress hints, themes and venue 
 - **Timings:** come from the planner (Functions, "Show the time on the invite"). They follow the 1 Dec family schedule, which is later than the R20 card: Mehndi 11:30 am, Tilak 2 pm, Sangeet 6:30 pm and Sagai 7 pm on 14 Feb; Haldi 11:30 am and the wedding from 5:30 pm on 15 Feb. `config.js` keeps the same times as the copy shown until the planner answers. A time with no end shows as "From …", and the calendar file then books two hours.
 - **Photos:** drop images in `photos/` and list them in `photos/manifest.json` as `{ "photos": [{ "src": "photos/one.jpg", "alt": "…" }] }`. Keep each under about 300 KB.
 - **Look:** Papa's final card (R20, "Mor Jharokha"): a jharokha with bougainvillea, peacocks and a lotus pond, in cream, blush, maroon and gold. `art/` holds cuts of the card's own pages: the cover with its Hindi text cleared from the arch window (`cover-*.jpg`, the English names are set over it), the arch top and lotus pond of an inside page for the RSVP card and the peacocks and pond for the footer. Fonts: Great Vibes, Cinzel and Cormorant Garamond, in five sizes, nothing under 14px. Colours and sizes are at the top of `styles.css`.
-- **After changing a `.js` or `.css` file:** run `node tools/stamp.mjs`. It puts each file's version on its link in both pages (`app.js?v=…`), so a guest's browser never mixes an old and a new file after an update. The tests fail if a version is out of date.
+- **After changing a `.js` or `.css` file:** run `node tools/stamp.mjs`. It puts each file's version on its link in every page (`app.js?v=…`), so a guest's browser never mixes an old and a new file after an update. The tests fail if a version is out of date.
 - **Share preview:** `og.png` (1200 x 630). After the site URL is known, change `og:image` in `index.html` to the full URL, because WhatsApp needs an absolute link.
+
+## The jharokha page (draft)
+
+`jharokha/` is a second look for the same invite, built in December from two invites Paridhi liked. It is not linked from anywhere and no personal link points to it: guests still get `seal-v3/`. It opens at `/jharokha/`, and a personal link works on it the same way (`/jharokha/?code=…`).
+
+- **Same content, same RSVP:** it loads `config.js`, `seal-v3/mode.js`, `seal-v3/strings.js`, `seal-v3/app.js` and `after.js` unchanged, so the programme, the times from the planner, the languages, the photos rule and the reply form are the live ones. Its own files are `jharokha/index.html`, `jharokha.css`, `scenes.js` (everything that moves) and `words.js` (its few extra labels, English and Hindi; the Hindi is a first draft for the family to check).
+- **What is new:** an envelope with the wax seal that opens on a tap, petals over the jharokha, wine bands with scalloped edges, the date behind two shutters that slide open, a countdown, a small picture for each function, the dress themes as arches to swipe, a stack of photos to swipe and the reply as a letter rising from an envelope. No library is used: plain HTML, CSS and JavaScript.
+- **Music:** the round button at the bottom right. It starts with the tap that opens the envelope and stops whenever the page is hidden, the phone is locked or the page is closed; it comes back only if it was on. Until a track is chosen it plays a soft stand-in made in the browser. To use a real track, add the file (for example `jharokha/music.mp3`, under about 1.5 MB, and only music we may publish) and name it in `data-track` on `<audio id="music">` in `jharokha/index.html`.
+- **Less motion:** with "reduce motion" on, the envelope fades, nothing falls, the date is shown at once and the letter is already out.
 
 ## Run locally
 
