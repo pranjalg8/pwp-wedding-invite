@@ -38,6 +38,15 @@ test('music never plays on a hidden page: it stops when the tab is hidden, the p
   assert.match(html, /<audio id="music"[^>]*preload="none"/);
   assert.doesNotMatch(html, /<audio[^>]*autoplay/);
 });
+test('the stand-in tune is made in the page: loaded before the scenes, no sound file, only the notes of Yaman', () => {
+  const tune = readFileSync(new URL('../jharokha/tune.js', import.meta.url), 'utf8');
+  assert.ok(html.indexOf('src="tune.js') > 0 && html.indexOf('src="tune.js') < html.indexOf('src="scenes.js'));
+  assert.match(scenes, /window\.JHTune/);
+  assert.doesNotMatch(tune, /fetch\(|https?:|\.mp3|\.wav|\.ogg|\.m4a/);
+  const notes = [...tune.slice(tune.indexOf('const PHRASES'), tune.indexOf('const ORDER')).matchAll(/\['([^']*'?)', \d\]|\["([^"]*)", \d\]/g)].map((m) => m[1] || m[2]);
+  assert.ok(notes.length > 40);
+  for (const n of notes) assert.match(n, /^,?[SRGMPDN]'?$/, n);
+});
 test('no guest details, keys or outside scripts on the page', () => {
   assert.doesNotMatch(html + scenes, /<script[^>]+src="https?:/);
   assert.doesNotMatch(html, /\?code=[A-Z0-9]/);

@@ -277,71 +277,21 @@
 
   // ---- music. It plays only while the page is in front: it stops when the tab is hidden, the phone is locked or the
   // page is closed, and comes back only if it was on. The file is named by data-track on <audio id="music">; with none
-  // set, a soft stand-in (a drone and slow plucked notes) is made here in the browser.
+  // set, the stand-in from tune.js (tanpura, santoor, swarmandal) is made here in the browser.
   const btn = $('#music-btn'), audio = $('#music');
   const track = audio && (audio.dataset.track || '').trim();
-  const Ctx = window.AudioContext || window.webkitAudioContext;
+  const Ctx = window.JHTune && (window.AudioContext || window.webkitAudioContext);
   let ctx = null, master = null, timer = 0, on = false;
   const tune = () => {
     master = ctx.createGain();
     master.gain.value = 0;
     master.connect(ctx.destination);
-    const soft = ctx.createBiquadFilter();
-    soft.type = 'lowpass';
-    soft.frequency.value = 850;
-    soft.connect(master);
-    // the drone: Sa, Pa and the upper Sa, each swelling slowly at its own pace
-    [[130.81, 0.05], [196.0, 0.03], [261.63, 0.035]].forEach(([f, v], i) => {
-      const o = ctx.createOscillator(), g = ctx.createGain(), l = ctx.createOscillator(), lg = ctx.createGain();
-      o.type = 'sawtooth';
-      o.frequency.value = f;
-      g.gain.value = v;
-      l.frequency.value = 0.09 + i * 0.04;
-      lg.gain.value = v * 0.6;
-      l.connect(lg).connect(g.gain);
-      o.connect(g).connect(soft);
-      o.start();
-      l.start();
-    });
-    // the plucked notes, with a little echo
-    const echo = ctx.createDelay(1), fb = ctx.createGain(), notes = ctx.createGain();
-    echo.delayTime.value = 0.42;
-    fb.gain.value = 0.28;
-    notes.connect(master);
-    notes.connect(echo);
-    echo.connect(fb).connect(echo);
-    echo.connect(master);
-    const SCALE = [261.63, 293.66, 329.63, 369.99, 392.0, 440.0, 493.88, 523.25, 587.33, 659.25]; // Sa Re Ga Ma(tivra) Pa Dha Ni Sa' Re' Ga'
-    const REST = [0, 2, 4, 7]; // phrases come home to Sa, Ga, Pa or the upper Sa
-    let at = 0, step = 2, n = 0;
-    const pluck = (f, when, len) => {
-      const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'triangle';
-      o2.type = 'sine';
-      o.frequency.value = f;
-      o2.frequency.value = f * 2;
-      g.gain.setValueAtTime(0.0001, when);
-      g.gain.exponentialRampToValueAtTime(0.11, when + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, when + len);
-      o.connect(g);
-      o2.connect(g);
-      g.connect(notes);
-      o.start(when);
-      o2.start(when);
-      o.stop(when + len + 0.05);
-      o2.stop(when + len + 0.05);
-    };
+    const piece = window.JHTune.make(ctx);
+    piece.out.connect(master);
+    piece.schedule(ctx.currentTime + 1.5);
+    // The notes are laid down a second or two ahead; while the page is paused the clock stands still, so nothing piles up.
     timer = setInterval(() => {
-      if (ctx.state !== 'running') return;
-      if (at < ctx.currentTime) at = ctx.currentTime + 0.1;
-      while (at < ctx.currentTime + 1.2) {
-        n++;
-        const end = n % 8 === 0;
-        step = end ? REST[Math.floor(rnd(0, REST.length))] : Math.max(0, Math.min(SCALE.length - 1, step + [-2, -1, -1, 1, 1, 2][Math.floor(rnd(0, 6))]));
-        const len = end ? 3.2 : [0.9, 0.9, 1.4][Math.floor(rnd(0, 3))];
-        pluck(SCALE[step], at, Math.max(1.8, len * 1.6));
-        at += len * 0.62 + (end ? 1.2 : 0);
-      }
+      if (ctx.state === 'running') piece.schedule(ctx.currentTime + 1.5);
     }, 300);
   };
   const paint = () => {
