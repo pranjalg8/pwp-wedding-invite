@@ -211,10 +211,14 @@
       }, calm ? 0 : 300);
     };
     lay();
+    // One print needs no "next": the button and the grab cursor are for a stack of two or more.
+    const many = stack.children.length > 1;
+    $('#stack-next').parentElement.hidden = !many;
+    stack.classList.toggle('is-one', !many);
     $('#stack-next').addEventListener('click', () => next(1));
     let from = null;
     stack.addEventListener('pointerdown', (e) => {
-      if (busy || e.target.closest('li') !== stack.firstElementChild) return;
+      if (busy || !many || e.target.closest('li') !== stack.firstElementChild) return;
       from = { x: e.clientX, y: e.clientY, moved: false, id: e.pointerId };
     });
     stack.addEventListener('pointermove', (e) => {

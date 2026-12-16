@@ -55,3 +55,8 @@ test('people who ask for less motion get a still page', () => {
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(scenes, /prefers-reduced-motion: reduce/);
 });
+test('only the roka photos are on the page: the print and the framed one, no other pictures of the couple', () => {
+  const photos = [...html.matchAll(/data-src="\.\.\/seal-v3\/([^"]+\.jpg)"/g)].map((m) => m[1]);
+  assert.deepEqual(photos, ['us-main-800.jpg', 'us-second-900.jpg']);
+  assert.doesNotMatch(html, /story-\d\.jpg/);
+});
