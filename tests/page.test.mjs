@@ -106,3 +106,10 @@ test('rooms 9 Dec: nights follow the days they are coming; no night picker, no s
   for (const text of [app, rootApp, JSON.stringify(STRINGS.en)]) assert.doesNotMatch(text, /room is arranged|happy to share/i);
   for (const js of [app, rootApp]) assert.match(js, /answerOf\(d\) === 'yes'\)\.map\(\(d\) => d\.dataset\.day\)\.filter\(\(d\) => roomNights\.includes\(d\)\)/);
 });
+
+test('the only photos of the couple on the invite are the roka ones', () => {
+  const shown = [...html.matchAll(/data-src="([^"]+\.jpg)"/g)].map((m) => m[1]).filter((f) => !f.startsWith('../art/'));
+  assert.deepEqual(shown, ['us-main-800.jpg', 'us-second-900.jpg']);
+  assert.doesNotMatch(html, /story-\d\.jpg|polaroids/);
+  for (const n of [1, 2, 3, 4]) assert.ok(!existsSync(new URL(`../seal-v3/story-${n}.jpg`, import.meta.url)));
+});

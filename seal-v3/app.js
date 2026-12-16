@@ -324,7 +324,7 @@
   // show only those days. Replies may still be closed; then the form says so.
   // The couple's photos: not on family links (13 Feb households). With a code they wait for the planner's answer, so a
   // family page neither shows nor downloads them; if the answer does not come, they stay off.
-  // mode.photos: 'all' (couple photo, story, roka), 'roka' (the roka photo only) or 'none'.
+  // mode.photos: 'all' (couple photo, hashtag line, roka photo), 'roka' (the roka photo only) or 'none'.
   const showPhotos = (which = 'all') => {
     // Anyone shown no couple photo up top opens on the card's painting instead (see .card in seal.css).
     if (which !== 'all') {
