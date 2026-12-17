@@ -172,7 +172,7 @@ html.photos-roka .us-frame, html.photos-roka #story { display: none; }
 @media (min-width: 900px) { html.photos-roka .hero-us { grid-template: auto auto / 1fr; min-height: 0; padding-top: 140px; } html.photos-roka .us-head { align-self: end; } }
 /* Hindi pages */
 /* the couple's names on a Hindi page, in Amita as on Papa's card (प्रांजल संग परिधि) */
-.names-hi, html[lang="hi"] .hero-us h1.names-hi { font-family: 'Amita', 'Tiro Devanagari Hindi', serif; font-weight: 700; letter-spacing: 0; }
+.names-hi, html[lang="hi"] .hero-us h1.names-hi, html[lang="hi"] .jh-family .jh-family-name { font-family: 'Amita', 'Tiro Devanagari Hindi', serif; font-weight: 700; letter-spacing: 0; }
 .names-hi span { font-weight: 400; }
 html[lang="hi"] body { font-family: 'Tiro Devanagari Hindi', 'Cormorant Garamond', serif; }
 html[lang="hi"] h2, html[lang="hi"] h3, html[lang="hi"] h4, html[lang="hi"] .nav a, html[lang="hi"] .btn { font-family: 'Tiro Devanagari Hindi', serif; letter-spacing: 0; text-transform: none; }
