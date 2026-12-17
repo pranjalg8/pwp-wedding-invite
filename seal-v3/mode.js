@@ -22,6 +22,10 @@
     const part = h < 12 ? 'प्रातः' : h < 16 ? 'दोपहर' : h < 19 ? 'सायंकाल' : 'रात्रि';
     return `${part} ${h % 12 || 12}:${m[2]} बजे से`;
   }
+  // The planner writes midday as "12:00 pm"; the card says "12:00 noon", which nobody can misread.
+  function enTime(time) {
+    return String(time || '').replace(/(^|[^\d:])12(?::00)?\s*p\.?m\.?(?=\s|$)/gi, '$112:00 noon');
+  }
   // A plain link (no household code) can still be one of the two one-day cards: ?card=15feb is 15 Feb only, and
   // ?card=baraat is 15 Feb from the Baraat. Anything else is the two-day card. A personal link's own card always wins.
   const CARDS = { '15feb': 'day2', baraat: 'wedding' };
@@ -30,7 +34,7 @@
     const v = m ? m[1].trim().toLowerCase() : '';
     return Object.prototype.hasOwnProperty.call(CARDS, v) ? CARDS[v] : null;
   }
-  const api = { pageMode, hiTime, cardKind };
+  const api = { pageMode, hiTime, enTime, cardKind };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else Object.assign(root, api);
 })(this);
