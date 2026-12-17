@@ -1,4 +1,4 @@
-// Puts a version on each local script and stylesheet link in the two invite pages: "app.js?v=1a2b3c4d", where the
+// Puts a version on each local script and stylesheet link in the invite pages: "app.js?v=1a2b3c4d", where the
 // version is the start of the file's SHA-256. GitHub Pages lets browsers keep a file for 10 minutes, so without it a
 // guest could get the new app.js with the old strings.js after an update and see no programme.
 // Run `node tools/stamp.mjs` after changing any .js or .css file; `--check` only reports (the tests use it).
@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const PAGES = ['index.html', 'seal-v3/index.html'];
+const PAGES = ['index.html', 'seal-v3/index.html', 'jharokha/index.html'];
 // src="x.js" or href="x.css", optionally with ?v=…, never an http(s) or // address.
 const LINK = /(\b(?:src|href)=")(?!https?:|\/\/)([^"?#]+\.(?:js|css))(?:\?v=[0-9a-f]*)?"/g;
 

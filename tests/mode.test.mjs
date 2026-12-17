@@ -45,3 +45,13 @@ test('Hindi names cover the planner keys still in use (mehndi, sagai, shaadi) an
   assert.equal(STRINGS.part.Daytime, 'दिन में');
   assert.ok(STRINGS.part.Evening);
 });
+
+test('a plain link can name a one-day card: 15feb is 15 Feb only, baraat is 15 Feb from the Baraat', () => {
+  const { cardKind } = require('../seal-v3/mode.js');
+  assert.equal(cardKind('?card=15feb'), 'day2');
+  assert.equal(cardKind('?card=baraat'), 'wedding');
+  assert.equal(cardKind('?x=1&card=BARAAT'), 'wedding');
+  // the first card in the link counts (the short link pages put theirs first)
+  assert.equal(cardKind('?card=15feb&card=baraat'), 'day2');
+  for (const s of ['', '?', '?card=', '?card=both', '?card=day1', '?card=constructor', '?postcard=baraat', null, undefined]) assert.equal(cardKind(s), null, String(s));
+});
