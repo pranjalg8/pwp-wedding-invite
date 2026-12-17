@@ -138,8 +138,11 @@
   // ---- programme: every day the household is invited to, laid out like the programme page of the card
   const programme = $('#programme');
   // "11:00 am" alone means it starts then; "11:00 am to 1:00 pm" is a range.
-  const timeLabel = (f) =>
-    lang === 'hi' ? hiTime(f.start) || STRINGS.part[f.part] || f.part : f.time ? (/ to /.test(f.time) ? f.time : `From ${f.time}`) : f.part;
+  const timeLabel = (f) => {
+    if (lang === 'hi') return hiTime(f.start) || STRINGS.part[f.part] || f.part;
+    const time = enTime(f.time);
+    return time ? (/ to /.test(time) ? time : `From ${time}`) : f.part;
+  };
   const fnName = (f) => (lang === 'hi' ? STRINGS.fn[f.key] : STRINGS.fnEn[f.key]) || f.name;
   const fnBlurb = (f) => (STRINGS.blurb[lang] || STRINGS.blurb.en)[f.key] || '';
   const locale = () => (lang === 'hi' ? 'hi-IN' : 'en-GB');

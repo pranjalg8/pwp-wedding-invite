@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { pageMode, hiTime } = require('../seal-v3/mode.js');
+const { pageMode, hiTime, enTime } = require('../seal-v3/mode.js');
 const { STRINGS } = require('../seal-v3/strings.js');
 
 const reply = (o = {}) => ({ open: true, days: ['2027-02-15'], max: 2, kind: 'day2', room: true, ...o });
@@ -36,6 +36,19 @@ test('Hindi times follow the card: part of day, then "बजे से"', () => 
   assert.equal(hiTime('10:00'), 'प्रातः 10:00 बजे से');
   assert.equal(hiTime('19:00'), 'रात्रि 7:00 बजे से');
   assert.equal(hiTime(''), '');
+});
+test('English times say noon for midday, and leave every other time alone', () => {
+  assert.equal(enTime('12:00 pm'), '12:00 noon');
+  assert.equal(enTime('12 PM'), '12:00 noon');
+  assert.equal(enTime('12:00 pm to 2:00 pm'), '12:00 noon to 2:00 pm');
+  assert.equal(enTime('12:00 noon'), '12:00 noon');
+  assert.equal(enTime('12:30 pm'), '12:30 pm');
+  assert.equal(enTime('5:00 pm'), '5:00 pm');
+  assert.equal(enTime('2:12 pm'), '2:12 pm');
+  assert.equal(enTime('11:00 am to 12:00 pm'), '11:00 am to 12:00 noon');
+  assert.equal(enTime('12:00 am'), '12:00 am');
+  assert.equal(enTime(''), '');
+  assert.equal(enTime(undefined), '');
 });
 test('every English string has a Hindi draft', () => {
   assert.deepEqual(Object.keys(STRINGS.hi).sort(), Object.keys(STRINGS.en).sort());

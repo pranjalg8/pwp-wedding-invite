@@ -123,7 +123,7 @@
   // After the wedding the form, the RSVP links and the countdown are hidden; nothing can be sent.
   const style = doc.createElement('style');
   style.textContent = [
-    '.reply-by{font-weight:600;margin-top:.25em}',
+    '.reply-by{font-weight:600;margin-top:.25em;text-align:center}',
     '.after-wedding #rsvp,.after-wedding .nav-rsvp,.after-wedding .hero-cta,.after-wedding #countdown{display:none!important}',
     '.thanks{text-align:center}.thanks .thanks-sign{font-style:italic;margin:1em 0}',
   ].join('');
