@@ -128,6 +128,16 @@ body { overflow-x: clip; }
 .jh-greet[hidden] { display: none; }
 .jh-invite-line { max-width: 22em; margin: 0 auto; font: 500 26px/1.35 var(--serif); text-wrap: balance; }
 html[lang='hi'] .jh-invite-line { font-size: 23px; line-height: 1.6; }
+/* The two families under the invitation line, as the printed card names them: each of us with grandparents and
+   parents, then the hosts. Names in the page's name faces, every other line upright at body size. */
+.jh-family { max-width: 24em; margin: 30px auto 0; padding-top: 28px; border-top: 1px solid color-mix(in srgb, var(--gilt) 55%, transparent); }
+.jh-family p { margin: 0; font: 500 var(--t-body)/1.5 var(--serif); text-wrap: balance; }
+.jh-family .jh-family-name { margin-bottom: 2px; font: 400 40px/1.2 var(--script); color: var(--gilt); }
+/* in Hindi the two names take the face the couple's names already have (seal.css) */
+html[lang='hi'] .jh-family .jh-family-name { font-size: 30px; line-height: 1.5; }
+.jh-family .jh-family-and { margin: 12px 0 8px; font: 600 22px/1.2 var(--serif); color: var(--gilt); }
+.jh-hosts { margin-top: 28px; }
+.jh-family .jh-hosts-label { font-weight: 700; color: var(--gilt); }
 
 /* ---- the date behind the shutters */
 .jh-date { text-align: center; overflow-x: clip; }

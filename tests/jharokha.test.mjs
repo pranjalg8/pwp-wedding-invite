@@ -144,3 +144,17 @@ test('a personal link is greeted by name: the planner\'s greeting has a place, h
   assert.doesNotMatch(app, /hello\.innerHTML/);
   assert.doesNotMatch(live, /id="hero-greet"/);
 });
+test('17 Dec: the families are named as on the printed card: grandparents, parents and hosts, no relatives\' list, no phone numbers', () => {
+  const block = html.slice(html.indexOf('<div class="jh-family"'), html.indexOf('</section>', html.indexOf('<div class="jh-family"')));
+  for (const k of ['jh_groom', 'jh_groom_gp', 'jh_groom_p', 'jh_with', 'jh_bride', 'jh_bride_gp', 'jh_bride_p', 'jh_hosts_label', 'jh_hosts']) {
+    assert.match(block, new RegExp(`data-t="${k}"`), `${k} is not in the family block`);
+    assert.ok(EXTRA.en[k] && EXTRA.hi[k], `${k} needs both languages`);
+  }
+  // the page's built-in English is the same wording as the label, so nothing jumps when the scripts start
+  for (const k of ['jh_groom_gp', 'jh_groom_p', 'jh_bride_gp', 'jh_bride_p', 'jh_hosts']) assert.ok(block.includes(`>${EXTRA.en[k]}<`), `${k} differs from its label`);
+  assert.match(html, /<p class="jh-invite-line"[^>]*>[^<]*<\/p>\s*<!--[^>]*-->\s*<div class="jh-family" id="family" data-rise>/);
+  // the card's contact numbers and its uncles, aunts and cousins stay off the page
+  assert.doesNotMatch(html + JSON.stringify(EXTRA), /\d{10}/);
+  assert.doesNotMatch(JSON.stringify(EXTRA), /बुआ|मामा|मौसी|चाचा|दीदी|जीजा|संपर्क/);
+  assert.doesNotMatch(live, /class="jh-family"/);
+});

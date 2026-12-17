@@ -18,8 +18,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Amita:wght@400;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="../art/r24-hero-800.jpg" imagesrcset="../art/r24-hero-800.jpg 800w, ../art/r24-hero-1200.jpg 1200w" imagesizes="(min-width: 560px) 560px, 100vw" />
   <link rel="stylesheet" href="../styles.css?v=a05a366c" />
-  <link rel="stylesheet" href="../seal-v3/seal.css?v=3ccdbd14" />
-  <link rel="stylesheet" href="jharokha.css?v=75cb4976" />
+  <link rel="stylesheet" href="../seal-v3/seal.css?v=93269948" />
+  <link rel="stylesheet" href="jharokha.css?v=a85668df" />
   <!-- The envelope shows on every visit: the tap that opens it is also what lets the music start. Without scripts the
        page simply opens. -->
   <script>document.documentElement.classList.add('jh-js', 'jh-sealed')</script>
@@ -117,6 +117,25 @@
       <!-- With a personal link the planner sends the household's greeting ("Namaste Mohan ji", "Dear Kabir"); app.js fills it in. -->
       <p class="jh-greet" id="hero-greet" translate="no" hidden></p>
       <p class="jh-invite-line" data-t="jh_invite" data-rise>Together with our families, we invite you to celebrate our wedding.</p>
+      <!-- The two families, as the family's printed card (14 Dec 2026) names them: grandparents and parents under each
+           of us, then the hosts. The card's list of relatives and its phone numbers stay off this page (Pranjal, 17 Dec). -->
+      <div class="jh-family" id="family" data-rise>
+        <div class="jh-family-of">
+          <p class="jh-family-name" data-t="jh_groom" translate="no">Pranjal</p>
+          <p data-t="jh_groom_gp">Grandson of the late Smt. Vigyan Devi and Shri Bihari Lal</p>
+          <p data-t="jh_groom_p">Son of Smt. Sushma and Shri Dinesh Chandra</p>
+        </div>
+        <p class="jh-family-and" data-t="jh_with">&amp;</p>
+        <div class="jh-family-of">
+          <p class="jh-family-name" data-t="jh_bride" translate="no">Paridhi</p>
+          <p data-t="jh_bride_gp">Granddaughter of the late Smt. Indu Devi and the late Shri Mahendra Kumar</p>
+          <p data-t="jh_bride_p">Daughter of Smt. Kislay and Shri Pradeep Kumar</p>
+        </div>
+        <div class="jh-hosts">
+          <p class="jh-hosts-label" data-t="jh_hosts_label">With warm regards</p>
+          <p data-t="jh_hosts" translate="no">Shri Bihari Lal Gupta, Shri Amar Chandra Gupta, Shri Dinesh Chandra Gupta and the whole Gupta family</p>
+        </div>
+      </div>
     </section>
 
     <!-- The date waits behind the jharokha's shutters: slide them or press the button. Without scripts, or with
@@ -299,7 +318,7 @@
   <script src="../config.js?v=21fa661b"></script>
   <script src="../seal-v3/mode.js?v=791e369a"></script>
   <script src="../seal-v3/strings.js?v=b977f6bb"></script>
-  <script src="words.js?v=ac3c8de0"></script>
+  <script src="words.js?v=80354553"></script>
   <script src="tune.js?v=9a15bdc0"></script>
   <script src="scenes.js?v=fcbc0a39"></script>
   <script src="../seal-v3/app.js?v=4a2b0d65"></script>
