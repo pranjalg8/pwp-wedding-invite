@@ -8,7 +8,7 @@
       maps: 'Open in Maps', rsvp_lead: 'Who is coming on each day?', your_name: 'Your name', yes: 'Joyfully coming', maybe: 'Not sure yet',
       no: "Can't make it", how_many: 'How many people', more: 'Anything else?', note: 'Food, travel or anything we should know (optional)',
       send: 'Send RSVP', add_cal: 'Add to calendar', d13: 'Saturday 13 February', d14: 'Sunday 14 February', d15: 'Monday 15 February',
-      fn14: 'Tilak, Ring ceremony and Sangeet', fn15: 'Phoolon ki Holi, Baraat and Jaymala', fn15w: 'Baraat and Jaymala, from 5 pm',
+      fn14: 'Tilak, Ring ceremony and Sangeet', fn15: 'Phoolon ki Holi and Baraat', fn15w: 'Baraat, from 5 pm',
       date2: '14 – 15 February 2027', date1: 'Monday, 15 February 2027',
       // venues
       hero_place: 'Royal Pepper, Kathuwas', rp_name: 'Royal Pepper Hotels & Resorts', rp_short: 'Royal Pepper',
@@ -41,7 +41,7 @@
       maps: 'मैप में देखें', rsvp_lead: 'किस दिन कौन पधार रहे हैं?', your_name: 'आपका नाम', yes: 'अवश्य आएँगे', maybe: 'अभी निश्चित नहीं',
       no: 'नहीं आ पाएँगे', how_many: 'कितने लोग', more: 'कुछ और?', note: 'भोजन, यात्रा या कोई और बात (वैकल्पिक)',
       send: 'उत्तर भेजें', add_cal: 'कैलेंडर में जोड़ें', d13: 'शनिवार, 13 फ़रवरी', d14: 'रविवार, 14 फ़रवरी', d15: 'सोमवार, 15 फ़रवरी',
-      fn14: 'तिलक, रिंग सेरेमनी एवं संगीत', fn15: 'फूलों की होली, बारात एवं जयमाला', fn15w: 'बारात एवं जयमाला, सायंकाल 5:00 बजे से',
+      fn14: 'तिलक, रिंग सेरेमनी एवं संगीत', fn15: 'फूलों की होली एवं बारात', fn15w: 'बारात, सायंकाल 5:00 बजे से',
       date2: '14 – 15 फ़रवरी 2027', date1: 'सोमवार, 15 फ़रवरी 2027',
       hero_place: 'रॉयल पेपर, कठूवास', rp_name: 'रॉयल पेपर होटल्स एंड रिसॉर्ट्स', rp_short: 'रॉयल पेपर',
       rp_address: '87 माइलस्टोन, जयपुर–दिल्ली एक्सप्रेसवे, कठूवास, निकट रेवाड़ी, हरियाणा',

@@ -127,3 +127,12 @@ test('17 Dec: no Jaymala row, as on the printed card; the planner still lists it
   assert.deepEqual(kept({})(live).length, 3);
   assert.match(app, /const fns = Array\.isArray\(d\.functions\) \? kept\(d\.functions\) : \[\];/);
 });
+
+test('17 Dec: the reply form names 15 Feb without Jaymala (Pranjal kept "Baraat" for the evening)', async () => {
+  const fs = await import('node:fs');
+  const read = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
+  for (const p of ['../seal-v3/strings.js', '../seal-v3/index.html', '../jharokha/index.html', '../baraat/index.html']) {
+    assert.ok(!/fn15w?: '[^']*(Jaymala|जयमाला)|legend-15[^<]*>[^<]*Jaymala|og:description[^>]*Jaymala/.test(read(p)), p);
+  }
+  assert.match(read('../seal-v3/strings.js'), /fn15w: 'Baraat, from 5 pm'/);
+});
