@@ -19,7 +19,7 @@
   <link rel="preload" as="image" href="../art/r24-hero-800.jpg" imagesrcset="../art/r24-hero-800.jpg 800w, ../art/r24-hero-1200.jpg 1200w" imagesizes="(min-width: 560px) 560px, 100vw" />
   <link rel="stylesheet" href="../styles.css?v=a05a366c" />
   <link rel="stylesheet" href="../seal-v3/seal.css?v=54a7aebe" />
-  <link rel="stylesheet" href="jharokha.css?v=f5187aab" />
+  <link rel="stylesheet" href="jharokha.css?v=e3f49c46" />
   <!-- The envelope shows on every visit: the tap that opens it is also what lets the music start. Without scripts the
        page simply opens. -->
   <script>document.documentElement.classList.add('jh-js', 'jh-sealed')</script>
@@ -49,7 +49,7 @@
     (function () {
       var root = document.documentElement, env = document.getElementById('envelope');
       var setRest = function (on) {
-        ['#nav', '#music-btn', '#top', '#main', 'footer'].forEach(function (s) { var n = document.querySelector(s); if (n) n.inert = on; });
+        ['#nav', '#top', '#main', 'footer'].forEach(function (s) { var n = document.querySelector(s); if (n) n.inert = on; });
       };
       var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var done = false;
@@ -81,15 +81,15 @@
       <a href="#venue" data-t="nav_venue">Venue</a>
       <a href="#theme" data-t="nav_dress">Dress</a>
     </nav>
+    <button class="jh-music" id="music-btn" type="button" aria-pressed="false" aria-label="Play music" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="jh-note" d="M9 17.5V6.2l9-2v10.3M9 17.5a2.5 2.5 0 1 1-2.5-2.5A2.5 2.5 0 0 1 9 17.5Zm9-3a2.5 2.5 0 1 1-2.5-2.5 2.5 2.5 0 0 1 2.5 2.5Z" /><path class="jh-mute" d="M4 4l16 16" /></svg>
+    </button>
     <button class="nav-lang" type="button" id="lang-switch" lang="hi" aria-label="हिंदी में पढ़ें" hidden>हिंदी</button>
     <a class="nav-rsvp" href="#rsvp" data-t="rsvp">RSVP</a>
   </header>
-  <!-- Music: on from the tap that opens the envelope, off with one tap here, and always off when the page is hidden
-       or the phone is locked. data-track on the audio element names the file; left empty, a soft stand-in tune is
-       made in the browser until Pranjal and Paridhi pick their track. -->
-  <button class="jh-music" id="music-btn" type="button" aria-pressed="false" aria-label="Play music" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="jh-note" d="M9 17.5V6.2l9-2v10.3M9 17.5a2.5 2.5 0 1 1-2.5-2.5A2.5 2.5 0 0 1 9 17.5Zm9-3a2.5 2.5 0 1 1-2.5-2.5 2.5 2.5 0 0 1 2.5 2.5Z" /><path class="jh-mute" d="M4 4l16 16" /></svg>
-  </button>
+  <!-- Music: the button sits in the bar. On from the tap that opens the envelope, off with one tap there, and always
+       off when the page is hidden or the phone is locked. data-track on the audio element names the file; left empty,
+       a soft stand-in tune is made in the browser until Pranjal and Paridhi pick their track. -->
   <audio id="music" loop preload="none" data-track=""></audio>
 
   <div class="jh-page">
@@ -112,7 +112,8 @@
 
   <main id="main" tabindex="-1">
     <section class="jh-band jh-invite" id="invite">
-      <img class="jh-invite-mark" src="../seal-v3/pp-seal.webp" width="320" height="320" loading="lazy" decoding="async" alt="P &amp; P monogram" data-rise />
+      <!-- The card's lotus, in gold on the wine. The monogram is kept for the seal and the footer. -->
+      <svg class="jh-invite-motif" viewBox="0 0 48 48" aria-hidden="true" focusable="false" data-rise><path d="M6 38c6-3 30-3 36 0c-6 4-30 4-36 0Z" fill="#b08532"/><path d="M24 37c-10 0-16-6-17-15c9 1 15 6 17 15ZM24 37c10 0 16-6 17-15c-9 1-15 6-17 15Z" fill="#d9b56a"/><path d="M24 37c-7-3-11-10-9-19c7 4 10 10 9 19ZM24 37c7-3 11-10 9-19c-7 4-10 10-9 19Z" fill="#ecd29a"/><path d="M24 37c-6-6-7-15 0-25c7 10 6 19 0 25Z" fill="#fbeee2"/></svg>
       <p class="jh-invite-line" data-t="jh_invite" data-rise>Together with our families, we invite you to celebrate our wedding.</p>
     </section>
 
@@ -124,6 +125,7 @@
         <div class="jh-window" id="reveal" data-rise>
           <div class="jh-window-in">
             <p class="jh-when" id="hero-date" data-t="date2">14 – 15 February 2027</p>
+            <p class="jh-days" data-t="jh_weekdays">Sunday &amp; Monday</p>
             <p class="jh-where" data-t="rp_short">Royal Pepper</p>
           </div>
           <div class="jh-shutter jh-shutter-l" aria-hidden="true"></div>
@@ -295,9 +297,9 @@
   <script src="../config.js?v=1561a06a"></script>
   <script src="../seal-v3/mode.js?v=a4f2e132"></script>
   <script src="../seal-v3/strings.js?v=2c5bca40"></script>
-  <script src="words.js?v=328768af"></script>
+  <script src="words.js?v=ac3c8de0"></script>
   <script src="tune.js?v=9a15bdc0"></script>
-  <script src="scenes.js?v=acfc7b75"></script>
+  <script src="scenes.js?v=b8e59368"></script>
   <script src="../seal-v3/app.js?v=0d858288"></script>
   <script src="../after.js?v=bc568660"></script>
 </body>

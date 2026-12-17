@@ -1,5 +1,5 @@
-// What moves on the jharokha page: petals, the shutters over the date, the countdown, a small picture for each
-// function, the dress arches, the stack of photos, the letter in its envelope, and the music.
+// What moves on the jharokha page: petals, the shutters over the date, the countdown, a small painted picture for
+// each function, the dress arches, the stack of photos, the letter in its envelope, and the music.
 // The RSVP, the personal links, the languages and the programme itself stay in ../seal-v3/app.js, unchanged.
 // No library: plain browser features only, so the page stays a few small files.
 (function () {
@@ -114,16 +114,17 @@
     win.addEventListener('pointercancel', drop);
   } else showCount();
 
-  // ---- a small picture for each function, by its planner key
+  // ---- a small painted picture for each function, by its planner key. Flat filled shapes in the card art's own
+  // colours, so they sit with the painted pieces instead of looking drawn on in pen.
   const ICONS = {
-    tilak: '<path d="M9 27h30"/><path d="M11 27c0 7 6 11 13 11s13-4 13-11"/><path class="jh-fill" d="M24 9c4 5 5 9 0 13c-5-4-4-8 0-13Z"/>',
-    sangeet: '<circle cx="19" cy="29" r="9"/><circle cx="30" cy="29" r="9"/><path class="jh-fill" d="M19 11l4 4l-4 4l-4-4Z"/>',
-    sagai: '<circle cx="19" cy="29" r="9"/><circle cx="30" cy="29" r="9"/><path class="jh-fill" d="M19 11l4 4l-4 4l-4-4Z"/>',
-    haldi: '<circle class="jh-fill" cx="24" cy="24" r="4.5"/><circle cx="24" cy="13" r="5"/><circle cx="31.800" cy="16.200" r="5"/><circle cx="35" cy="24" r="5"/><circle cx="31.800" cy="31.800" r="5"/><circle cx="24" cy="35" r="5"/><circle cx="16.200" cy="31.800" r="5"/><circle cx="13" cy="24" r="5"/><circle cx="16.200" cy="16.200" r="5"/>',
-    baraat: '<ellipse cx="13" cy="27" rx="4" ry="9"/><ellipse cx="35" cy="27" rx="4" ry="9"/><path d="M13 18h22M13 36h22"/><path d="M13 18l5.500 18l5.500-18l5.500 18l5.500-18"/><path d="M13 18c4-10 18-10 22 0"/>',
-    jaymala: '<path d="M10 10c0 34 28 34 28 0"/><circle class="jh-fill" cx="24" cy="36" r="4"/><circle cx="12" cy="20" r="3"/><circle cx="16" cy="29" r="3"/><circle cx="32" cy="29" r="3"/><circle cx="36" cy="20" r="3"/>',
-    mandap_cheekat: '<path d="M17 23c-6 5-4 15 7 15s13-10 7-15Z"/><path d="M17 23h14M19 19h10"/><circle class="jh-fill" cx="24" cy="13" r="4"/><path d="M19 19c-4-2-6-5-5-9c3 1 5 4 5 9ZM29 19c4-2 6-5 5-9c-3 1-5 4-5 9Z"/>',
-    lotus: '<path d="M24 35c-6-5-7-12 0-20c7 8 6 15 0 20Z"/><path d="M24 35c-8-1-13-6-14-13c7 0 12 5 14 13ZM24 35c8-1 13-6 14-13c-7 0-12 5-14 13Z"/><path d="M12 38h24"/>',
+    tilak: '<ellipse cx="24" cy="36" rx="18" ry="5" fill="#b08532"/><ellipse cx="24" cy="34.5" rx="15" ry="3.4" fill="#f3c04b"/><path d="M14 27h20c0 5-4 8-10 8s-10-3-10-8Z" fill="#932043"/><path d="M14 27h20v2H14Z" fill="#b08532"/><path d="M24 8c5 6 6 11 0 17c-6-6-5-11 0-17Z" fill="#e8921a"/><path d="M24 15c2.300 3 2.600 5.500 0 8.500c-2.600-3-2.300-5.500 0-8.500Z" fill="#f3c04b"/>',
+    sagai: '<path fill-rule="evenodd" d="M18 19a10.500 10.500 0 1 0 .01 0ZM18 23a6.500 6.500 0 1 1-.01 0Z" fill="#b08532"/><path fill-rule="evenodd" d="M30 19a10.500 10.500 0 1 0 .01 0ZM30 23a6.500 6.500 0 1 1-.01 0Z" fill="#f3c04b"/><path d="M18 8l5.500 5.500L18 19l-5.500-5.500Z" fill="#c2185b"/><path d="M18 8l5.500 5.500h-11Z" fill="#e58aa6"/>',
+    sangeet: '<path fill-rule="evenodd" d="M18 19a10.500 10.500 0 1 0 .01 0ZM18 23a6.500 6.500 0 1 1-.01 0Z" fill="#b08532"/><path fill-rule="evenodd" d="M30 19a10.500 10.500 0 1 0 .01 0ZM30 23a6.500 6.500 0 1 1-.01 0Z" fill="#f3c04b"/><path d="M18 8l5.500 5.500L18 19l-5.500-5.500Z" fill="#c2185b"/><path d="M18 8l5.500 5.500h-11Z" fill="#e58aa6"/>',
+    haldi: '<path d="M24 44c-9 0-13-4-14-9c7-1 12 2 14 9Z" fill="#4f7a52"/><path d="M24 44c9 0 13-4 14-9c-7-1-12 2-14 9Z" fill="#4f7a52"/><circle cx="34.5" cy="22" r="6" fill="#e8921a"/><circle cx="31.4" cy="29.4" r="6" fill="#e8921a"/><circle cx="24" cy="32.5" r="6" fill="#e8921a"/><circle cx="16.6" cy="29.4" r="6" fill="#e8921a"/><circle cx="13.5" cy="22" r="6" fill="#e8921a"/><circle cx="16.6" cy="14.6" r="6" fill="#e8921a"/><circle cx="24" cy="11.5" r="6" fill="#e8921a"/><circle cx="31.4" cy="14.6" r="6" fill="#e8921a"/><circle cx="29.2" cy="24.1" r="4.2" fill="#f3c04b"/><circle cx="26.1" cy="27.2" r="4.2" fill="#f3c04b"/><circle cx="21.9" cy="27.2" r="4.2" fill="#f3c04b"/><circle cx="18.8" cy="24.1" r="4.2" fill="#f3c04b"/><circle cx="18.8" cy="19.9" r="4.2" fill="#f3c04b"/><circle cx="21.9" cy="16.8" r="4.2" fill="#f3c04b"/><circle cx="26.1" cy="16.8" r="4.2" fill="#f3c04b"/><circle cx="29.2" cy="19.9" r="4.2" fill="#f3c04b"/><circle cx="24" cy="22" r="3.6" fill="#c9650f"/>',
+    baraat: '<path d="M12 15h24v20H12Z" fill="#932043"/><path d="M12 15l4 10l-4 10ZM20 15l4 10l4-10ZM20 35l4-10l4 10ZM36 15l-4 10l4 10ZM16 25l4-10l-8 0ZM16 25l4 10l-8 0ZM32 25l-4-10l8 0ZM32 25l-4 10l8 0Z" fill="#c2185b"/><path d="M12 13h24v3H12ZM12 34h24v3H12Z" fill="#b08532"/><ellipse cx="12" cy="25" rx="4.500" ry="12" fill="#f3c04b"/><ellipse cx="12" cy="25" rx="2.200" ry="7" fill="#b08532"/><ellipse cx="36" cy="25" rx="4.500" ry="12" fill="#f3c04b"/><ellipse cx="36" cy="25" rx="2.200" ry="7" fill="#b08532"/><path d="M8 12c8-9 24-9 32 0l-2.200 2c-7-7.500-20.600-7.500-27.600 0Z" fill="#e8921a"/>',
+    jaymala: '<circle cx="9" cy="9" r="4.3" fill="#e8921a"/><circle cx="9.7" cy="16.4" r="3.6" fill="#c2185b"/><circle cx="11.9" cy="23.1" r="4.3" fill="#e8921a"/><circle cx="15.2" cy="28.4" r="3.6" fill="#c2185b"/><circle cx="19.4" cy="31.8" r="4.3" fill="#e8921a"/><circle cx="24" cy="33" r="3.6" fill="#c2185b"/><circle cx="28.6" cy="31.8" r="4.3" fill="#e8921a"/><circle cx="32.8" cy="28.4" r="3.6" fill="#c2185b"/><circle cx="36.1" cy="23.1" r="4.3" fill="#e8921a"/><circle cx="38.3" cy="16.4" r="3.6" fill="#c2185b"/><circle cx="39" cy="9" r="4.3" fill="#e8921a"/><path d="M24 36l3.500 8h-7Z" fill="#b08532"/><circle cx="24" cy="33" r="4.6" fill="#f3c04b"/>',
+    mandap_cheekat: '<path d="M24 20c-5-1-9-4-10-9c5 0 9 3 10 9ZM24 20c5-1 9-4 10-9c-5 0-9 3-10 9ZM24 20c-3-4-3-9 0-13c3 4 3 9 0 13Z" fill="#4f7a52"/><circle cx="24" cy="14.5" r="5" fill="#e8921a"/><path d="M17 20h14v3H17Z" fill="#b08532"/><path d="M18 23c-8 4-7 19 6 19s14-15 6-19Z" fill="#932043"/><path d="M12.600 30h22.800v3.600H12.600Z" fill="#f3c04b"/>',
+    lotus: '<path d="M6 38c6-3 30-3 36 0c-6 4-30 4-36 0Z" fill="#4f7a52"/><path d="M24 37c-10 0-16-6-17-15c9 1 15 6 17 15ZM24 37c10 0 16-6 17-15c-9 1-15 6-17 15Z" fill="#e58aa6"/><path d="M24 37c-7-3-11-10-9-19c7 4 10 10 9 19ZM24 37c7-3 11-10 9-19c-7 4-10 10-9 19Z" fill="#c2185b"/><path d="M24 37c-6-6-7-15 0-25c7 10 6 19 0 25Z" fill="#932043"/>',
   };
   ICONS.shaadi = ICONS.baraat;
   ICONS.mehndi = ICONS.lotus;

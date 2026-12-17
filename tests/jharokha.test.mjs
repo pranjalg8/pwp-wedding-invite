@@ -60,3 +60,79 @@ test('only the roka photos are on the page: the print and the framed one, no oth
   assert.deepEqual(photos, ['us-main-800.jpg', 'us-second-900.jpg']);
   assert.doesNotMatch(html, /story-\d\.jpg/);
 });
+
+// ---- the designer review of 16 December: the nine fixes built on this page
+test('English numerals are lining figures everywhere, so 14 and 15 never read as "I4" and "I5"', () => {
+  assert.match(css, /body, body \*, body \*::before, body \*::after \{[^}]*font-variant-numeric: lining-nums !important;[^}]*font-feature-settings: 'lnum' 1[^}]*!important/);
+  // the countdown keeps its figures in columns without losing the lining ones
+  assert.match(css, /\.jh-count b \{ font-variant-numeric: tabular-nums lining-nums !important; \}/);
+});
+test('no polka dots: the envelope, the shutters and the wide-screen surround wear the jaali', () => {
+  assert.doesNotMatch(css, /radial-gradient\(circle, transparent/);
+  assert.match(css, /\.jh-sealed \.jh-envelope \{[^}]*var\(--jh-jaali\)/);
+  assert.match(css, /\.jh-shutter-l \{[^}]*var\(--jh-jaali-wine\)/);
+  assert.match(css, /\.jh-shutter-r \{[^}]*var\(--jh-jaali-wine\)/);
+  assert.match(css, /body \{ background: var\(--paper\) var\(--jh-jaali-pale\)/);
+  // "Tap the seal to open" sits on a plain panel, not on the pattern
+  assert.match(css, /\.jh-env-open \{[^}]*background: var\(--panel\)/);
+});
+test('two frame shapes only: the scalloped arch and a ruled panel, with no pills, polaroids or circles as frames', () => {
+  for (const sel of ['.jh-window-in', '.jh-dress .theme, .jh-dress .theme.plain']) assert.ok(new RegExp(sel.replace(/[.]/g, '\\.') + ' \\{[^}]*var\\(--jh-arch\\)').test(css), `${sel} is not the arch`);
+  assert.doesNotMatch(css, /border-radius: 999px/);
+  const round = [...css.matchAll(/^([^{}\n]+)\{[^}]*border-radius: 50%/gm)].map((m) => m[1].trim());
+  // what stays round is a thing, not a frame: the ring on the seal, the shutter knobs, the swipe dots
+  assert.deepEqual(round, ['.jh-env .seal::after', '.jh-shutter::after', '.jh-dots button::before']);
+  assert.match(css, /#schedule \.roundel \{[^}]*border-radius: 4px/);
+  assert.match(css, /\.jh-stack li \{[^}]*border-radius: 4px/);
+});
+test('every programme row starts from the left, and the function pictures are filled shapes, not line drawings', () => {
+  assert.doesNotMatch(css, /nth-child\(even\)/);
+  assert.doesNotMatch(css, /row-reverse|text-align: right/);
+  const icons = scenes.slice(scenes.indexOf('const ICONS = {'), scenes.indexOf('ICONS.shaadi'));
+  for (const k of ['tilak', 'sagai', 'sangeet', 'haldi', 'baraat', 'jaymala', 'mandap_cheekat', 'lotus']) assert.match(icons, new RegExp(`\\b${k}: '<`), `no picture for ${k}`);
+  assert.doesNotMatch(icons, /stroke=|class="jh-fill"/);
+  assert.ok((icons.match(/fill="#/g) || []).length > 30);
+  assert.doesNotMatch(css, /\.jh-ico[^{]*\{[^}]*(border|box-shadow|background)/);
+});
+test('the music button is in the bar, not floating over the page, and the phone bar is slimmer', () => {
+  const nav = html.match(/<header class="nav" id="nav">[\s\S]*?<\/header>/)[0];
+  assert.match(nav, /<button class="jh-music" id="music-btn"/);
+  assert.equal(html.match(/id="music-btn"/g).length, 1);
+  assert.ok(nav.indexOf('id="music-btn"') > nav.indexOf('</nav>') && nav.indexOf('id="music-btn"') < nav.indexOf('id="lang-switch"'));
+  const music = [...css.matchAll(/\.jh-music[^{]*\{[^}]*\}/g)].map((m) => m[0]).join('\n');
+  assert.doesNotMatch(music, /position: fixed|bottom:|right:/);
+  assert.match(css, /@media \(max-width: 699px\) \{\s*\.nav, \.nav\.is-stuck \{ padding-block: 0 env\(safe-area-inset-bottom\); \}\s*\.nav nav a \{ min-height: 44px; \}/);
+  // the envelope still keeps the whole bar, the button with it, out of reach until it is opened
+  assert.match(html, /\['#nav', '#top', '#main', 'footer'\]/);
+});
+test('the date window is filled: a lotus, the weekdays, a large date and the venue', () => {
+  assert.match(html, /id="hero-date" data-t="date2">[^<]*<\/p>\s*<p class="jh-days" data-t="jh_weekdays">Sunday &amp; Monday<\/p>\s*<p class="jh-where"/);
+  assert.equal(EXTRA.en.jh_weekdays, 'Sunday & Monday');
+  // 14 and 15 February 2027 are a Sunday and a Monday
+  assert.deepEqual(['2027-02-14', '2027-02-15'].map((d) => new Date(d + 'T12:00:00Z').getUTCDay()), [0, 1]);
+  // a household invited for one day already has its weekday in the date, so the line is dropped for them
+  assert.match(css, /#hero-date\[data-t='date1'\] \+ \.jh-days \{ display: none; \}/);
+  assert.match(css, /\.jh-window-in::before, \.jh-dress \.theme::before \{[^}]*var\(--jh-lotus\)/);
+  const size = (sel) => Number(css.match(new RegExp(sel + ' \\{ font: \\d+ clamp\\((\\d+)px'))[1]);
+  assert.ok(size('\\.jh-when') >= 34, 'the date is still small');
+  assert.ok(size('\\.jh-dress \\.theme h3') >= 40, 'the dress names are still small');
+});
+test('the lines people read are upright and at body size: no italics in this page\'s own styles but the hashtag', () => {
+  const italic = [...css.matchAll(/^([^{}\n]+)\{[^}]*italic/gm)].map((m) => m[1].trim());
+  assert.deepEqual(italic, ["html[lang='hi'] #story h2"]);
+  assert.match(css, /#schedule \.pfn :is\(\.pblurb, \.dress\) \{ font-size: var\(--t-body\); font-style: normal;/);
+});
+test('Hindi headings get a decorative face of their own; every other Hindi line stays as it was', () => {
+  assert.match(css, /html\[lang='hi'\] h2, html\[lang='hi'\] \.jh-dress \.theme h3 \{ font-family: 'Amita'/);
+  assert.equal((css.match(/'Amita'/g) || []).length, 1);
+  assert.match(html, /family=Amita/);
+});
+test('the monogram is on the seal and in the footer only', () => {
+  assert.equal((html.match(/pp-seal\.webp/g) || []).length, 1);
+  assert.match(html.match(/<button class="seal"[\s\S]*?<\/button>/)[0], /pp-seal\.webp/);
+  const band = html.match(/<section class="[^"]*jh-invite[^"]*"[\s\S]*?<\/section>/)[0];
+  assert.doesNotMatch(band, /<img|monogram"/);
+  assert.match(band, /<svg class="jh-invite-motif"/);
+  assert.match(css, /\.nav \.nav-mark \{ display: none; \}/);
+  assert.match(html, /<img class="foot-logo"/);
+});
