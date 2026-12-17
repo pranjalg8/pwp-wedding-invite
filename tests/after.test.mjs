@@ -36,5 +36,8 @@ test('config dates parse and are in order', () => {
   const C = g.INVITE;
   assert.ok(dayParts(C.replyBy));
   assert.ok(at(`${C.replyBy}T23:59:59+05:30`) < at(C.start));
+  // 17 Dec: Pranjal set the reply-by date to 5 January
+  assert.equal(replyByLine(C.replyBy, 'en', at('2026-12-17T17:00:00+05:30')), 'Kindly reply by Tuesday 5 January.');
+  assert.equal(replyByLine(C.replyBy, 'hi', at('2026-12-17T17:00:00+05:30')), 'कृपया मंगलवार, 5 जनवरी तक उत्तर दें।');
   assert.ok(at(C.thanksFrom) > at('2027-02-15T23:59:59+05:30'));
 });
