@@ -237,7 +237,11 @@
     if (oneDay) {
       set('#hero-date', 'date1');
       set('#foot-date', 'date1');
+      document.title = document.title.replace(/14\s*[–-]\s*15 February/, '15 February');
     }
+    // Which card this is, for a page with scenes of its own (the jharokha page's countdown).
+    document.documentElement.dataset.card = k;
+    document.dispatchEvent(new CustomEvent('pwp:card', { detail: k }));
   };
 
   // ---- rsvp
@@ -412,10 +416,16 @@
   });
 
   if (code) lookup(code);
-  else if (C.rsvpEndpoint) {
-    form.hidden = true;
-    $('#rsvp-lead').hidden = true;
-    $('#rsvp-nolink').hidden = false;
+  else {
+    // A plain link shows the two-day card, or a one-day card when the link names one (mode.js). It can be shared
+    // with anyone, so it never takes a reply: replies and rooms belong to a household's personal link.
+    const card = cardKind(location.search);
+    if (card) personalise(card);
+    if (C.rsvpEndpoint) {
+      form.hidden = true;
+      $('#rsvp-lead').hidden = true;
+      $('#rsvp-nolink').hidden = false;
+    }
   }
 
   form.addEventListener('submit', async (e) => {

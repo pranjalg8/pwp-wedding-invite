@@ -44,12 +44,22 @@
     }
   };
 
-  // ---- the countdown to the first function
+  // ---- the countdown to the first function. A one-day card counts down to its own: 15 Feb, or the Baraat for a
+  // card that starts there. app.js says which card the page is showing with a "pwp:card" event. The time is read on
+  // every tick, because the planner's schedule can arrive after the card is known.
   const count = $('#countdown');
-  const startAt = new Date(C.start || '').getTime();
+  const ONE_DAY = '2027-02-15';
+  let card = root.dataset.card || '';
+  const startAt = () => {
+    if (card !== 'day2' && card !== 'wedding') return new Date(C.start || '').getTime();
+    const day = (C.days || []).find((d) => d.date === ONE_DAY);
+    const first = card === 'wedding' && day ? (day.functions || []).find((f) => f.key !== 'haldi') : null;
+    const m = /^(\d{1,2}):(\d{2})/.exec((first && first.start) || '');
+    return new Date(`${ONE_DAY}T${m ? m[1].padStart(2, '0') + ':' + m[2] : '00:00'}:00+05:30`).getTime();
+  };
   let ticking = 0;
   const tick = () => {
-    const left = startAt - Date.now();
+    const left = startAt() - Date.now();
     if (!(left > 0)) {
       count.hidden = true;
       clearInterval(ticking);
@@ -62,11 +72,15 @@
     $('#cd-s').textContent = s % 60;
   };
   const showCount = () => {
-    if (!count || !Number.isFinite(startAt) || startAt <= Date.now() || root.classList.contains('after-wedding')) return;
+    if (!count || !Number.isFinite(startAt()) || startAt() <= Date.now() || root.classList.contains('after-wedding')) return;
     count.hidden = false;
     tick();
     ticking = setInterval(tick, 1000);
   };
+  document.addEventListener('pwp:card', (e) => {
+    card = e.detail || '';
+    if (ticking) tick();
+  });
 
   // ---- the date behind the shutters: slide them apart, or press the button
   const win = $('#reveal');

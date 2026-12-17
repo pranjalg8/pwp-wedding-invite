@@ -22,7 +22,15 @@
     const part = h < 12 ? 'प्रातः' : h < 16 ? 'दोपहर' : h < 19 ? 'सायंकाल' : 'रात्रि';
     return `${part} ${h % 12 || 12}:${m[2]} बजे से`;
   }
-  const api = { pageMode, hiTime };
+  // A plain link (no household code) can still be one of the two one-day cards: ?card=15feb is 15 Feb only, and
+  // ?card=baraat is 15 Feb from the Baraat. Anything else is the two-day card. A personal link's own card always wins.
+  const CARDS = { '15feb': 'day2', baraat: 'wedding' };
+  function cardKind(search) {
+    const m = /[?&]card=([^&#]*)/.exec(String(search || ''));
+    const v = m ? m[1].trim().toLowerCase() : '';
+    return Object.prototype.hasOwnProperty.call(CARDS, v) ? CARDS[v] : null;
+  }
+  const api = { pageMode, hiTime, cardKind };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else Object.assign(root, api);
 })(this);
