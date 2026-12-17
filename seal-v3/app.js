@@ -128,6 +128,8 @@
   // With a personal link, the page shows only what that household is invited to. 'wedding' is 15 Feb from the Baraat.
   let kind = null;
   const shownFns = (day) => (kind === 'wedding' && day.date === '2027-02-15' ? day.functions.filter((f) => f.key !== 'haldi') : day.functions);
+  // Functions the planner lists that the invite leaves out (config.js `hidden`).
+  const kept = (fns) => fns.filter((f) => !(C.hidden || []).includes(f.key));
   const dayEvents = (day) => shownFns(day).map((f) => ({ ...f, date: day.date }));
   // A function's venue is a key into config.js (the built-in copy) or a venue object from the planner.
   const venueOf = (f) => (typeof f.venue === 'string' ? C.venues[f.venue] : f.venue) || C.venues.main;
@@ -186,8 +188,9 @@
         let changed = false;
         for (const d of j.days || []) {
           const day = C.days.find((x) => x.date === d.date);
-          if (day && Array.isArray(d.functions) && d.functions.length) {
-            day.functions = d.functions;
+          const fns = Array.isArray(d.functions) ? kept(d.functions) : [];
+          if (day && fns.length) {
+            day.functions = fns;
             changed = true;
           }
         }

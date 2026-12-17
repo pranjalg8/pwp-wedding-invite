@@ -113,3 +113,17 @@ test('the only photos of the couple on the invite are the roka ones', () => {
   assert.doesNotMatch(html, /story-\d\.jpg|polaroids/);
   for (const n of [1, 2, 3, 4]) assert.ok(!existsSync(new URL(`../seal-v3/story-${n}.jpg`, import.meta.url)));
 });
+
+test('17 Dec: no Jaymala row, as on the printed card; the planner still lists it, so the page leaves it out', async () => {
+  const fs = await import('node:fs');
+  const cfg = fs.readFileSync(new URL('../config.js', import.meta.url), 'utf8');
+  assert.ok(!/key: 'jaymala'/.test(cfg), 'the built-in copy has no Jaymala row');
+  assert.match(cfg, /hidden: \['jaymala'\]/);
+  const app = fs.readFileSync(new URL('../seal-v3/app.js', import.meta.url), 'utf8');
+  // the same filter the page runs on the planner's list
+  const kept = new Function('C', `return ${app.match(/const kept = (\(fns\) => .*?);\n/)[1]}`);
+  const live = [{ key: 'haldi' }, { key: 'shaadi' }, { key: 'jaymala' }];
+  assert.deepEqual(kept({ hidden: ['jaymala'] })(live).map((f) => f.key), ['haldi', 'shaadi']);
+  assert.deepEqual(kept({})(live).length, 3);
+  assert.match(app, /const fns = Array\.isArray\(d\.functions\) \? kept\(d\.functions\) : \[\];/);
+});
