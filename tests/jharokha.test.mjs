@@ -158,3 +158,15 @@ test('17 Dec: the families are named as on the printed card: grandparents, paren
   assert.doesNotMatch(JSON.stringify(EXTRA), /बुआ|मामा|मौसी|चाचा|दीदी|जीजा|संपर्क/);
   assert.doesNotMatch(live, /class="jh-family"/);
 });
+test('17 Dec: the opening screen shows the card\'s whole cover, with its dome and both peacocks, and the names fit its arch window', () => {
+  // the dome art is its own pair of files, so the old page's cover stays as it was
+  for (const f of ['../art/r24-dome-800.jpg', '../art/r24-dome-1400.jpg']) assert.ok(readFileSync(new URL(f, import.meta.url)).length > 50000, `${f} is missing`);
+  assert.match(html, /<img class="jh-hero-art card-art" src="\.\.\/art\/r24-dome-800\.jpg" srcset="\.\.\/art\/r24-dome-800\.jpg 800w, \.\.\/art\/r24-dome-1400\.jpg 1400w"[^>]* width="800" height="1131"/);
+  assert.match(html, /<link rel="preload" as="image" href="\.\.\/art\/r24-dome-800\.jpg"/);
+  assert.match(html, /<img class="jh-env-card" src="\.\.\/art\/r24-dome-800\.jpg"/);
+  assert.doesNotMatch(html, /r24-hero|r24-cover/);
+  // the window is the middle half of the cover's width; the names stay narrower than it
+  assert.match(css, /\.jh-hero-text \{ position: absolute; left: 26%; right: 26%; top: 46\.2%; bottom: 34\.8%;/);
+  assert.match(css, /\.jh-hero h1 \{ font: 400 7cqw\/1\.2 var\(--script\)/);
+  assert.doesNotMatch(live, /r24-dome/);
+});

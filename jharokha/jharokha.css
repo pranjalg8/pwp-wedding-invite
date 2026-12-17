@@ -83,17 +83,18 @@ body { overflow-x: clip; }
 }
 @keyframes jh-fade { to { opacity: 0; } }
 
-/* ---- the jharokha: r24-hero is 800 x 1079, its arch window empty from 63.8% to 90.4% of the height, 15% in */
+/* ---- the jharokha: r24-dome is the card's whole cover, 800 x 1131, with the dome over the arch and both peacocks in
+   full. Its arch window runs 25% to 75% across and is empty from 45.6% to 65.4% of the height, under the lotus rule. */
 .jh-hero { background: var(--field); }
 .jh-hero-card { position: relative; container-type: inline-size; overflow: hidden; }
 .jh-hero-card .jh-hero-art { display: block; width: 100%; height: auto; }
-.jh-hero-text { position: absolute; left: 15%; right: 15%; top: 63.8%; bottom: 9.6%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.jh-hero-text { position: absolute; left: 26%; right: 26%; top: 46.2%; bottom: 34.8%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .jh-hero-text p { margin: 0; }
-.jh-kicker { font: 600 max(16px, 4.4cqw)/1.2 var(--serif); color: var(--soft); }
-.jh-hero h1 { font: 400 10.2cqw/1.2 var(--script); color: var(--acc); margin: 0.6cqw 0 1cqw; white-space: nowrap; }
+.jh-kicker { font: 600 max(15px, 4.2cqw)/1.2 var(--serif); color: var(--soft); }
+.jh-hero h1 { font: 400 7cqw/1.2 var(--script); color: var(--acc); margin: 0.6cqw 0 1cqw; white-space: nowrap; }
 .jh-hero h1 span { color: var(--gold); font-size: 0.7em; }
-.jh-hero h1.names-hi { font-size: 8.4cqw; line-height: 1.5; }
-.jh-place { font: 700 max(16px, 4.2cqw)/1.2 var(--serif); color: var(--ink); }
+.jh-hero h1.names-hi { font-size: 5.8cqw; line-height: 1.5; }
+.jh-place { font: 700 max(15px, 4cqw)/1.2 var(--serif); color: var(--ink); }
 .jh-opened .jh-hero-text { animation: jh-lift 1s 0.15s var(--ease) both; }
 @keyframes jh-lift { from { opacity: 0; transform: translateY(14px); } }
 .jh-scroll { display: grid; justify-items: center; gap: 2px; padding: 14px 16px 30px; color: var(--acc-dark); text-decoration: none; font: 600 var(--t-body)/1.2 var(--serif); }
