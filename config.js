@@ -19,8 +19,8 @@ window.INVITE = {
     sai: { name: 'Hotel Sai, Bawal', query: 'Hotel Sai IMT Bawal', maps: 'https://www.google.com/maps?cid=5366357532548066939', embed: '' },
   },
 
-  // The built-in copy of the schedule: the R-24 card's times (Papa, 9 Dec 2026). The 14 Feb Tilak time is open until
-  // Papa decides; change it here and in the planner's Functions.
+  // The built-in copy of the schedule: the times on the family's printed card (the 14 Dec 2026 one, which Pranjal
+  // called final on 17 Dec). Change a time here and in the planner's Functions.
   // The built-in copy of the schedule. The live one comes from the planner (scheduleEndpoint below), where times are
   // added under Functions and shown here once "Show the time on the invite" is on.
   days: [
@@ -38,11 +38,14 @@ window.INVITE = {
       functions: [
         { key: 'haldi', name: 'Phoolon ki Holi', part: 'Daytime', time: '10:00 am', start: '10:00', venue: 'main', blurb: 'Our haldi, played with flower petals.', dress: 'Yellow & marigold' },
         { key: 'baraat', name: 'Baraat', part: 'Evening', time: '5:00 pm', start: '17:00', venue: 'main', blurb: 'The baraat arrives.', dress: 'Wear whatever you love' },
-        { key: 'jaymala', name: 'Jaymala', part: 'Evening', time: '7:00 pm', start: '19:00', venue: 'main', blurb: 'The garlands are exchanged and the wedding rituals follow.', dress: 'Wear whatever you love' },
       ],
     },
   ],
 
+
+  // Functions the planner lists that the invite leaves out. The printed card has no Jaymala row (the wedding is one
+  // row from 5 pm), so the invite shows none either (Pranjal, 17 Dec). The planner keeps its own Jaymala row.
+  hidden: ['jaymala'],
 
   themes: [
     { name: 'Haldi', title: 'Phoolon ki Holi', when: '15 February, daytime', mood: 'Yellow & marigold', colours: ['#fff3b0', '#fff44f', '#ffd84d', '#f6b73c', '#e8921a'], text: 'Do join us in shades of yellow: turmeric, mustard, lemon and marigold.' },
