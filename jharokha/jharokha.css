@@ -124,6 +124,8 @@ body { overflow-x: clip; }
 .jh-invite { --above: var(--field); padding: 64px 24px 68px; text-align: center; }
 /* The monogram stays on the seal and in the footer only; the band opens with the card's lotus instead. */
 .jh-invite-motif { display: block; width: 72px; height: 72px; margin: 0 auto 14px; }
+.jh-greet { max-width: 16em; margin: 0 auto 10px; font: 600 30px/1.25 var(--serif); color: var(--gilt); text-wrap: balance; }
+.jh-greet[hidden] { display: none; }
 .jh-invite-line { max-width: 22em; margin: 0 auto; font: 500 26px/1.35 var(--serif); text-wrap: balance; }
 html[lang='hi'] .jh-invite-line { font-size: 23px; line-height: 1.6; }
 

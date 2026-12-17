@@ -136,3 +136,11 @@ test('the monogram is on the seal and in the footer only', () => {
   assert.match(css, /\.nav \.nav-mark \{ display: none; \}/);
   assert.match(html, /<img class="foot-logo"/);
 });
+test('a personal link is greeted by name: the planner\'s greeting has a place, hidden until it arrives and set as text', () => {
+  assert.match(html, /<p class="jh-greet" id="hero-greet" translate="no" hidden><\/p>\s*<p class="jh-invite-line"/);
+  assert.match(css, /\.jh-greet\[hidden\] \{ display: none; \}/);
+  const app = read('../seal-v3/app.js');
+  assert.match(app, /const hello = \$\('#hero-greet'\);\s*if \(hello && typeof j\.greeting === 'string' && j\.greeting\.trim\(\)\) \{\s*hello\.textContent = /);
+  assert.doesNotMatch(app, /hello\.innerHTML/);
+  assert.doesNotMatch(live, /id="hero-greet"/);
+});

@@ -17,7 +17,7 @@ All text lives in `config.js`: functions per day, dress hints, themes and venue 
 
 ## The jharokha page
 
-`jharokha/` is a second look for the same invite, built in December from two invites Paridhi liked. It is on the site since 17 December so it has a link to share, but no personal link points to it yet: the planner still makes links to `seal-v3/`. It opens at `/jharokha/`, and a personal link works on it the same way (`/jharokha/?code=…`).
+`jharokha/` is a second look for the same invite, built in December from two invites Paridhi liked. It is on the site since 17 December, and since that afternoon the planner's invite site address ends in `jharokha/`, so the personal links the planner makes open this page (`/jharokha/?code=…`). A link made before that still opens the page it was made for. With a personal link the page greets the household above the invitation line, in the planner's words ("Namaste Mohan ji", "Dear Kabir").
 
 - **Three cards, three plain links:** a plain link (no household code) shows the two-day card. `/15feb/` shows the card for guests invited on 15 February only, and `/baraat/` the card for guests invited to the wedding that evening, from the Baraat: one day in the programme, no Sangeet dress (and no Haldi dress from the Baraat), "Monday, 15 February 2027" as the date, and a countdown to that day or to the Baraat. Those two are short pages that carry their own link preview (`og-15feb.png`, 15 February alone) and then open `/jharokha/?card=15feb` or `/jharokha/?card=baraat`; `seal-v3/` reads `?card=` the same way. A plain link never takes a reply and never asks about rooms. With a personal link the planner decides the card, and a household invited from the Baraat is asked for no room and no arriving or leaving dates.
 
@@ -43,6 +43,6 @@ Each invited household gets a personal link from the planner (Guests > Replies).
 
 1. Create a public repository named `pwp-wedding-invite` and push `main` to it.
 2. In the repository, open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.
-3. In the planner, open **Guests > Replies** and enter `https://pranjalg8.github.io/pwp-wedding-invite/` as the invite site address.
+3. In the planner, open **Guests > Replies** and enter the invite site address. Personal links are that address with the household's code, so it also picks the page: `https://pranjalg8.github.io/pwp-wedding-invite/jharokha/` since 17 December.
 
 The share preview in `index.html` uses that address. If the repository gets another name, update `og:url` and `og:image` too.

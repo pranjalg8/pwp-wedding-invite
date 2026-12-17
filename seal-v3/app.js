@@ -382,6 +382,13 @@
       C.days.sort((a, b) => a.date.localeCompare(b.date));
       if (j.kind) personalise(j.kind);
       else if (added) renderProgramme();
+      // The greeting comes from the planner ("Namaste Mohan ji", "Dear Kabir"); set as text, never as markup. Only a
+      // page with a place for it (the jharokha page) shows it.
+      const hello = $('#hero-greet');
+      if (hello && typeof j.greeting === 'string' && j.greeting.trim()) {
+        hello.textContent = j.greeting.trim().slice(0, 60) + ',';
+        hello.hidden = false;
+      }
       // Wedding-only guests drive back the same night, so they never see the arriving / leaving pickers.
       $('#stay-dates').hidden = askRoom || j.kind === 'wedding';
       $('#room').hidden = true;
