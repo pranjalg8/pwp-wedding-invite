@@ -224,13 +224,6 @@ body{display:block;background:#fbf4e9}
 .site-header .brand{display:flex;align-items:center}.site-header .brand img{display:block;width:42px;height:42px;object-fit:contain}
 .intro .couple-hashtag{font:600 16px/1.4 'Cormorant Garamond',serif;letter-spacing:.06em;color:#935e4c;margin:18px 0 0}
 
-/* A quiet glint draws attention to the painted peacocks without moving the surrounding artwork. */
-@media (prefers-reduced-motion: no-preference) {
- .paper::before,.paper::after { content:""; position:absolute; top:76%; width:7px; height:7px; border-radius:50%; background:#fff0ba; box-shadow:0 0 10px 4px #f5c96b; opacity:0; pointer-events:none; animation:feather-glint 2s .5s 2; }
- .paper::before { left:9%; }.paper::after { right:9%; animation-delay:.8s; }
- .cover:hover .paper::before,.cover:hover .paper::after { animation:feather-glint 2s infinite; }
- @keyframes feather-glint { 0%,100% { opacity:0; transform:scale(.45); } 45% { opacity:.8; transform:scale(1); } }
-}
 .paper{background-image:url(./cover-no-peacocks.webp)}
 .paper::before,.paper::after{display:none}
 .peacock{position:absolute;top:67.5%;width:17%;height:27%;object-fit:contain;pointer-events:none;transform-origin:70% 35%}
@@ -262,7 +255,7 @@ body{display:block;background:#fbf4e9}
 }
 
 /* Replace the rooftop with a scalloped gateway drawn as a responsive SVG. */
-.paper::before{display:block;inset:0;width:100%;height:43%;border-radius:0;box-shadow:none;opacity:1;animation:none;pointer-events:none;background:linear-gradient(to bottom,rgba(253,244,232,1) 0%,rgba(253,244,232,1) 80%,rgba(253,244,232,0) 100%);-webkit-mask-image:linear-gradient(to right,transparent 5%,#000 15%,#000 85%,transparent 95%);mask-image:linear-gradient(to right,transparent 5%,#000 15%,#000 85%,transparent 95%)}
+.paper::before{content:"";display:block;position:absolute;inset:0;width:100%;height:43%;border-radius:0;box-shadow:none;opacity:1;animation:none;pointer-events:none;background:linear-gradient(to bottom,rgba(253,244,232,1) 0%,rgba(253,244,232,1) 80%,rgba(253,244,232,0) 100%);-webkit-mask-image:linear-gradient(to right,transparent 5%,#000 15%,#000 85%,transparent 95%);mask-image:linear-gradient(to right,transparent 5%,#000 15%,#000 85%,transparent 95%)}
 .bridge{background:url(./gateway.svg) center/100% 100% no-repeat}
 .bridge path{display:none}
 .cover section small{font-size:3.7cqw}
