@@ -11,7 +11,7 @@ export function setupReview(card, order) {
  document.body.classList.add('review-mode');
  const notice = document.createElement('div'); notice.className = 'review-notice';
  notice.textContent = 'Review mode · tap “Comment” on any section'; document.body.append(notice);
- const dialog = document.createElement('dialog'); dialog.className = 'review-dialog';
+ const dialog = document.createElement('dialog'); dialog.className = 'review-dialog'; dialog.setAttribute('aria-labelledby', 'review-dialog-title');
  dialog.innerHTML = `<form method="dialog" class="review-form"><div class="review-form-heading"><h2 id="review-dialog-title">Leave a comment</h2><button type="button" class="review-close" aria-label="Close comment form">×</button></div><p class="review-section-name"></p><label for="review-name">Your name</label><input id="review-name" name="name" maxlength="80" autocomplete="name" required><label for="review-message">Your feedback</label><textarea id="review-message" name="message" maxlength="2000" rows="5" required></textarea><p class="review-status" role="status" aria-live="polite"></p><button type="submit" class="review-submit">Send comment</button></form>`;
  document.body.append(dialog);
  const form = dialog.querySelector('form'), status = dialog.querySelector('.review-status');
