@@ -13,7 +13,7 @@ i{width:30%;height:1px;background:#b98138;margin:1.3cqw;position:relative}
 i:after{content:'';position:absolute;width:7px;height:7px;background:#b98138;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);outline:3px solid #ffe8c5}
 button{position:absolute;bottom:2%;right:3%;padding:7px 13px;min-height:40px;color:#732031;background:#fff5e1;border:1px solid #c78946;font:16px Georgia;cursor:pointer;border-radius:5px}
 :lang(hi) h1{font:700 8.5cqw/1.26 Amita,serif}
-:lang(hi) :is(p,small){font:400 4cqw/1.4 'Tiro Devanagari Hindi',serif}
+:lang(hi) .cover :is(p,small){font:400 4cqw/1.4 'Tiro Devanagari Hindi',serif}
 @media(prefers-reduced-motion:no-preference){
 section>*{animation:ink 1s .2s both}section i{animation-delay:.45s}section p,section small{animation-delay:.65s}
 @keyframes ink{from{opacity:0;transform:translateY(10px)}}
@@ -256,7 +256,7 @@ body{display:block;background:#fbf4e9}
 
 /* Replace the rooftop with a scalloped gateway drawn as a responsive SVG. */
 .paper::before{content:"";display:block;position:absolute;inset:0;width:100%;height:43%;border-radius:0;box-shadow:none;opacity:1;animation:none;pointer-events:none;background:linear-gradient(to bottom,rgba(253,244,232,1) 0%,rgba(253,244,232,1) 80%,rgba(253,244,232,0) 100%);-webkit-mask-image:linear-gradient(to right,transparent 5%,#000 15%,#000 85%,transparent 95%);mask-image:linear-gradient(to right,transparent 5%,#000 15%,#000 85%,transparent 95%)}
-.bridge{background:url(./gateway.svg?v=royal-gate-3) center/100% 100% no-repeat}
+.bridge{background:url(./gateway.svg?v=royal-gate-4) center/100% 100% no-repeat}
 .bridge path{display:none}
 .cover section small{font-size:3.7cqw}
 
@@ -308,3 +308,64 @@ body{display:block;background:#fbf4e9}
 .family-join{align-self:center;color:#e6bd80}.family-hosts{border-color:rgba(231,191,139,.4)}.family-hosts strong{color:#e8c792}
 :lang(hi) .family-invitation{font-family:'Tiro Devanagari Hindi',serif;font-style:normal;line-height:1.6}
 @media(max-width:799px){.family-grid{gap:20px;margin-top:36px}.family-grid article{max-width:350px;padding:70px 25px 35px}.family-join{line-height:1}.family-section{padding-block:70px}}
+/* Family hierarchy and small illustrated event motifs for the review pass. */
+.family-grid article{display:flex;flex-direction:column;align-items:center;padding:48px 25px 34px;min-height:410px}
+.family-monogram{font:400 59px/.9 'Cormorant Garamond',serif;color:#d4a974;opacity:.46}
+.family-role{font:600 11px/1.4 'Cormorant Garamond',serif;color:#e9c594;letter-spacing:.18em;margin-top:3px}
+.family-grid h3{font:500 32px/1.1 'Cormorant Garamond',serif;margin:10px 0 4px}
+.family-divider{color:#d8b074;font-size:13px;margin:3px 0 12px}
+.family-grid p{font-size:17px;line-height:1.3;margin:9px 0;color:#fff4e6}
+.family-relation,.family-names{display:block}.family-relation{font-style:italic;color:#e0bc99;font-size:15px;margin-bottom:3px}
+:lang(hi) .family-relation{font-style:normal;font-size:15px}
+.event{grid-template-columns:66px minmax(0,1fr) 64px;align-items:center;gap:12px}
+.event-art{width:62px;height:62px;display:block;flex:none}
+@media(max-width:400px){.event{grid-template-columns:54px minmax(0,1fr) 48px;gap:9px}.event-art{width:48px;height:48px}.event h3{font-size:22px}.event time{font-size:19px}}
+@media(prefers-reduced-motion:no-preference){.event-art{animation:event-appear .7s ease both;animation-timeline:view();animation-range:entry 0% entry 35%}@keyframes event-appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
+
+.family-grid.pranjal-first > article:first-of-type{order:2}.family-grid.pranjal-first > .family-join{order:1}.family-grid.pranjal-first > article:last-of-type{order:0}
+@media(prefers-reduced-motion:no-preference){.peacock-left{animation:bird-left 5s ease-in-out .35s infinite}.peacock-right{animation:bird-right 5s ease-in-out .35s infinite}.pea-motif.is-visible{animation:peas-rock 6s ease-in-out infinite}}
+@media(max-width:430px){.site-header{width:100%;min-width:0;padding-inline:8px;gap:5px}.site-header .brand img{width:34px;height:34px}.site-header nav{min-width:0;gap:5px}.site-header nav a{font-size:11px;white-space:nowrap}.site-header .lang-toggle{padding-inline:6px;font-size:13px}}
+.event time{white-space:nowrap}.event time span{display:block;font-size:.72em;line-height:1.3}
+.family-second-pair{margin-top:10px}
+/* Family section: the invitation's warm paper, rose and antique-gold palette. */
+.family-section{background:#fbf2e5;color:#692b3c}
+.family-header>span,.family-divider,.family-join{color:#b7874a}
+.family-header h2{color:#702c40}
+.family-invitation{color:#805d62}
+.family-grid article{background:#fffaf3;border-color:#d8bd99;border-radius:150px 150px 6px 6px;box-shadow:0 10px 30px #793d3010;padding:48px 25px 32px;min-height:0}
+.family-grid article:before{border-color:#e8d8c1;border-radius:145px 145px 3px 3px}
+.family-grid h3{font:400 40px/1.15 'Great Vibes',cursive;color:#8f2c47;margin:2px 0 5px}
+.family-grid p{color:#613843;line-height:1.35}
+.family-relation{color:#997163}.family-names{color:#673445}
+.family-hosts{border-color:#dec8ac}.family-hosts strong{color:#9d7445}.family-hosts p{color:#704952}
+:lang(hi) .family-grid h3{font:700 28px/1.4 Amita,serif}
+@media(max-width:799px){.family-grid{gap:16px}.family-grid article{padding:44px 26px 32px}.family-hosts{margin-top:35px}}
+
+/* Preserve the date's visual hierarchy when switching languages. */
+:lang(hi) .date-section .date-big{font:500 clamp(65px,14vw,96px)/1 'Cormorant Garamond',serif}
+
+/* Illustrated event vignettes give each celebration its own character. */
+.event{grid-template-columns:66px minmax(0,1fr) minmax(100px,140px);gap:14px;min-height:130px}
+.event-art{width:100%;height:auto;max-height:120px;object-fit:contain}
+@media(max-width:600px){.event{grid-template-columns:52px minmax(0,1fr) minmax(75px,105px);gap:9px;min-height:112px}.event-art{width:100%;height:auto;max-height:100px}.event h3{font-size:22px}.event time{font-size:19px}}
+@media(max-width:350px){.event{grid-template-columns:48px minmax(0,1fr) 72px;gap:7px}.event h3{font-size:20px}}
+
+/* Center the remaining day when a version has only one schedule. */
+.events-grid.single-day{grid-template-columns:minmax(0,1fr);max-width:600px}
+
+/* Center visible dress cards whenever they fit, retaining scrolling on small screens. */
+.dress-card.is-first{margin-inline-start:auto}
+.dress-card.is-last{margin-inline-end:auto}
+.dress-controls[hidden],.dress-hint[hidden]{display:none}
+
+/* Give the cover a full-width setting without stretching the artwork. */
+.cover-stage{width:100%;background:#f9ecd9}
+@media(min-width:800px){.cover-stage{padding:24px 0 32px;background:radial-gradient(ellipse at center,#fff6e8 0%,#f2e0c8 100%)}}
+
+/* Outfit artwork is decorative inspiration, not a dress requirement. */
+.dress-card{display:flex;flex-direction:column;min-height:500px}
+.dress-art{display:block;flex:none;width:min(100%,275px);height:210px;object-fit:contain;margin:auto auto 0;padding-top:20px}
+
+/* The cover shares the full page width at every breakpoint. */
+.cover-stage{padding:0}
+.cover{width:100%;max-width:none;box-shadow:none}

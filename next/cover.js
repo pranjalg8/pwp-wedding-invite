@@ -1,12 +1,12 @@
-import { setupReview } from './review.js';
 const cover=document.querySelector('.cover');
 
 // The name-order links identify which family is extending the invitation.
 const paridhiSide = new URLSearchParams(location.search).get('order') !== 'pranjal';
+document.querySelector('.family-grid').classList.toggle('pranjal-first', !paridhiSide);
 if (paridhiSide) {
  const regards = document.querySelector('.family-hosts p');
- regards.dataset.en = 'Shri Pradip Kumar Sinha, Smt. Kisalaya Sinha, Abhinav Deep Sinha and Diana';
- regards.dataset.hi = 'श्री प्रदीप कुमार सिन्हा, श्रीमती किसलय सिन्हा, अभिनव दीप सिन्हा एवं डायना';
+ regards.dataset.en = 'Shri Pradip Kumar, Smt. Kisalaya, Abhinav Deep and Diana';
+ regards.dataset.hi = 'श्री प्रदीप कुमार, श्रीमती किसलय, अभिनव दीप एवं डायना';
  regards.textContent = regards.dataset.en;
 }
 
@@ -69,10 +69,12 @@ if (!paridhiSide) {
  const description = event.querySelector('p');
  description.dataset.en = 'The wedding celebrations begin'; description.dataset.hi = 'विवाह उत्सव का आरंभ';
  description.textContent = description.dataset.en;
+ event.querySelector('.event-art').src = new URL('./event-illustrations/baraat.webp', import.meta.url).href;
  event.querySelector('time').firstChild.nodeValue = '5:00 ';
 }
 if(card==='15feb'||card==='baraat') {
  document.querySelector('[data-day="14"]').hidden=true;
+ document.querySelector('.events-grid').classList.add('single-day');
  cover.querySelector('p').textContent='15 February 2027';
  document.querySelector('.events-subtitle').textContent='A day to celebrate together';
 }
@@ -91,8 +93,15 @@ if(card==='15feb'||card==='baraat') document.querySelector('[data-dress="sangeet
 if(card==='baraat') document.querySelector('[data-dress="haldi"]').hidden=true;
 const rail=document.querySelector('.dress-rail');
 const cards=()=>[...rail.querySelectorAll('.dress-card:not([hidden])')];
+const visibleDressCards=cards();
+visibleDressCards[0]?.classList.add('is-first');
+visibleDressCards.at(-1)?.classList.add('is-last');
 function updateDress(){
- const all=cards(); const current=Math.max(0,all.reduce((best,c,i)=>Math.abs(c.offsetLeft-rail.scrollLeft)<Math.abs(all[best].offsetLeft-rail.scrollLeft)?i:best,0));
+ const all=cards();
+ const canScroll=rail.scrollWidth>rail.clientWidth+1;
+ document.querySelector('.dress-controls').hidden=!canScroll;
+ document.querySelector('.dress-hint').hidden=!canScroll;
+ const current=Math.max(0,all.reduce((best,c,i)=>Math.abs(c.offsetLeft-rail.scrollLeft)<Math.abs(all[best].offsetLeft-rail.scrollLeft)?i:best,0));
  document.querySelector('.dress-position').textContent=(current+1)+' / '+all.length;
  document.querySelector('.dress-prev').disabled=current===0;
  document.querySelector('.dress-next').disabled=current===all.length-1;
@@ -101,6 +110,7 @@ function moveDress(direction){const all=cards();const current=all.reduce((best,c
 document.querySelector('.dress-prev').onclick=()=>moveDress(-1);
 document.querySelector('.dress-next').onclick=()=>moveDress(1);
 rail.addEventListener('scroll',updateDress,{passive:true});
+window.addEventListener('resize',updateDress,{passive:true});
 updateDress();
 
 if(window.WEDDING_RSVP_URL) document.querySelector('.reply-preview-note').hidden=true;
@@ -133,7 +143,6 @@ if(card==='15feb'||card==='baraat'){
 if(card==='15feb'||card==='baraat'){
  const days=document.querySelector('.date-days');days.dataset.en='Monday';days.dataset.hi='सोमवार';days.textContent=days.dataset.en;
  const number=document.querySelector('.date-big');number.dataset.en='15';number.dataset.hi='15';number.textContent='15';
- document.querySelector('.date-calendar').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text=Paridhi%20%26%20Pranjal%27s%20Wedding&dates=20270215/20270216&location=Royal%20Pepper%20Hotels%20%26%20Resorts%2C%20Delhi-Jaipur%20Expressway&ctz=Asia%2FKolkata';
 }
 // Start the pea animation when guests reach the introduction.
 const pea=document.querySelector('.pea-motif');
@@ -142,45 +151,31 @@ if ('IntersectionObserver' in window) {
  peaObserver.observe(pea);
 }
 
-// Gentle, original instrumental. Playback starts only when the guest chooses it.
+// Play only when a guest chooses music; stop when the invitation is backgrounded.
 const musicButton = document.querySelector('.music-control');
-const AudioCtx = window.AudioContext || window.webkitAudioContext;
-let musicCtx = null, musicMaster = null, musicTimer = 0, musicPlaying = false;
+const music = new Audio(new URL('./wedding-celebration.mp3', import.meta.url).href);
+music.preload = 'none';
+music.loop = true;
+music.volume = 0.45;
 function paintMusic() {
- const hi = document.documentElement.lang === 'hi';
- musicButton.setAttribute('aria-pressed', String(musicPlaying));
- musicButton.setAttribute('aria-label', musicPlaying ? (hi ? 'संगीत रोकें' : 'Pause music') : (hi ? 'संगीत चलाएँ' : 'Play music'));
- musicButton.querySelector('.music-text').textContent = musicPlaying ? (hi ? 'रोकें' : 'Pause') : (hi ? 'संगीत' : 'Music');
+ const hi = document.documentElement.lang === 'hi', playing = !music.paused;
+ musicButton.setAttribute('aria-pressed', String(playing));
+ musicButton.setAttribute('aria-label', playing ? (hi ? 'संगीत रोकें' : 'Pause music') : (hi ? 'संगीत चलाएँ' : 'Play music'));
+ musicButton.querySelector('.music-text').textContent = playing ? (hi ? 'रोकें' : 'Pause') : (hi ? 'संगीत' : 'Music');
 }
-async function stopMusic() {
- musicPlaying = false;
- clearInterval(musicTimer); musicTimer = 0;
- if (musicCtx && musicCtx.state === 'running') await musicCtx.suspend().catch(() => {});
- paintMusic();
-}
-if (musicButton && AudioCtx && window.JHTune) {
- musicButton.hidden = false;
- paintMusic();
- musicButton.addEventListener('click', async () => {
-  if (musicPlaying) { await stopMusic(); return; }
-  try {
-   if (!musicCtx) {
-    musicCtx = new AudioCtx();
-    musicMaster = musicCtx.createGain(); musicMaster.gain.value = .3;
-    musicMaster.connect(musicCtx.destination);
-    const piece = window.JHTune.make(musicCtx);
-    piece.out.connect(musicMaster);
-    musicButton._piece = piece;
-   }
-   await musicCtx.resume();
-   musicPlaying = true;
-   musicButton._piece.schedule(musicCtx.currentTime + 0.1);
-   musicTimer = setInterval(() => { if (musicCtx.state === 'running') musicButton._piece.schedule(musicCtx.currentTime + 1.5); }, 300);
-   paintMusic();
-  } catch { await stopMusic(); }
- });
- document.addEventListener('visibilitychange', () => { if (document.hidden && musicPlaying) void stopMusic(); });
- window.addEventListener('pagehide', () => { if (musicPlaying) void stopMusic(); });
-}
+musicButton.hidden = false;
+music.addEventListener('play', paintMusic);
+music.addEventListener('pause', paintMusic);
+musicButton.addEventListener('click', async () => {
+ if (!music.paused) { music.pause(); paintMusic(); return; }
+ try { await music.play(); }
+ catch {
+  musicButton.setAttribute('aria-label', document.documentElement.lang === 'hi' ? 'संगीत नहीं चल सका' : 'Music could not play');
+  musicButton.querySelector('.music-text').textContent = document.documentElement.lang === 'hi' ? 'फिर कोशिश करें' : 'Try again';
+ }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) music.pause(); });
+window.addEventListener('pagehide', () => music.pause());
+paintMusic();
 
-setupReview(card, paridhiSide ? 'paridhi' : 'pranjal');
+
