@@ -6,7 +6,7 @@ button.onclick=()=>{
  document.documentElement.lang=hi?'hi':'en';
  cover.querySelector('h1').innerHTML=hi?'परिधि <span>संग</span><br>प्रांजल':'Paridhi <span>&amp;</span><br> Pranjal';
  cover.querySelector('p').textContent=(card==='15feb'||card==='baraat')?(hi?'15 फ़रवरी 2027':'15 February 2027'):(hi?'14 – 15 फ़रवरी 2027':'14 – 15 February 2027');
- cover.querySelector('small').textContent=hi?'रॉयल पेपर, कठूवास':'Royal Pepper, Kathuwas';
+ cover.querySelector('small').textContent=hi?'रॉयल पेपर, दिल्ली–जयपुर एक्सप्रेसवे':'Royal Pepper, Delhi–Jaipur Expressway';
  button.textContent=hi?'English':'हिंदी';
  button.setAttribute('aria-label',hi?'Read in English':'Read in Hindi');
  document.querySelector('.nav-story').textContent=hi?'आमंत्रण':'Our invitation';
