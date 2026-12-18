@@ -1,10 +1,29 @@
 const cover=document.querySelector('.cover');
 
+// The name-order links identify which family is extending the invitation.
+const paridhiSide = new URLSearchParams(location.search).get('order') !== 'pranjal';
+if (paridhiSide) {
+ const regards = document.querySelector('.family-hosts p');
+ regards.dataset.en = 'Shri Pradip Kumar, Smt. Kislay, Abhinav Deep and Diana';
+ regards.dataset.hi = 'श्री प्रदीप कुमार, श्रीमती किसलय, अभिनव दीप एवं डायना';
+ regards.textContent = regards.dataset.en;
+}
+
+function setNames(hi) {
+ const first = paridhiSide ? (hi ? 'परिधि' : 'Paridhi') : (hi ? 'प्रांजल' : 'Pranjal');
+ const second = paridhiSide ? (hi ? 'प्रांजल' : 'Pranjal') : (hi ? 'परिधि' : 'Paridhi');
+ const join = hi ? 'संग' : '&';
+ cover.querySelector('h1').innerHTML = first + ' <span>' + (hi ? 'संग' : '&amp;') + '</span><br> ' + second;
+ document.querySelector('.intro-signature').textContent = first + ' ' + join + ' ' + second;
+ document.querySelector('.closing-names').textContent = first + ' ' + join + ' ' + second;
+}
+setNames(false);
+
 const button=document.querySelector('.lang-toggle');
 button.onclick=()=>{
  const hi=document.documentElement.lang==='en';
  document.documentElement.lang=hi?'hi':'en';
- cover.querySelector('h1').innerHTML=hi?'परिधि <span>संग</span><br>प्रांजल':'Paridhi <span>&amp;</span><br> Pranjal';
+ setNames(hi);
  cover.querySelector('p').textContent=(card==='15feb'||card==='baraat')?(hi?'15 फ़रवरी 2027':'15 February 2027'):(hi?'14 – 15 फ़रवरी 2027':'14 – 15 February 2027');
  cover.querySelector('small').textContent=hi?'रॉयल पेपर, दिल्ली–जयपुर एक्सप्रेसवे':'Royal Pepper, Delhi–Jaipur Expressway';
  button.textContent=hi?'English':'हिंदी';
@@ -33,8 +52,6 @@ button.onclick=()=>{
  document.querySelectorAll('[data-en][data-hi]').forEach(n=>n.textContent=n.dataset[hi?'hi':'en']);
  document.querySelector('#intro-title').textContent=hi?'हम सपरिवार':'Together with our families';
  document.querySelector('.intro-copy > p').textContent=hi?'आपको हमारे विवाह के उत्सव में सादर आमंत्रित करते हैं।':'We invite you to celebrate our wedding with us.';
- document.querySelector('.intro-signature').textContent=hi?'परिधि संग प्रांजल':'Paridhi & Pranjal';
- document.querySelector('.closing-names').textContent=hi?'परिधि संग प्रांजल':'Paridhi & Pranjal';
  document.querySelector('.closing-photo img').alt=hi?'रोका के परिधानों में परिधि और प्रांजल':'Paridhi and Pranjal together in their Roka outfits';
  document.querySelector('.intro-image img').alt=hi?'रोका समारोह में परिधि और प्रांजल हाथ थामे हुए':'Paridhi and Pranjal holding hands at their Roka';
 }
@@ -104,7 +121,7 @@ if(card==='15feb'||card==='baraat'){
 if(card==='15feb'||card==='baraat'){
  const days=document.querySelector('.date-days');days.dataset.en='Monday';days.dataset.hi='सोमवार';days.textContent=days.dataset.en;
  const number=document.querySelector('.date-big');number.dataset.en='15';number.dataset.hi='15';number.textContent='15';
- document.querySelector('.date-calendar').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text=Paridhi%20%26%20Pranjal%27s%20Wedding&dates=20270215/20270216&location=Royal%20Pepper%20Hotels%20%26%20Resorts%2C%20Kathuwas&ctz=Asia%2FKolkata';
+ document.querySelector('.date-calendar').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text=Paridhi%20%26%20Pranjal%27s%20Wedding&dates=20270215/20270216&location=Royal%20Pepper%20Hotels%20%26%20Resorts%2C%20Delhi-Jaipur%20Expressway&ctz=Asia%2FKolkata';
 }
 // Start the pea animation when guests reach the introduction.
 const pea=document.querySelector('.pea-motif');
