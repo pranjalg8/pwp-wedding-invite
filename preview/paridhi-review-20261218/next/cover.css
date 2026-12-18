@@ -352,3 +352,16 @@ body{display:block;background:#fbf4e9}
 
 /* Center the remaining day when a version has only one schedule. */
 .events-grid.single-day{grid-template-columns:minmax(0,1fr);max-width:600px}
+
+/* Center visible dress cards whenever they fit, retaining scrolling on small screens. */
+.dress-card.is-first{margin-inline-start:auto}
+.dress-card.is-last{margin-inline-end:auto}
+.dress-controls[hidden],.dress-hint[hidden]{display:none}
+
+/* Give the cover a full-width setting without stretching the artwork. */
+.cover-stage{width:100%;background:#f9ecd9}
+@media(min-width:800px){.cover-stage{padding:24px 0 32px;background:radial-gradient(ellipse at center,#fff6e8 0%,#f2e0c8 100%)}}
+
+/* Outfit artwork is decorative inspiration, not a dress requirement. */
+.dress-card{display:flex;flex-direction:column;min-height:500px}
+.dress-art{display:block;flex:none;width:min(100%,275px);height:210px;object-fit:contain;margin:auto auto 0;padding-top:20px}

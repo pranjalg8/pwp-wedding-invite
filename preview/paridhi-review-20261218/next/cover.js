@@ -94,8 +94,15 @@ if(card==='15feb'||card==='baraat') document.querySelector('[data-dress="sangeet
 if(card==='baraat') document.querySelector('[data-dress="haldi"]').hidden=true;
 const rail=document.querySelector('.dress-rail');
 const cards=()=>[...rail.querySelectorAll('.dress-card:not([hidden])')];
+const visibleDressCards=cards();
+visibleDressCards[0]?.classList.add('is-first');
+visibleDressCards.at(-1)?.classList.add('is-last');
 function updateDress(){
- const all=cards(); const current=Math.max(0,all.reduce((best,c,i)=>Math.abs(c.offsetLeft-rail.scrollLeft)<Math.abs(all[best].offsetLeft-rail.scrollLeft)?i:best,0));
+ const all=cards();
+ const canScroll=rail.scrollWidth>rail.clientWidth+1;
+ document.querySelector('.dress-controls').hidden=!canScroll;
+ document.querySelector('.dress-hint').hidden=!canScroll;
+ const current=Math.max(0,all.reduce((best,c,i)=>Math.abs(c.offsetLeft-rail.scrollLeft)<Math.abs(all[best].offsetLeft-rail.scrollLeft)?i:best,0));
  document.querySelector('.dress-position').textContent=(current+1)+' / '+all.length;
  document.querySelector('.dress-prev').disabled=current===0;
  document.querySelector('.dress-next').disabled=current===all.length-1;
@@ -104,6 +111,7 @@ function moveDress(direction){const all=cards();const current=all.reduce((best,c
 document.querySelector('.dress-prev').onclick=()=>moveDress(-1);
 document.querySelector('.dress-next').onclick=()=>moveDress(1);
 rail.addEventListener('scroll',updateDress,{passive:true});
+window.addEventListener('resize',updateDress,{passive:true});
 updateDress();
 
 if(window.WEDDING_RSVP_URL) document.querySelector('.reply-preview-note').hidden=true;
