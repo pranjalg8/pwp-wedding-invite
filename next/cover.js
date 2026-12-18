@@ -28,6 +28,7 @@ button.onclick=()=>{
  cover.querySelector('small').textContent=hi?'रॉयल पेपर, दिल्ली–जयपुर एक्सप्रेसवे':'Royal Pepper, Delhi–Jaipur Expressway';
  button.textContent=hi?'English':'हिंदी';
  button.setAttribute('aria-label',hi?'Read in English':'Read in Hindi');
+ paintMusic();
  document.querySelector('.nav-story').textContent=hi?'आमंत्रण':'Our invitation';
  document.querySelector('.nav-events').textContent=hi?'कार्यक्रम':'Celebrations';
  document.querySelector('.nav-venue').textContent=hi?'स्थल':'Venue';
@@ -59,6 +60,16 @@ if (new URLSearchParams(location.search).get('photo') === 'garden') cover.classL
 
 const pathCard = { 'celebrations': 'both', '15-february': '15feb', 'wedding-evening': 'baraat', 'invite-pwp-tilak': 'both', 'invite-pwp-haldi': '15feb', 'invite-pwp-wedding': 'baraat' }[location.pathname.split('/').filter(Boolean).pop()];
 const card = pathCard || new URLSearchParams(location.search).get('card');
+// Only the groom's side is invited to the Baraat; other guests see Varmala.
+if (!paridhiSide) {
+ const heading = document.querySelector('.event h3[data-en="Varmala"]');
+ const event = heading.closest('.event');
+ heading.dataset.en = 'Baraat'; heading.dataset.hi = 'बारात'; heading.textContent = heading.dataset.en;
+ const description = event.querySelector('p');
+ description.dataset.en = 'The wedding celebrations begin'; description.dataset.hi = 'विवाह उत्सव का आरंभ';
+ description.textContent = description.dataset.en;
+ event.querySelector('time').firstChild.nodeValue = '5:00 ';
+}
 if(card==='15feb'||card==='baraat') {
  document.querySelector('[data-day="14"]').hidden=true;
  cover.querySelector('p').textContent='15 February 2027';
@@ -128,4 +139,45 @@ const pea=document.querySelector('.pea-motif');
 if ('IntersectionObserver' in window) {
  const peaObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){pea.classList.add('is-visible');peaObserver.disconnect()}},{threshold:.3});
  peaObserver.observe(pea);
+}
+
+// Gentle, original instrumental. Playback starts only when the guest chooses it.
+const musicButton = document.querySelector('.music-control');
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let musicCtx = null, musicMaster = null, musicTimer = 0, musicPlaying = false;
+function paintMusic() {
+ const hi = document.documentElement.lang === 'hi';
+ musicButton.setAttribute('aria-pressed', String(musicPlaying));
+ musicButton.setAttribute('aria-label', musicPlaying ? (hi ? 'संगीत रोकें' : 'Pause music') : (hi ? 'संगीत चलाएँ' : 'Play music'));
+ musicButton.querySelector('.music-text').textContent = musicPlaying ? (hi ? 'रोकें' : 'Pause') : (hi ? 'संगीत' : 'Music');
+}
+async function stopMusic() {
+ musicPlaying = false;
+ clearInterval(musicTimer); musicTimer = 0;
+ if (musicCtx && musicCtx.state === 'running') await musicCtx.suspend().catch(() => {});
+ paintMusic();
+}
+if (musicButton && AudioCtx && window.JHTune) {
+ musicButton.hidden = false;
+ paintMusic();
+ musicButton.addEventListener('click', async () => {
+  if (musicPlaying) { await stopMusic(); return; }
+  try {
+   if (!musicCtx) {
+    musicCtx = new AudioCtx();
+    musicMaster = musicCtx.createGain(); musicMaster.gain.value = .3;
+    musicMaster.connect(musicCtx.destination);
+    const piece = window.JHTune.make(musicCtx);
+    piece.out.connect(musicMaster);
+    musicButton._piece = piece;
+   }
+   await musicCtx.resume();
+   musicPlaying = true;
+   musicButton._piece.schedule(musicCtx.currentTime + 1.5);
+   musicTimer = setInterval(() => { if (musicCtx.state === 'running') musicButton._piece.schedule(musicCtx.currentTime + 1.5); }, 300);
+   paintMusic();
+  } catch { await stopMusic(); }
+ });
+ document.addEventListener('visibilitychange', () => { if (document.hidden && musicPlaying) void stopMusic(); });
+ window.addEventListener('pagehide', () => { if (musicPlaying) void stopMusic(); });
 }
