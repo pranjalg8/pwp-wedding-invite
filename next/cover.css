@@ -256,7 +256,7 @@ body{display:block;background:#fbf4e9}
 
 /* Replace the rooftop with a scalloped gateway drawn as a responsive SVG. */
 .paper::before{content:"";display:block;position:absolute;inset:0;width:100%;height:43%;border-radius:0;box-shadow:none;opacity:1;animation:none;pointer-events:none;background:linear-gradient(to bottom,rgba(253,244,232,1) 0%,rgba(253,244,232,1) 80%,rgba(253,244,232,0) 100%);-webkit-mask-image:linear-gradient(to right,transparent 5%,#000 15%,#000 85%,transparent 95%);mask-image:linear-gradient(to right,transparent 5%,#000 15%,#000 85%,transparent 95%)}
-.bridge{background:url(./gateway.svg) center/100% 100% no-repeat}
+.bridge{background:url(./gateway.svg?v=mahal) center/100% 100% no-repeat}
 .bridge path{display:none}
 .cover section small{font-size:3.7cqw}
 
@@ -268,3 +268,13 @@ body{display:block;background:#fbf4e9}
 .paper{filter:saturate(.82) brightness(1.035)}
 
 .event time.event-after{font-size:16px;white-space:normal}
+
+/* An unobtrusive, opt-in music control available throughout the invitation. */
+.music-control{position:fixed;z-index:20;bottom:18px;right:18px;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border:1px solid #b99567;border-radius:999px;background:#fff9eff2;color:#702b3b;box-shadow:0 3px 14px #4a1c241f;font:600 15px/1 'Cormorant Garamond',serif}
+.music-control[hidden]{display:none}
+.music-control span:first-child{font-size:19px}
+.music-control:focus-visible{outline:2px solid #702b3b;outline-offset:3px}
+/* Keep the birds in front of the carved gateway columns. */
+.bridge{z-index:1;pointer-events:none}
+.peacock{z-index:2}
+.cover section,.discover{z-index:3}
