@@ -5,7 +5,7 @@ const cover=document.querySelector('.cover');
 const paridhiSide = new URLSearchParams(location.search).get('order') !== 'pranjal';
 if (paridhiSide) {
  const regards = document.querySelector('.family-hosts p');
- regards.dataset.en = 'Shri Pradip Kumar, Smt. Kislay, Abhinav Deep and Diana';
+ regards.dataset.en = 'Shri Pradip Kumar, Smt. Kisalaya, Abhinav Deep and Diana';
  regards.dataset.hi = 'श्री प्रदीप कुमार, श्रीमती किसलय, अभिनव दीप एवं डायना';
  regards.textContent = regards.dataset.en;
 }
