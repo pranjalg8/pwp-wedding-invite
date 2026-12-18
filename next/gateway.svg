@@ -1,19 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 694" preserveAspectRatio="none">
  <defs>
   <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#805019"/><stop offset=".2" stop-color="#dfb769"/><stop offset=".48" stop-color="#f8e0a4"/><stop offset=".72" stop-color="#bb8739"/><stop offset="1" stop-color="#83531c"/></linearGradient>
+  <pattern id="carving" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#b9823e"/><path d="M0 6 Q3 0 6 6 T12 6 M6 0 Q0 3 6 6 T6 12" fill="none" stroke="#f9df9d" stroke-width=".9"/><circle cx="6" cy="6" r="1.2" fill="#7c4b22"/></pattern>
   <path id="arch" d="M43 548V153 C33 143 34 126 51 121 C49 106 59 97 75 98 C77 84 90 77 105 79 C111 65 124 59 138 62 C146 49 159 45 175 48 Q188 42 195 30 Q202 42 215 48 C231 45 244 49 252 62 C266 59 279 65 285 79 C300 77 313 84 315 98 C331 97 341 106 339 121 C356 126 357 143 347 153 V548"/>
  </defs>
- <!-- Layered stone and gold mouldings give the scalloped arch architectural depth. -->
- <use href="#arch" fill="none" stroke="#8a5524" stroke-width="19" stroke-linejoin="round"/>
- <use href="#arch" fill="none" stroke="url(#gold)" stroke-width="16" stroke-linejoin="round"/>
- <use href="#arch" fill="none" stroke="#805021" stroke-opacity=".65" stroke-width="10" stroke-linejoin="round"/>
- <use href="#arch" fill="none" stroke="#f4d89d" stroke-width="7.5" stroke-linejoin="round"/>
- <use href="#arch" fill="none" stroke="#a56b2b" stroke-width="1.4" stroke-dasharray="1 5" stroke-linecap="round"/>
+ <!-- Broad, carved bands and fine beading give the gateway a royal depth. -->
+ <use href="#arch" fill="none" stroke="#70401c" stroke-width="32" stroke-linejoin="round"/>
+ <use href="#arch" fill="none" stroke="url(#gold)" stroke-width="29" stroke-linejoin="round"/>
+ <use href="#arch" fill="none" stroke="#f9dea2" stroke-width="26" stroke-linejoin="round"/>
+ <use href="#arch" fill="none" stroke="#8b5c29" stroke-width="23" stroke-linejoin="round"/>
+ <use href="#arch" fill="none" stroke="url(#carving)" stroke-width="20" stroke-linejoin="round"/>
+ <use href="#arch" fill="none" stroke="#f8dea3" stroke-width="3" stroke-linejoin="round" stroke-dasharray=".1 6" stroke-linecap="round"/>
+ <use href="#arch" fill="none" stroke="#805023" stroke-width="1" stroke-linejoin="round" stroke-dasharray=".1 6" stroke-linecap="round"/>
  <!-- Raised column details continue the gateway down to the garden terrace. -->
  <g fill="url(#gold)" stroke="#925f28" stroke-width="1">
-  <path d="M32 174h22v7H32zM32 492h22v7H32zM30 538h26v9H30z"/>
-  <path d="M336 174h22v7h-22zM336 492h22v7h-22zM334 538h26v9h-26z"/>
+  <path d="M26 174h34v7H26zM26 492h34v7H26zM24 538h38v9H24z"/>
+  <path d="M330 174h34v7h-34zM330 492h34v7h-34zM328 538h38v9h-38z"/>
  </g>
  <g stroke="#fff0c2" stroke-opacity=".8" stroke-width=".7" fill="none"><path d="M39 185v302M47 185v302M343 185v302M351 185v302"/></g>
  <g fill="#ae7532" stroke="#f8e4ab" stroke-width="1"><path d="M195 25l5 5-5 5-5-5z"/><circle cx="43" cy="172" r="3"/><circle cx="347" cy="172" r="3"/></g>
+<g fill="#8d2441" stroke="#fce9b6" stroke-width="1.3"><circle cx="195" cy="30" r="3.4"/><circle cx="105" cy="79" r="2.5"/><circle cx="285" cy="79" r="2.5"/><circle cx="51" cy="121" r="2.3"/><circle cx="339" cy="121" r="2.3"/></g>
 </svg>
