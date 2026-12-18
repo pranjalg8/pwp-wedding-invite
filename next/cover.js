@@ -1,3 +1,4 @@
+import { setupReview } from './review.js';
 const cover=document.querySelector('.cover');
 
 // The name-order links identify which family is extending the invitation.
@@ -181,3 +182,5 @@ if (musicButton && AudioCtx && window.JHTune) {
  document.addEventListener('visibilitychange', () => { if (document.hidden && musicPlaying) void stopMusic(); });
  window.addEventListener('pagehide', () => { if (musicPlaying) void stopMusic(); });
 }
+
+setupReview(card, paridhiSide ? 'paridhi' : 'pranjal');
