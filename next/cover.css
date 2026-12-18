@@ -262,7 +262,16 @@ body{display:block;background:#fbf4e9}
 }
 
 /* Replace the rooftop with a scalloped gateway drawn as a responsive SVG. */
-.paper::before{display:block;inset:0;width:100%;height:43%;border-radius:0;box-shadow:none;opacity:1;animation:none;pointer-events:none;background:linear-gradient(to bottom,rgba(255,235,201,1) 0%,rgba(255,235,201,1) 80%,rgba(255,235,201,0) 100%);-webkit-mask-image:linear-gradient(to right,transparent 5%,#000 15%,#000 85%,transparent 95%);mask-image:linear-gradient(to right,transparent 5%,#000 15%,#000 85%,transparent 95%)}
+.paper::before{display:block;inset:0;width:100%;height:43%;border-radius:0;box-shadow:none;opacity:1;animation:none;pointer-events:none;background:linear-gradient(to bottom,rgba(253,244,232,1) 0%,rgba(253,244,232,1) 80%,rgba(253,244,232,0) 100%);-webkit-mask-image:linear-gradient(to right,transparent 5%,#000 15%,#000 85%,transparent 95%);mask-image:linear-gradient(to right,transparent 5%,#000 15%,#000 85%,transparent 95%)}
 .bridge{background:url(./gateway.svg) center/100% 100% no-repeat}
 .bridge path{display:none}
 .cover section small{font-size:3.7cqw}
+
+/* Keep the time and its period together on narrow screens. */
+.event{grid-template-columns:minmax(76px,auto) minmax(0,1fr)}
+.event time{white-space:nowrap}
+.event time span{font-size:.72em;white-space:nowrap}
+/* Lighten the paper tone while preserving the painted flowers and garden. */
+.paper{filter:saturate(.82) brightness(1.035)}
+
+.event time.event-after{font-size:16px;white-space:normal}
