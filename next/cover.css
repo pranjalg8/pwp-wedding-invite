@@ -291,3 +291,7 @@ body{display:block;background:#fbf4e9}
 .review-form{display:grid;gap:10px;padding:24px;text-align:left;font:500 17px/1.35 'Cormorant Garamond',serif}
 .review-form-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.review-form h2{margin:0;font:400 30px/1.1 'Cormorant Garamond',serif}.review-section-name{margin:0 0 4px;color:#9c6241;font:600 15px/1.2 'Cormorant Garamond',serif}
 .review-form input,.review-form textarea{width:100%;border:1px solid #bea487;border-radius:5px;background:#fffefa;color:#512430;padding:10px;font:16px/1.4 system-ui,sans-serif}.review-form textarea{resize:vertical}.review-form label{font-weight:600}.review-form .review-close,.review-form .review-submit{position:static;min-height:44px;cursor:pointer}.review-form .review-close{padding:0 10px;border:0;background:none;font:28px/1 Georgia}.review-form .review-submit{width:100%;background:#692c3c;color:#fff;border:0;border-radius:5px;font:600 17px 'Cormorant Garamond',serif}.review-form .review-submit:disabled{opacity:.65}.review-status{min-height:1.4em;margin:0;font:14px/1.4 system-ui,sans-serif}
+
+/* Keep the family details compact while preserving comfortable mobile reading. */
+.family-grid p{font-size:16px;line-height:1.38;margin:5px 0}
+:lang(hi) .family-grid p{font-size:16px;line-height:1.45}
