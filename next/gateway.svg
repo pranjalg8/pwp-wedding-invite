@@ -5,11 +5,11 @@
   <path id="arch" d="M43 548V153 C33 143 34 126 51 121 C49 106 59 97 75 98 C77 84 90 77 105 79 C111 65 124 59 138 62 C146 49 159 45 175 48 Q188 42 195 30 Q202 42 215 48 C231 45 244 49 252 62 C266 59 279 65 285 79 C300 77 313 84 315 98 C331 97 341 106 339 121 C356 126 357 143 347 153 V548"/>
  </defs>
  <!-- Broad, carved bands and fine beading give the gateway a royal depth. -->
- <use href="#arch" fill="none" stroke="#70401c" stroke-width="32" stroke-linejoin="round"/>
- <use href="#arch" fill="none" stroke="url(#gold)" stroke-width="29" stroke-linejoin="round"/>
- <use href="#arch" fill="none" stroke="#f9dea2" stroke-width="26" stroke-linejoin="round"/>
- <use href="#arch" fill="none" stroke="#8b5c29" stroke-width="23" stroke-linejoin="round"/>
- <use href="#arch" fill="none" stroke="url(#carving)" stroke-width="20" stroke-linejoin="round"/>
+ <use href="#arch" fill="none" stroke="#70401c" stroke-width="42" stroke-linejoin="round"/>
+ <use href="#arch" fill="none" stroke="url(#gold)" stroke-width="39" stroke-linejoin="round"/>
+ <use href="#arch" fill="none" stroke="#f9dea2" stroke-width="35" stroke-linejoin="round"/>
+ <use href="#arch" fill="none" stroke="#8b5c29" stroke-width="31" stroke-linejoin="round"/>
+ <use href="#arch" fill="none" stroke="url(#carving)" stroke-width="27" stroke-linejoin="round"/>
  <use href="#arch" fill="none" stroke="#f8dea3" stroke-width="3" stroke-linejoin="round" stroke-dasharray=".1 6" stroke-linecap="round"/>
  <use href="#arch" fill="none" stroke="#805023" stroke-width="1" stroke-linejoin="round" stroke-dasharray=".1 6" stroke-linecap="round"/>
  <!-- Raised column details continue the gateway down to the garden terrace. -->

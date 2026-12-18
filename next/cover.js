@@ -5,8 +5,8 @@ const cover=document.querySelector('.cover');
 const paridhiSide = new URLSearchParams(location.search).get('order') !== 'pranjal';
 if (paridhiSide) {
  const regards = document.querySelector('.family-hosts p');
- regards.dataset.en = 'Shri Pradip Kumar, Smt. Kisalaya, Abhinav Deep and Diana';
- regards.dataset.hi = 'श्री प्रदीप कुमार, श्रीमती किसलय, अभिनव दीप एवं डायना';
+ regards.dataset.en = 'Shri Pradip Kumar Sinha, Smt. Kisalaya Sinha, Abhinav Deep Sinha and Diana';
+ regards.dataset.hi = 'श्री प्रदीप कुमार सिन्हा, श्रीमती किसलय सिन्हा, अभिनव दीप सिन्हा एवं डायना';
  regards.textContent = regards.dataset.en;
 }
 
@@ -174,7 +174,7 @@ if (musicButton && AudioCtx && window.JHTune) {
    }
    await musicCtx.resume();
    musicPlaying = true;
-   musicButton._piece.schedule(musicCtx.currentTime + 1.5);
+   musicButton._piece.schedule(musicCtx.currentTime + 0.1);
    musicTimer = setInterval(() => { if (musicCtx.state === 'running') musicButton._piece.schedule(musicCtx.currentTime + 1.5); }, 300);
    paintMusic();
   } catch { await stopMusic(); }
