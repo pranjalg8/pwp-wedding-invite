@@ -278,3 +278,5 @@ body{display:block;background:#fbf4e9}
 .bridge{z-index:1;pointer-events:none}
 .peacock{z-index:2}
 .cover section,.discover{z-index:3}
+/* Bougainvillea cascades from the top edge, as on the reference gateway. */
+.cover::after{content:"";position:absolute;z-index:4;inset:0 0 auto;height:10%;background:url(./gate-flowers.svg) center top / 100% 100% no-repeat;pointer-events:none}
