@@ -152,45 +152,31 @@ if ('IntersectionObserver' in window) {
  peaObserver.observe(pea);
 }
 
-// Gentle, original instrumental. Playback starts only when the guest chooses it.
+// Play only when a guest chooses music; stop when the invitation is backgrounded.
 const musicButton = document.querySelector('.music-control');
-const AudioCtx = window.AudioContext || window.webkitAudioContext;
-let musicCtx = null, musicMaster = null, musicTimer = 0, musicPlaying = false;
+const music = new Audio(new URL('./wedding-celebration.mp3', import.meta.url).href);
+music.preload = 'none';
+music.loop = true;
+music.volume = 0.45;
 function paintMusic() {
- const hi = document.documentElement.lang === 'hi';
- musicButton.setAttribute('aria-pressed', String(musicPlaying));
- musicButton.setAttribute('aria-label', musicPlaying ? (hi ? 'संगीत रोकें' : 'Pause music') : (hi ? 'संगीत चलाएँ' : 'Play music'));
- musicButton.querySelector('.music-text').textContent = musicPlaying ? (hi ? 'रोकें' : 'Pause') : (hi ? 'संगीत' : 'Music');
+ const hi = document.documentElement.lang === 'hi', playing = !music.paused;
+ musicButton.setAttribute('aria-pressed', String(playing));
+ musicButton.setAttribute('aria-label', playing ? (hi ? 'संगीत रोकें' : 'Pause music') : (hi ? 'संगीत चलाएँ' : 'Play music'));
+ musicButton.querySelector('.music-text').textContent = playing ? (hi ? 'रोकें' : 'Pause') : (hi ? 'संगीत' : 'Music');
 }
-async function stopMusic() {
- musicPlaying = false;
- clearInterval(musicTimer); musicTimer = 0;
- if (musicCtx && musicCtx.state === 'running') await musicCtx.suspend().catch(() => {});
- paintMusic();
-}
-if (musicButton && AudioCtx && window.JHTune) {
- musicButton.hidden = false;
- paintMusic();
- musicButton.addEventListener('click', async () => {
-  if (musicPlaying) { await stopMusic(); return; }
-  try {
-   if (!musicCtx) {
-    musicCtx = new AudioCtx();
-    musicMaster = musicCtx.createGain(); musicMaster.gain.value = .3;
-    musicMaster.connect(musicCtx.destination);
-    const piece = window.JHTune.make(musicCtx);
-    piece.out.connect(musicMaster);
-    musicButton._piece = piece;
-   }
-   await musicCtx.resume();
-   musicPlaying = true;
-   musicButton._piece.schedule(musicCtx.currentTime + 0.1);
-   musicTimer = setInterval(() => { if (musicCtx.state === 'running') musicButton._piece.schedule(musicCtx.currentTime + 1.5); }, 300);
-   paintMusic();
-  } catch { await stopMusic(); }
- });
- document.addEventListener('visibilitychange', () => { if (document.hidden && musicPlaying) void stopMusic(); });
- window.addEventListener('pagehide', () => { if (musicPlaying) void stopMusic(); });
-}
+musicButton.hidden = false;
+music.addEventListener('play', paintMusic);
+music.addEventListener('pause', paintMusic);
+musicButton.addEventListener('click', async () => {
+ if (!music.paused) { music.pause(); paintMusic(); return; }
+ try { await music.play(); }
+ catch {
+  musicButton.setAttribute('aria-label', document.documentElement.lang === 'hi' ? 'संगीत नहीं चल सका' : 'Music could not play');
+  musicButton.querySelector('.music-text').textContent = document.documentElement.lang === 'hi' ? 'फिर कोशिश करें' : 'Try again';
+ }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) music.pause(); });
+window.addEventListener('pagehide', () => music.pause());
+paintMusic();
 
 setupReview(card, paridhiSide ? 'paridhi' : 'pranjal');

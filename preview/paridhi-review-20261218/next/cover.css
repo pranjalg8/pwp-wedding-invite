@@ -365,3 +365,7 @@ body{display:block;background:#fbf4e9}
 /* Outfit artwork is decorative inspiration, not a dress requirement. */
 .dress-card{display:flex;flex-direction:column;min-height:500px}
 .dress-art{display:block;flex:none;width:min(100%,275px);height:210px;object-fit:contain;margin:auto auto 0;padding-top:20px}
+
+/* The cover shares the full page width at every breakpoint. */
+.cover-stage{padding:0}
+.cover{width:100%;max-width:none;box-shadow:none}
