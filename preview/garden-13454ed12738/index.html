@@ -184,6 +184,19 @@ main>.cover-stage::after{background:none;mask-image:none;filter:none}
 @media(prefers-reduced-motion:no-preference){
  .intro-image.rise,.closing-photo.rise{animation:photoFrameEnter .95s ease both}
 }
+.section-art{display:block;object-fit:contain;pointer-events:none}
+.date-art{width:min(32vw,210px);margin:10px auto 2px}
+.travel-art{width:min(85%,270px);margin:24px auto 0}
+.reply-art{width:min(70%,230px);margin:16px auto -12px}
+@media(prefers-reduced-motion:no-preference){
+ .motion-visible .section-art{animation:softFloat 5.5s ease-in-out infinite}
+}
+@media(max-width:749px){
+ .date-art{width:min(43vw,175px)}
+ .travel-art{width:min(48vw,190px);margin-top:15px}
+ .reply-art{width:min(50vw,175px);margin:12px auto -16px}
+ .venue-inner{gap:22px}
+}
 html.sealed{overflow:hidden}
 #letter{position:fixed;inset:0;margin:0;padding:0;overflow:hidden;width:100%;height:100%;max-width:none;max-height:none;border:0;background:transparent;color:#ffe5af;perspective:1400px;--size:clamp(105px,21vmin,164px);--print:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='84' viewBox='0 0 68 84'%3E%3Cg fill='none' stroke='%23efb579' stroke-opacity='.15' stroke-width='.85'%3E%3Cpath d='M0 42Q0 20 22 15Q32 12 34 0Q36 12 46 15Q68 20 68 42Q68 64 46 69Q36 72 34 84Q32 72 22 69Q0 64 0 42Z M34 57Q18 53 18 36Q26 36 34 51Q42 36 50 36Q50 53 34 57ZM34 51Q21 39 34 25Q47 39 34 51Z'/%3E%3C/g%3E%3C/svg%3E")}
 #letter::backdrop{background:transparent}
@@ -265,7 +278,7 @@ html.sealed{overflow:hidden}
 </section>
 <section class="date-section" id="date" aria-labelledby="date-title">
   <div class="date-inner"><span class="date-star" aria-hidden="true">✦</span><h2 id="date-title" data-en="Mark your calendar" data-hi="तिथि नोट कर लें">Mark your calendar</h2><p class="date-intro" data-en="We’d love to celebrate with you" data-hi="आपके संग उत्सव मनाने की प्रतीक्षा है">We’d love to celebrate with you</p>
-  <div class="date-frame"><span class="date-line" aria-hidden="true"></span><p class="date-days" data-en="Sunday &amp; Monday" data-hi="रविवार एवं सोमवार">Sunday &amp; Monday</p><p class="date-big" data-en="14 – 15" data-hi="14 – 15">14 – 15</p><p class="date-month" data-en="February 2027" data-hi="फ़रवरी 2027">February 2027</p><p class="date-place" data-en="Royal Pepper · Delhi–Jaipur Expressway" data-hi="रॉयल पेपर · दिल्ली–जयपुर एक्सप्रेसवे">Royal Pepper · Delhi–Jaipur Expressway</p></div>
+  <img class="section-art date-art" src="./ba450fc3087c812.webp" alt="" aria-hidden="true"><div class="date-frame"><span class="date-line" aria-hidden="true"></span><p class="date-days" data-en="Sunday &amp; Monday" data-hi="रविवार एवं सोमवार">Sunday &amp; Monday</p><p class="date-big" data-en="14 – 15" data-hi="14 – 15">14 – 15</p><p class="date-month" data-en="February 2027" data-hi="फ़रवरी 2027">February 2027</p><p class="date-place" data-en="Royal Pepper · Delhi–Jaipur Expressway" data-hi="रॉयल पेपर · दिल्ली–जयपुर एक्सप्रेसवे">Royal Pepper · Delhi–Jaipur Expressway</p></div>
   </div>
 </section>
 <section class="celebrations" id="celebrations" aria-labelledby="events-title">
@@ -288,7 +301,7 @@ html.sealed{overflow:hidden}
     <div class="venue-heading">
       <span class="venue-mark" aria-hidden="true">✦</span>
       <h2 id="venue-title">Find your way</h2>
-      <p class="venue-intro">We can’t wait to welcome you</p>
+      <p class="venue-intro">We can’t wait to welcome you</p><img class="section-art travel-art" src="./584d150e9e4dfd1.webp" alt="" aria-hidden="true">
     </div>
     <div class="venue-details">
       <span class="venue-label">THE VENUE</span>
@@ -320,7 +333,7 @@ html.sealed{overflow:hidden}
 <section class="reply-section" id="reply" aria-labelledby="reply-title">
   <div class="reply-wrap">
     <div class="reply-heading"><span aria-hidden="true">✦</span><h2 id="reply-title" data-en="Kindly reply" data-hi="कृपया उत्तर दें">Kindly reply</h2><p data-en="We’d love to know if you can join us." data-hi="हमें बताइए कि आप हमारे साथ उत्सव में आ पाएँगे या नहीं।">We’d love to know if you can join us.</p></div>
-    <form id="shared-reply">
+    <img class="section-art reply-art" src="./0a774fa414eb00c.webp" alt="" aria-hidden="true"><form id="shared-reply">
       <label for="reply-name" data-en="Your full name" data-hi="आपका पूरा नाम">Your full name</label>
       <input id="reply-name" name="name" autocomplete="name" maxlength="80" required>
       <label for="reply-answer" data-en="Will you join us?" data-hi="क्या आप आएँगे?">Will you join us?</label>
