@@ -39,6 +39,30 @@ html:lang(hi) body{font-family:"Tiro Devanagari Hindi",serif}html:lang(hi) :is(h
 .cover small{font-size:4.25cqw;color:#50261b}
 .cover .peacock{bottom:3%;width:20%}
 html:lang(hi) .cover h1{line-height:1.36;font-size:10cqw}
+
+/* Each phone chapter begins just below the sticky navigation. Oversized
+   chapters remain one continuous reading area under native scroll snap. */
+@media (max-width:749px), (pointer:coarse) and (max-width:1024px){
+  html{--bar:58px;scroll-padding-top:var(--bar)}
+  html:not(.sealed):not(:has(.reply-section :is(input,textarea,select):focus)){scroll-snap-type:y mandatory}
+  main>.cover-stage,main>section{
+    scroll-snap-align:start;
+    scroll-snap-stop:always;
+    min-height:calc(100svh - var(--bar));
+    align-content:center;
+  }
+  .cover-stage{display:grid;grid-template-columns:100%;justify-items:center}
+  .cover-stage .cover{margin:0}
+}
+@media(max-width:749px){
+  html{--bar:52px}
+  main>.intro,main>.closing{gap:32px;padding-block:32px 70px}
+  .intro-image,.closing-photo{width:min(70%,27svh,300px)}
+  .dress{padding-block:32px 68px}
+  .dress-rail{margin-block:20px}
+  .dress-art{max-width:min(100%,35svh)}
+  .dress-card{align-items:center}
+}
 html.sealed{overflow:hidden}
 #letter{position:fixed;inset:0;margin:0;padding:0;overflow:hidden;width:100%;height:100%;max-width:none;max-height:none;border:0;background:transparent;color:#ffe5af;perspective:1400px;--size:clamp(105px,21vmin,164px);--print:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='84' viewBox='0 0 68 84'%3E%3Cg fill='none' stroke='%23efb579' stroke-opacity='.15' stroke-width='.85'%3E%3Cpath d='M0 42Q0 20 22 15Q32 12 34 0Q36 12 46 15Q68 20 68 42Q68 64 46 69Q36 72 34 84Q32 72 22 69Q0 64 0 42Z M34 57Q18 53 18 36Q26 36 34 51Q42 36 50 36Q50 53 34 57ZM34 51Q21 39 34 25Q47 39 34 51Z'/%3E%3C/g%3E%3C/svg%3E")}
 #letter::backdrop{background:transparent}
@@ -79,7 +103,7 @@ html.sealed{overflow:hidden}
 <span id="unseal">Tap the seal to open</span>
 <button id="skipLetter">Skip intro</button>
 </dialog>
-<header class="site-header"><a class="brand" href="#top" aria-label="Back to the beginning"><img src="./0bebe8986338156.webp" width="42" height="42" alt="P &amp; P"></a><nav aria-label="Page navigation"><a href="#intro-title" class="nav-story">Our invitation</a><a href="#celebrations" class="nav-events">Celebrations</a><a href="#venue" class="nav-venue">Venue</a><a href="#dress" class="nav-dress">Dress</a><a href="#reply" class="nav-reply">RSVP</a></nav><button class="lang-toggle" type="button" aria-label="Read in Hindi">हिंदी</button></header>
+<header class="site-header"><a class="brand" href="#top" aria-label="Back to the beginning"><img src="./0bebe8986338156.webp" width="42" height="42" alt="P &amp; P"></a><nav aria-label="Page navigation"><a href="#invitation" class="nav-story">Our invitation</a><a href="#celebrations" class="nav-events">Celebrations</a><a href="#venue" class="nav-venue">Venue</a><a href="#dress" class="nav-dress">Dress</a><a href="#reply" class="nav-reply">RSVP</a></nav><button class="lang-toggle" type="button" aria-label="Read in Hindi">हिंदी</button></header>
 <button class="music-control" type="button" aria-label="Play music" aria-pressed="false" hidden><span aria-hidden="true">♫</span><span class="music-text">Music</span></button>
 <main id="top"><div class="cover-stage"><div class="cover">
 <div class="paper"></div><i class="petal" style="left:67%;animation-delay:-0.0s"></i><i class="petal" style="left:87%;animation-delay:-0.9s"></i><i class="petal" style="left:61%;animation-delay:-1.8s"></i><i class="petal" style="left:21%;animation-delay:-2.7s"></i><i class="petal" style="left:92%;animation-delay:-3.6s"></i><i class="petal" style="left:71%;animation-delay:-4.5s"></i><i class="petal" style="left:83%;animation-delay:-5.4s"></i><i class="petal" style="left:80%;animation-delay:-6.3s"></i><i class="petal" style="left:64%;animation-delay:-7.2s"></i><i class="petal" style="left:81%;animation-delay:-8.1s"></i><i class="petal" style="left:93%;animation-delay:-9.0s"></i><i class="petal" style="left:20%;animation-delay:-9.9s"></i><img class="peacock peacock-left" src="./7b6b6583944eec3.png" alt="" aria-hidden="true"><img class="peacock peacock-right" src="./7b6b6583944eec3.png" alt="" aria-hidden="true">
@@ -96,10 +120,10 @@ html.sealed{overflow:hidden}
 ॥ श्री गणेशाय नमः ॥
 </div>
 <h1>Paridhi <span>&amp;</span><br> Pranjal</h1><i></i><p>14 – 15 February 2027</p><small>Royal Pepper, Delhi–Jaipur Expressway</small></section>
-<a class="discover" href="#intro-title" aria-label="Continue to the invitation">⌄</a>
+<a class="discover" href="#invitation" aria-label="Continue to the invitation">⌄</a>
 </div>
 </div>
-<section class="intro" aria-labelledby="intro-title">
+<section id="invitation" class="intro" aria-labelledby="intro-title">
   <div class="intro-image"><img src="./b9f05de120dbfbf.jpg" width="853" height="1280" alt="Paridhi and Pranjal holding hands at their Roka" loading="eager"></div>
   <div class="intro-copy">
     <span class="intro-ornament" aria-hidden="true">✦</span>
