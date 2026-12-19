@@ -141,6 +141,20 @@ main>.cover-stage::after{background:none;mask-image:none;filter:none}
  .cover::after{height:13%;background-size:100% 100%}
 }
 .cover::after{background-size:100% auto;mask-image:linear-gradient(#000 45%,transparent 100%)}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes coverBloom{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+ @keyframes softFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+ @keyframes gleam{0%,100%{opacity:.65;transform:scale(.88)}50%{opacity:1;transform:scale(1.13)}}
+ @keyframes pageEntrance{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+ .cover-reveal .blessing{animation:coverBloom .9s ease both}
+ .cover-reveal h1{animation:coverBloom 1.1s .2s ease both}
+ .cover-reveal .cover section>i,.cover-reveal .cover section>p,.cover-reveal .cover section>small{animation:coverBloom .85s .5s ease both}
+ .motion-visible .event-art,.motion-visible .dress-art{animation:softFloat 4.5s ease-in-out infinite}
+ .motion-visible .event:nth-child(even) .event-art{animation-delay:-2s}
+ .motion-visible .date-star,.motion-visible .venue-mark,.motion-visible .intro-ornament,.motion-visible .family-divider{display:inline-block;animation:gleam 3s ease-in-out infinite}
+ .motion-visible .events-heading,.motion-visible .family-header,.motion-visible .venue-heading{animation:pageEntrance .9s ease both}
+ .event-art,.dress-art{transform-origin:center}
+}
 html.sealed{overflow:hidden}
 #letter{position:fixed;inset:0;margin:0;padding:0;overflow:hidden;width:100%;height:100%;max-width:none;max-height:none;border:0;background:transparent;color:#ffe5af;perspective:1400px;--size:clamp(105px,21vmin,164px);--print:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='84' viewBox='0 0 68 84'%3E%3Cg fill='none' stroke='%23efb579' stroke-opacity='.15' stroke-width='.85'%3E%3Cpath d='M0 42Q0 20 22 15Q32 12 34 0Q36 12 46 15Q68 20 68 42Q68 64 46 69Q36 72 34 84Q32 72 22 69Q0 64 0 42Z M34 57Q18 53 18 36Q26 36 34 51Q42 36 50 36Q50 53 34 57ZM34 51Q21 39 34 25Q47 39 34 51Z'/%3E%3C/g%3E%3C/svg%3E")}
 #letter::backdrop{background:transparent}
@@ -510,5 +524,21 @@ document.addEventListener('click',e=>{if(!e.target.closest('details'))document.q
  replay.onclick=show;
  if(!location.hash||location.hash==='#top')show();
  start();
+})();
+;(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ if(reduce.matches)return;
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  entry.target.classList.toggle('motion-visible',entry.isIntersecting);
+ }),{threshold:.1});
+ document.querySelectorAll('main>section,.cover-stage').forEach(el=>observer.observe(el));
+ const cover=document.querySelector('.cover-stage');
+ const seal=document.querySelector('#letter');
+ const animateCover=()=>{
+  cover.classList.remove('cover-reveal');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>cover.classList.add('cover-reveal')));
+ };
+ seal.addEventListener('close',animateCover);
+ if(!seal.open)animateCover();
 })();
 </script></body></html>
