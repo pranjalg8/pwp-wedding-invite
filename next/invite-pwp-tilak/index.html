@@ -280,14 +280,14 @@ html.sealed{overflow:hidden}
   <div class="intro-image"><img src="../garden-assets/b9f05de120dbfbf.jpg" width="853" height="1280" alt="Paridhi and Pranjal holding hands at their Roka" loading="eager"></div>
   <div class="intro-copy">
     <span class="intro-ornament" aria-hidden="true">✦</span>
-    <h2 id="intro-title">Together with our families</h2>
-    <p>From our Roka to our wedding day, the best part is having our people beside us.</p>
+    <h2 id="intro-title" data-en="Together with our families," data-hi="हम सपरिवार">Together with our families,</h2>
+    <p data-en="we invite you to celebrate our wedding." data-hi="आपको अपने विवाह उत्सव में सादर आमंत्रित करते हैं।">we invite you to celebrate our wedding.</p>
     <span class="intro-rule" aria-hidden="true"></span>
     <p class="intro-signature">Paridhi &amp; Pranjal</p><img class="pea-motif" src="../garden-assets/a86c66acc169c83.png" alt="Two smiling peas in a pod"><p class="couple-hashtag" translate="no">#TwoPsInAPod</p>
   </div>
 </section>
 <section class="family-section" id="family" aria-labelledby="family-title">
-  <div class="family-header"><span aria-hidden="true">✦</span><h2 id="family-title" data-en="With the blessings of our elders" data-hi="अपने बड़ों के आशीर्वाद से">With the blessings of our elders</h2><p class="family-invitation" data-en="we warmly invite you to celebrate our wedding" data-hi="हम आपको अपने विवाह उत्सव में सादर आमंत्रित करते हैं">we warmly invite you to celebrate our wedding</p></div>
+  <div class="family-header"><span aria-hidden="true">✦</span><h2 id="family-title" data-en="With the blessings of our elders" data-hi="अपने बड़ों के आशीर्वाद से">With the blessings of our elders</h2></div>
   <div class="family-grid">
     <article class="family-person"><h3 data-en="Paridhi" data-hi="आयु. परिधि">Paridhi</h3><span class="family-divider" aria-hidden="true">✦</span><p><span class="family-relation" data-en="beloved daughter of" data-hi="सुपुत्री">beloved daughter of</span><span class="family-names" data-en="Smt. Kisalaya &amp; Shri Pradip Kumar" data-hi="श्रीमती किसलय एवं श्री प्रदीप कुमार">Smt. Kisalaya &amp; Shri Pradip Kumar</span></p><p><span class="family-relation" data-en="granddaughter of" data-hi="पौत्री एवं दौहित्री">granddaughter of</span><span class="family-names" data-en="Late Smt. Indu Devi &amp; Late Shri Mahendra Kumar" data-hi="स्व. श्रीमती इंदु देवी एवं स्व. श्री महेंद्र कुमार">Late Smt. Indu Devi &amp; Late Shri Mahendra Kumar</span><span class="family-names family-second-pair" data-en="Smt. Asha Verma &amp; Late Shri C. N. Verma" data-hi="श्रीमती आशा वर्मा एवं स्व. श्री सी. एन. वर्मा">Smt. Asha Verma &amp; Late Shri C. N. Verma</span></p></article>
     <span class="family-join" aria-hidden="true">&amp;</span>
@@ -424,8 +424,6 @@ button.onclick=()=>{
  document.querySelector('#events-title').textContent=hi?'मांगलिक कार्यक्रम':'The celebrations';
  document.querySelector('.events-subtitle').textContent=(card==='15feb'||card==='baraat')?(hi?'साथ मिलकर उत्सव मनाएँ':'A day to celebrate together'):(hi?'दो दिन, अनगिनत यादें':'Two days, countless memories');
  document.querySelectorAll('[data-en][data-hi]').forEach(n=>n.textContent=n.dataset[hi?'hi':'en']);
- document.querySelector('#intro-title').textContent=hi?'हम सपरिवार':'Together with our families';
- document.querySelector('.intro-copy > p').textContent=hi?'रोका हो या विवाह, अपनों के साथ हर पल और भी ख़ास है।':'From our Roka to our wedding day, the best part is having our people beside us.';
  document.querySelector('.closing-photo img').alt=hi?'रोका के परिधानों में परिधि और प्रांजल':'Paridhi and Pranjal together in their Roka outfits';
  document.querySelector('.intro-image img').alt=hi?'रोका समारोह में परिधि और प्रांजल हाथ थामे हुए':'Paridhi and Pranjal holding hands at their Roka';
 }
