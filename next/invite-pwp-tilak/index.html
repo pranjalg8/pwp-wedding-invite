@@ -496,6 +496,7 @@ html:lang(hi) .closing-signoff p{font-style:normal}
 const paridhiSide = new URLSearchParams(location.search).get('order') !== 'pranjal';
 document.querySelector('.family-grid').classList.toggle('pranjal-first', !paridhiSide);
 if (paridhiSide) {
+ document.querySelector('.closing-welcome').insertAdjacentHTML('afterend', '<p class="no-gifts" style="margin-top:12px;font-size:.82em" data-en="(No Gifts Please)" data-hi="(कृपया उपहार न लाएँ)">(No Gifts Please)</p>');
  const regards = document.querySelector('.family-hosts p');
  regards.dataset.en = 'Sinha and Verma families';
  regards.dataset.hi = 'सिन्हा एवं वर्मा परिवार';
