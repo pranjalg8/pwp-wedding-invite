@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const PAGES = ['index.html', 'seal-v3/index.html', 'jharokha/index.html'];
+const PAGES = ['index.html', 'seal-v3/index.html', 'jharokha/index.html', 'utsav/index.html'];
 // src="x.js" or href="x.css", optionally with ?v=…, never an http(s) or // address.
 const LINK = /(\b(?:src|href)=")(?!https?:|\/\/)([^"?#]+\.(?:js|css))(?:\?v=[0-9a-f]*)?"/g;
 

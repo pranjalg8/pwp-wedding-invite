@@ -27,6 +27,15 @@ All text lives in `config.js`: functions per day, dress hints, themes and venue 
 - **Designer review, 16 December:** nine of its twelve changes are built here. English numerals are lining figures everywhere (a `font:` shorthand had undone the live page's fix). The polka dots are gone: the envelope, the shutters and the wide-screen surround wear a jaali drawn in `jharokha.css`. There are two frame shapes only, the card's scalloped arch (the date window and the dress themes) and one gold-ruled panel (everything else). Every programme row starts from the left, with flat painted pictures in place of line icons. The phone bar is 44px tall and holds the music button. The date window and the dress arches are filled: a lotus, the weekdays, a larger date and larger names, sized against the arch in the page's own faces. The lines under each function are upright at body size. Hindi headings are set in Amita, already loaded for the names. The monogram stays on the seal and in the footer only. Not built: the date on the first screen (turned down), the guest's name on the envelope, and the photos (done earlier). The family names came on 17 December from the family's printed card: grandparents and parents under each name and the hosts' line, without the card's list of relatives or its phone numbers. `tests/jharokha.test.mjs` holds a check for each fix.
 - **Less motion:** with "reduce motion" on, the envelope fades, nothing falls, the date is shown at once and the letter is already out.
 
+## The full-screen envelope page (`utsav/`)
+
+A third look, for review: a full-screen embossed envelope with our wax seal, gold dust, a moving palace scene, torn-paper bands, a strip to swipe off the date, confetti and a countdown, the painted functions, a dress rack, a photo stack and a reply letter that seals itself. Plain HTML, CSS and JavaScript.
+
+- **Three cards, two families:** `/utsav/` shows both days, `?card=15feb` that day only, `?card=baraat` that evening only. Add `order=pranjal` for the Gupta family's invitation (his name first, the Baraat at 5 pm). Words, times and the reply service are the same as `next/invite-pwp-*`; change both together.
+- **Replies:** on localhost nothing is sent. Add `?fail=1` there to see the failed-reply message.
+- **Art:** `tools/utsav/make_envelope.py` draws the envelope and seal, `make_hero.py` films the palace painting (needs ffmpeg), and `make_assets.py` makes phone-sized copies of the pictures in `next/`. All need Python with numpy, opencv-python and Pillow.
+- **Music:** "Indian Wedding" by India_Happy, Pixabay Content License (see `next/MUSIC-CREDITS.md`). It starts with the seal and stops when the page is hidden, locked or closed.
+
 ## Run locally
 
 ```bash
