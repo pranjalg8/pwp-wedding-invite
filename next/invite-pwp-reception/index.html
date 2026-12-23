@@ -401,7 +401,22 @@ main>section .venue-actions{flex-wrap:wrap;justify-content:center}
  .event p{font-size:16px}
 }
 @media(max-height:540px){html:not(.sealed):not(:has(.reply-section :focus)){scroll-snap-type:none}}
-</style><body><dialog id="letter" aria-label="Kolkata reception">
+
+/* Maintain readable names when the arch is too narrow for one line. */
+#family .family-person .family-names{min-width:0;text-wrap:balance}
+#family .family-person .family-names.wrap-pair{white-space:normal!important;overflow-wrap:normal}
+@media(max-width:749px) and (min-aspect-ratio:1/2){
+ .cover .blessing{margin-bottom:2cqw}
+ .cover section h1{font-size:14.5cqw}
+ .cover section h1+p{margin-top:2.8cqw}
+}
+@media(min-width:750px) and (max-width:900px){
+ .family-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px}
+ .family-grid .family-person{width:100%}
+ .family-grid.pranjal-first .family-person:last-child{order:-1}
+ .family-grid.pranjal-first .family-person:first-child{order:1}
+}
+main>.standalone-venue{display:grid;align-content:center}.standalone-venue .reception-venue{width:100%}</style><body><dialog id="letter" aria-label="Kolkata reception">
 <div class="wing leftWing"></div><div class="wing rightWing"></div>
 <div class="fold lowerFold"></div><div class="fold upperFold"></div>
 <button id="wax" aria-label="Open invitation" autofocus><img src="../garden-assets/bb2fd6ddce3531a.webp" alt="P &amp; P"></button>
@@ -523,6 +538,7 @@ const parentsLine = document.querySelector('.pranjal-parents');
 function fitParentsLine() {
  const available = parentsLine.parentElement.getBoundingClientRect().width;
  if (!available) return;
+ parentsLine.classList.remove('wrap-pair');
  parentsLine.style.removeProperty('font-size');
  parentsLine.style.width = 'max-content';
  const fullSize = parseFloat(getComputedStyle(parentsLine).fontSize);
@@ -536,6 +552,10 @@ function fitParentsLine() {
   }
  }
  parentsLine.style.removeProperty('width');
+ if(parseFloat(getComputedStyle(parentsLine).fontSize)<15){
+  parentsLine.classList.add('wrap-pair');
+  parentsLine.style.fontSize='16px';
+ }
  const fittedSize = getComputedStyle(parentsLine).fontSize;
  document.querySelectorAll('#family .family-names').forEach(line => {
   if (line !== parentsLine) line.style.fontSize = fittedSize;
