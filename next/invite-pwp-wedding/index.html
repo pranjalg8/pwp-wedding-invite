@@ -332,7 +332,54 @@ html:lang(hi) .closing-signoff p{font-style:normal}
 @media(max-width:749px){.date-art-wrap{width:min(43vw,175px)}}
 .cover section h1 + p{margin-top:2.6svh}
 @media(max-width:749px){.cover section h1 + p{margin-top:4.5cqw}}
-.closing-copy .closing-names,.closing-copy .closing-date{display:none!important} .new-vivah{display:flex;flex-direction:column;align-items:center;color:#81203a;line-height:1.1;margin:0 auto 1.5cqw;font-family:Amita,serif;font-size:3cqw}.new-vivah img{width:13cqw;height:6cqw;object-fit:contain}.cover section h1{margin-top:1cqw}</style><body><dialog id="letter" aria-label="Wedding invitation">
+.closing-copy .closing-names,.closing-copy .closing-date{display:none!important} .new-vivah{display:flex;flex-direction:column;align-items:center;color:#81203a;line-height:1.1;margin:0 auto 4.5cqw;font-family:Amita,serif;font-size:3cqw}.new-vivah img{width:13cqw;height:6cqw;object-fit:contain}.cover section h1{margin-top:1cqw}@media(min-width:750px){
+ .cover .new-vivah{margin-bottom:clamp(19px,2.5svh,30px);font-size:clamp(16px,2svh,25px)}
+ .cover .new-vivah img{height:clamp(29px,3.7svh,46px);width:auto}
+ .cover .blessing{margin-bottom:1svh}
+ .cover section h1{margin-top:0;font-size:clamp(48px,7.6svh,92px)}
+ .cover section h1+p{margin-top:1.6svh}
+}
+
+/* Responsive page rhythm */
+main>section :is(h2,h3,.date-intro,.events-subtitle,.closing-family,.intro-copy p){text-wrap:balance}
+main>section :is(.intro-copy,.closing-copy,.venue-details,.reply-wrap,.event-day){min-width:0;max-width:100%}
+main>section .reply-wrap{width:min(100%,465px)}
+main>section :is(.intro-copy,.closing-copy){max-width:min(100%,440px)}
+main>section .venue-actions{flex-wrap:wrap;justify-content:center}
+@media(min-width:750px){
+ .cover-stage .cover{height:max(740px,calc(100svh - 58px),54vw)}
+ .cover .peacock{width:min(17vw,11svh,148px)}
+ .cover .new-vivah{margin-bottom:clamp(20px,2.6svh,34px)!important;font-size:clamp(16px,2svh,25px)}
+ .cover .new-vivah img{height:clamp(29px,3.7svh,46px);width:auto}
+ .cover .blessing{margin-bottom:1svh}
+}
+@media(min-width:750px) and (max-width:960px){
+ main>.intro,main>.closing,.venue-inner{gap:32px}
+ .family-grid{gap:10px}
+ .family-person{padding-inline:12px}
+ .events-grid{gap:24px}
+ .event{gap:12px}
+ .event p{font-size:17px}
+ .event h3{font-size:22px}
+ main>.dress .dress-card{padding-inline:12px}
+}
+@media(max-width:749px){
+ main>section{padding-inline:clamp(22px,6vw,42px);padding-block:clamp(54px,8vw,76px) 80px}
+ main>.intro,main>.closing{padding-block:54px 80px;gap:28px}
+ .family-grid{grid-template-rows:auto auto auto;margin-block:24px}
+ .family-person{padding-inline:10px}
+ .family-person .family-names{line-height:1.38}
+ .event :is(time,.pheras-setting){white-space:normal}
+ .venue-actions{gap:12px}
+}
+@media(max-width:380px){
+ .site-header nav{gap:10px;font-size:15px}
+ .event{gap:10px}
+ .event h3{font-size:20px}
+ .event p{font-size:16px}
+}
+@media(max-height:540px){html:not(.sealed):not(:has(.reply-section :focus)){scroll-snap-type:none}}
+</style><body><dialog id="letter" aria-label="Wedding invitation">
 <div class="wing leftWing"></div><div class="wing rightWing"></div>
 <div class="fold lowerFold"></div><div class="fold upperFold"></div>
 <button id="wax" aria-label="Open invitation" autofocus><img src="../garden-assets/bb2fd6ddce3531a.webp" alt="P &amp; P"></button>
@@ -545,7 +592,14 @@ function fitParentsLine() {
  document.querySelectorAll('#family .family-names').forEach(line => { if(line !== parentsLine) line.style.fontSize=fittedSize; });
 }
 fitParentsLine();
-new ResizeObserver(fitParentsLine).observe(parentsLine.parentElement);
+let lastFamilyWidth;
+if(window.ResizeObserver){
+ new ResizeObserver(([entry])=>{
+  if(entry.contentRect.width===lastFamilyWidth)return;
+  lastFamilyWidth=entry.contentRect.width;
+  requestAnimationFrame(fitParentsLine);
+ }).observe(parentsLine.parentElement);
+}else window.addEventListener('resize',fitParentsLine);
 document.fonts.ready.then(fitParentsLine);
 document.fonts.addEventListener('loadingdone', fitParentsLine);
 
