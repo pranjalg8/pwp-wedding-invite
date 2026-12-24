@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>
+const q=new URLSearchParams(location.search);
+if(!q.has('code')&&!q.has('c')){const order=['paridhi','pranjal'].includes(q.get('order'))?q.get('order'):'pranjal';
+const card='' || (q.get('card')==='baraat'?'wedding':q.get('card')==='15feb'?'haldi':'tilak');
+const target=card==='reception'?card:card+'-'+order;
+location.replace('https://pwp-invite.pages.dev/invite-pwp-'+target+'/'+location.hash);
+}</script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Pranjal &amp; Paridhi · 14–15 February 2027</title>
