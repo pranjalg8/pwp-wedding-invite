@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Full link needed</title>
+<style>
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#fff9ef;color:#701535}
+main{text-align:center;padding:2rem}
+main::before{content:"✦";color:#ab7634;font-size:1.6rem}
+p{font:italic clamp(1.25rem,4vw,1.65rem)/1.5 Georgia,serif;max-width:22em;text-wrap:balance}
+</style>
+</head>
+<body>
+<main><p>Please use the full link shared with you.</p></main>
+<script>
+const q = new URLSearchParams(location.search);
+if (['/', '/index.html'].includes(location.pathname) &&
+    (['both','15feb','baraat'].includes(q.get('card')) ||
+     (!q.has('card') && ['pranjal','paridhi'].includes(q.get('order'))))) {
+  location.replace('/next/' + location.search + location.hash);
+}
+</script>
+</body>
+</html>
