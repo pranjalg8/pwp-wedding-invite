@@ -83,6 +83,12 @@ h2{font:500 26px/1.25 var(--caps);color:var(--wine);text-wrap:balance}
 .title>*{transition:opacity 1.3s ease,transform 1.3s var(--ease)}
 .js .title>*{opacity:0;transform:translateY(22px)}.opened .title>*{opacity:1;transform:none}
 .opened .title>:nth-child(2){transition-delay:.25s}.opened .title>:nth-child(3){transition-delay:.5s}.opened .title>:nth-child(4){transition-delay:.95s}.opened .title>:nth-child(5){transition-delay:1.15s}
+/* Original Ganapati and crossed shehnais, sized relative to the painted arch. */
+.wedding-title{top:17.4%}
+.wedding-title .blessing{color:#87213a;font:400 4.5cqw/1.5 "Tiro Devanagari Hindi",serif;white-space:nowrap}
+.blessing img{width:10.5cqw;height:auto;margin:0 auto 1.3cqw}
+.wedding-title .new-vivah{color:#81203a;font:700 4.6cqw/1.2 Amita,serif;margin:2cqw auto 5.8cqw}
+.new-vivah img{width:10cqw;height:auto;margin:auto}
 .ganesh{font-size:clamp(16px,4.5cqw,20px);color:var(--gold)}
 .kicker{font:500 clamp(16px,4.4cqw,20px)/1.3 var(--caps);color:var(--gold);margin-top:1.4cqh}
 h1{font:400 clamp(50px,17.6cqw,80px)/.95 var(--script);margin:1.2cqh 0 1.6cqh}
