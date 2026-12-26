@@ -52,7 +52,7 @@ $('#hosts').innerHTML = groom
        <span ${line('Smt. Rita &amp; Sh. Bijay Ranjan Sinha', 'श्रीमती रीता एवं श्री बिजय रंजन सिन्हा')}></span>
        <span ${line('Entire Sinha &amp; Verma Family', 'समस्त सिन्हा एवं वर्मा परिवार')}></span>
      </span></p>`;
-$('#signoff').innerHTML = `<p ${line('With best compliments from', 'सादर शुभेच्छु')}></p><strong ${groom ? line('The Gupta family', 'गुप्ता परिवार') : line('The Sinha and Verma family', 'सिन्हा एवं वर्मा परिवार')}></strong><p ${line('Awaiting to welcome you', 'आपके स्वागत की प्रतीक्षा में')}></p>${groom ? '' : `<p ${line('(No gifts please)', '(कृपया उपहार न लाएँ)')}></p>`}`;
+$('#signoff').innerHTML = `<p ${line('With best compliments from', 'सादर शुभेच्छु')}></p><strong ${groom ? line('The Gupta family', 'गुप्ता परिवार') : line('The Sinha and Verma family', 'सिन्हा एवं वर्मा परिवार')}></strong><p class="welcome" ${line('Awaiting to welcome you', 'आपके स्वागत की प्रतीक्षा में')}></p>${groom ? '' : `<p ${line('(No gifts please)', '(कृपया उपहार न लाएँ)')}></p>`}`;
 
 /* ---------- language ---------- */
 function paint() {
@@ -154,17 +154,6 @@ $$('.wine').forEach((s) => {
 /* ---------- arrive on scroll ---------- */
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add(e.target.id === 'post' ? 'risen' : 'in'); io.unobserve(e.target); } }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
 $$('.rv,.event,.peas').forEach((n) => io.observe(n));
-// Let the road come into view before the car arrives, even on a slow scroll.
-const drive = $('.drive');
-if (drive) {
-  const road = new IntersectionObserver(async ([entry]) => {
-    if (entry.intersectionRatio < .88) return;
-    road.disconnect();
-    await Promise.allSettled([...drive.querySelectorAll('img')].map(img => img.decode()));
-    drive.classList.add('in');
-  }, { threshold: .88 });
-  road.observe(drive);
-}
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $('#post').classList.add('risen'); o.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' }).observe($('#post'));
 
 /* ---------- slow movement with the scroll ---------- */

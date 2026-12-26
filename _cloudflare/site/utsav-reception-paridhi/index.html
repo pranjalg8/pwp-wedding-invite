@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Amita:wght@700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/utsav-assets/art/env-flap.webp"><link rel="preload" as="image" href="/utsav-assets/art/seal.webp">
-<link rel="stylesheet" href="/utsav-assets/utsav.css?v=regards-3">
+<link rel="stylesheet" href="/utsav-assets/utsav.css?v=all-arrivals-2">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 #title .kicker{font-size:clamp(15px,4.3vw,21px)}
@@ -28,7 +28,7 @@
 .when-row{border-block:1px solid #b177375c;padding:13px 0;margin:auto;width:94%;color:var(--wine);font-size:clamp(19px,5.7vw,26px);font-weight:600}
 .when-row span{display:block;font-size:.87em;color:var(--gold)}
 #celebrations .wish{margin:19px auto 0;font-size:19px;text-wrap:balance;font-style:italic}
-#venue{background:var(--wine);color:var(--paper)}#venue h3{color:#ffdf9d}#venue address,#venue .status{color:#fff6e5}
+#venue{background:var(--wine);color:var(--paper)}#venue .arrival h2{color:#ffdf9d}#venue h3{color:#ffdf9d}#venue address,#venue .status{color:#fff6e5}
 #venue .ghost{color:#ffdfa7;border-color:#ffdfa7}#venue .actions a{background:#ffe2aa;color:var(--wine)}
 #venue small{display:block;margin:8px auto 22px;max-width:30ch;color:#ffebc9}
 #closing .tag a{color:inherit;text-decoration:none}#closing .signoff strong{font:600 23px var(--text);text-wrap:balance}
@@ -39,7 +39,9 @@
 #reply .stepper{min-width:0}
 #reply .stepper input{min-width:0}
 #together{padding:34px 0}#mono{width:min(42vw,172px);margin:auto}#addcal{margin-top:24px}
-</style></head>
+</style><link rel="stylesheet" href="/utsav-assets/arrival.css">
+<script defer src="/utsav-assets/arrival.js"></script>
+</head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -127,10 +129,13 @@ Late Shri Babu Lal Gupta</p>
 </section>
 
 <section class="venue" id="venue">
-  <div class="palace" id="palace"><img src="/utsav-assets/art/palace.jpg" alt="" loading="lazy" width="1100" height="619"><div class="arch-copy">
+  <div class="arrival" id="palace">
     <h2 class="rv">Find your way</h2>
-    <div class="travel" aria-hidden="true"><img src="/utsav-assets/art/travel.webp" alt="" loading="lazy" width="800" height="533"></div>
-  </div></div>
+    <div class="drive kolkata" aria-hidden="true">
+        <img src="/utsav-assets/art/kolkata.webp" width="1536" height="1024" loading="lazy" alt="">
+        <img class="motor" src="/utsav-assets/art/motor.webp" width="900" height="450" fetchpriority="low" alt="">
+      </div>
+  </div>
   <div class="venue-body">
     <h3 class="rv">Calcutta Rowing Club<br>Banquet Hall</h3>
     <address class="rv">15, Rabindra Sarovar, Kolkata – 700029</address><small>(near the junction of Sarat Bose Road and Southern Avenue)</small>
@@ -182,4 +187,4 @@ Late Shri Babu Lal Gupta</p>
 
 <button class="music" id="music" type="button" aria-pressed="false" aria-label="Play music" hidden><i></i><i></i><i></i><i></i></button>
 <audio id="song" src="/utsav-assets/art/music.mp3" preload="none" loop></audio>
-<script src="reception.js"></script></body></html>
+<script src="reception.js?v=all-arrivals-2"></script></body></html>
