@@ -214,6 +214,7 @@ html[lang=hi] .t-num{font-family:Cinzel,serif}
 
 /* Independently animated, mirrored peacocks on the cover. */
 .scene video{visibility:hidden}
+.scene .hero-plate,.scene #film{filter:url(#paper-balance)}
 .hero-plate{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
 .cover-bird{position:absolute;width:15%;aspect-ratio:1/2;bottom:9%;isolation:isolate;--spread:0}
 .cover-bird.left{left:13%}.cover-bird.right{right:13%;scale:-1 1}
