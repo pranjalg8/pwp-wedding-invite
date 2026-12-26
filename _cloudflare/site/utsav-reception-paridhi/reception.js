@@ -110,50 +110,7 @@ function onScroll() {
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true }); addEventListener('resize', onScroll); onScroll();
 
-/* ---------- the date: tear the strip away ---------- */
-const ticket = $('#ticket'), cover = $('.cover'), edge = $('.cover-edge'); let done = false;
-{
-  const cut = (ext) => 'polygon(' + Array.from({ length: 27 }, (_, i) => `calc(var(--x)*1% + ${(rand(0, 6) - ext).toFixed(1)}px) ${(i / 26 * 100).toFixed(1)}%`).join() + ',100% 100%,100% 0)';
-  cover.style.clipPath = cut(0); edge.style.clipPath = cut(5);
-}
-function petals() {
-  if (calm) return;
-  const { c, w, h } = brush($('#confetti')), cols = ['#d81e68', '#ec4082', '#f08a1c', '#f3b42c', '#b3285f', '#f7a7c4'];
-  const ps = Array.from({ length: 110 }, () => ({ x: w / 2 + rand(-w * .45, w * .45), y: rand(150, 270), vx: rand(-90, 90), vy: rand(-430, -140), s: rand(4, 9), r: rand(0, 6), vr: rand(-5, 5), f: rand(2, 6), c: cols[Math.random() * 6 | 0] }));
-  let last = 0;
-  animate((t) => {
-    const dt = Math.min(.04, t - last); last = t; c.clearRect(0, 0, w, h);
-    for (const p of ps) {
-      p.vy += 420 * dt; p.vy = Math.min(p.vy, 130); p.vx *= .985; p.x += (p.vx + Math.sin(t * p.f + p.r) * 34) * dt; p.y += p.vy * dt; p.r += p.vr * dt;
-      c.save(); c.globalAlpha = clamp((4.6 - t) / 1.2, 0, 1); c.translate(p.x, p.y); c.rotate(p.r); c.scale(1, .35 + .65 * Math.abs(Math.sin(t * p.f)));
-      c.fillStyle = p.c; c.beginPath(); c.moveTo(0, -p.s); c.quadraticCurveTo(p.s * 1.1, -p.s * .1, 0, p.s); c.quadraticCurveTo(-p.s * 1.1, -p.s * .1, 0, -p.s); c.fill(); c.restore();
-    }
-    return t < 4.6;
-  });
-}
-function reveal() {
-  if (done) return; done = true; ticket.style.removeProperty('--x'); ticket.classList.remove('drag'); ticket.classList.add('done'); $('#reveal').hidden = true;
-  setTimeout(() => { $('#count').hidden = false; tick(); setInterval(tick, 1000); petals(); }, calm ? 0 : 750);
-}
-$('#reveal').onclick = () => { reveal(); };
-let start = null;
-ticket.addEventListener('pointerdown', (e) => { if (done || e.button) return; start = { x: e.clientX, y: e.clientY }; });
-addEventListener('pointermove', (e) => {
-  if (!start) return; const dx = e.clientX - start.x;
-  if (!start.on) { if (Math.abs(dx) < 7) return; start.on = true; ticket.classList.add('drag'); ticket.setPointerCapture?.(e.pointerId); }
-  const x = clamp(dx / ticket.offsetWidth * 100, 0, 100); start.at = x; ticket.style.setProperty('--x', x); if (x > 72) { start = null; reveal(); }
-});
-const drop = () => { if (!start) return; const x = start.at || 0; start = null; ticket.classList.remove('drag'); if (x > 34) reveal(); else ticket.style.setProperty('--x', 0); };
-addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
-
-// The first function on this card, India time.
 const first = '2027-02-26T19:00:00+05:30';
-function tick() {
-  const s = Math.max(0, Math.floor((new Date(first) - Date.now()) / 1000));
-  for (const [id, v] of [['d', s / 86400 | 0], ['h', (s % 86400) / 3600 | 0], ['m', (s % 3600) / 60 | 0], ['s', s % 60]]) {
-    const n = $('#cd-' + id); if (n.textContent === String(v)) continue; n.textContent = v; n.classList.remove('tk'); void n.offsetWidth; n.classList.add('tk');
-  }
-}
 { const z = (d) => new Date(d).toISOString().replace(/[-:]|\.\d+/g, '');
   $('#addcal').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: 'Paridhi & Pranjal · Wedding Reception', dates: `${z(first)}/${z('2027-02-26T21:30:00+05:30')}`, location: 'Calcutta Rowing Club, Banquet Hall, 15 Rabindra Sarovar, Kolkata 700029' }); }
 
