@@ -18,7 +18,7 @@ chorus = '/utsav-assets/art/kesariya-chorus.mp3'
 # returns HTTP 500 here. Keep the existing guest URL via a project-only rule.
 stage = Path(sys.argv[1])
 wedding_art = {f'/utsav-assets/art/{name}' for name in (
-    'ganapati.svg', 'shehnai.webp', 'arrival.webp', 'motor.webp'
+    'ganapati.svg', 'shehnai.webp', 'arrival.webp', 'motor.webp', 'baraat-varmala.webp'
 )}
 for name in run('git','ls-tree','-r','--name-only',sha,prefix).splitlines():
     key = '/' + name[len(prefix):]

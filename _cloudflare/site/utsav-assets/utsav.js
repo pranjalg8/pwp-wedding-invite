@@ -8,10 +8,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const rand = (a, b) => a + Math.random() * (b - a);
 
-/* ---------- which card ----------
-   ?card=15feb (15 February only) or ?card=baraat (that evening only); no card shows both days.
-   ?order=pranjal is the Gupta family's invitation: his name first, and the Baraat in place of Varmala.
-   The same two choices, and the same words, as the invitations in next/. */
+/* Each URL supplies its name order, wedding schedule and illustrated ceremony card. */
 const q = new URLSearchParams(location.search);
 const card = window.UTSAV_CARD;
 const groom = window.UTSAV_ORDER === 'pranjal';
@@ -36,12 +33,6 @@ const line = (en, h) => `data-en="${en}" data-hi="${h}"`;
 if (oneDay) { $('[data-day="14"]').remove(); $('[data-dress="sangeet"]').remove(); $('#days').hidden = true; $('#r-days').value = '15'; }
 if (card === 'baraat') { $('[data-event="holi"]').remove(); $('[data-dress="holi"]').remove(); }
 $('#pair').classList.toggle('groom-first', groom);
-if (groom) {
-  const ev = $('[data-event="varmala"]'), set = (s, en, h) => Object.assign($(s, ev).dataset, { en, hi: h });
-  set('h3', 'Baraat', 'बारात'); set('.time', '5:00 pm', 'शाम 5:00');
-  set('.ev-text p:last-child', 'The wedding celebrations begin', 'विवाह उत्सव का आरंभ');
-  $('img', ev).src = '/utsav-assets/art/baraat.webp'; $('.pic', ev).classList.add('trot');
-}
 $('#hosts').innerHTML = groom
   ? `<p><strong ${line('With special invitation from', 'विशेष आमंत्रण')}></strong><span ${line('Puru Gupta', 'पुरु गुप्ता')}></span></p>
      <p><strong ${line('With warm regards', 'विनीत')}></strong><span ${line('Shri Bihari Lal, Shri Amar Chandra, Shri Dinesh Chandra and the whole Gupta family', 'श्री बिहारी लाल, श्री अमर चन्द्र, श्री दिनेश चन्द्र एवं समस्त गुप्ता परिवार')}></span></p>`
@@ -116,11 +107,12 @@ function dust() {
     c.globalAlpha = 1; return t < end;
   });
 }
-const openAtVenue = location.hash === '#venue';
+const openingTarget = location.hash === '#venue' ? $('#venue')
+  : location.hash === '#baraat-varmala' ? $('[data-event="baraat-varmala"]') : null;
 function unlock() {
   body.classList.remove('locked');
   invite.inert = false;
-  if (openAtVenue) $('#venue').scrollIntoView({ behavior: 'instant' });
+  if (openingTarget) openingTarget.scrollIntoView({ block: openingTarget.id === 'venue' ? 'start' : 'center', behavior: 'instant' });
 }
 function openGate() {
   if (opened) return; opened = true;
