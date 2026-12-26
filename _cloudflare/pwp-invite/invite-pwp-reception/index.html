@@ -250,6 +250,7 @@ html.sealed{overflow:hidden}
 @media (min-aspect-ratio: 1/1){#unseal{top:calc(50% + var(--size)/2 + 32px)}}
 @media (max-height:390px){#unseal{top:calc(50% + 63px);font-size:13px}}
 .special-invitation + .family-hosts{padding-block-start:1lh}
+@media(max-width:380px){.special-invitation + .family-hosts p{font-size:clamp(16px,5vw,19px)}}
 
 html:lang(en) .event .pheras-setting{font-weight:400;text-transform:none;letter-spacing:normal;font-variant:normal}
 .reply-label{margin-inline:12px;font:600 12px/1.6 Georgia,serif;letter-spacing:.13em;color:#f4cf94;vertical-align:middle}
@@ -541,7 +542,12 @@ document.querySelector('.family-grid').classList.toggle('pranjal-first', !paridh
 if (paridhiSide) {
  document.querySelector('.closing-divider').insertAdjacentHTML('afterend', '<p class="no-gifts" style="margin-top:12px;font-size:.82em" data-en="(No Gifts Please)" data-hi="(कृपया उपहार न लाएँ)">(No Gifts Please)</p>');
  const regards = document.querySelector('.family-hosts p');
- regards.dataset.en = 'Sinha and Verma families';
+ regards.dataset.en = `Smt. Lata & Sh. Bishwa Ranjan Sinha
+Smt. Renu & Sh. Prakash Kumar Sinha
+Smt. Rita & Sh. Bijay Ranjan Sinha
+Entire Sinha & Verma Family`;
+ regards.style.whiteSpace = 'pre-line';
+ regards.style.textWrap = 'balance';
  regards.dataset.hi = 'सिन्हा एवं वर्मा परिवार';
  regards.textContent = regards.dataset.en;
  regards.parentElement.insertAdjacentHTML('beforebegin', '<div class="family-hosts special-invitation"><strong data-en="With special invitation from" data-hi="विशेष आमंत्रण">With special invitation from</strong><p data-en="Diana and Abhinav Deep Sinha" data-hi="डीयाना एवं अभिनव दीप सिन्हा">Diana and Abhinav Deep Sinha</p></div>');
