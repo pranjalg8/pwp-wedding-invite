@@ -16,6 +16,9 @@ files = json.loads(read('pranjal-legacy.json'))
 chorus = '/utsav-assets/art/kesariya-chorus.mp3'
 files[chorus] = json.loads(read('audio.json'))[chorus]
 stage = Path(sys.argv[1])
+wedding_art = {f'/utsav-assets/art/{name}' for name in (
+    'ganapati.svg', 'shehnai.webp', 'arrival.webp', 'motor.webp'
+)}
 for name in run('git','ls-tree','-r','--name-only',sha,prefix).splitlines():
     key = '/' + name[len(prefix):]
     if key.startswith('/utsav-reception-') or key == '/_redirects':
@@ -28,7 +31,7 @@ for name in run('git','ls-tree','-r','--name-only',sha,prefix).splitlines():
     elif key.endswith('-pranjal/index.html'):
         content = content.replace(b'/utsav-assets/utsav.', b'/utsav-assets/pranjal.')
     files[key] = blake3(base64.b64encode(content)+Path(key).suffix[1:].encode()).hexdigest()[:32]
-    if key.startswith('/utsav-assets/pranjal.') or key.endswith('-pranjal/index.html') or key=='/index.html':
+    if key in wedding_art or key.startswith('/utsav-assets/pranjal.') or key.endswith('-pranjal/index.html') or key=='/index.html':
         dest = stage/key[1:]
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(content)
