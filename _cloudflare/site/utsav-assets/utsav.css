@@ -254,3 +254,16 @@ html[lang=hi] .family-greetings span:last-child{font-style:normal}
  .sky-moving .cover-bird{z-index:1}
  .sky-moving .hero-petals{display:none}
 }
+
+/* Royal Pepper arrival, separate from the Kolkata venue. */
+.arrival{padding-top:64px}
+.arrival h2{color:var(--wine)}
+.arrival h2::before{content:"✦";display:block;font:20px/1 Georgia;color:#b57b38;margin-bottom:12px}
+.drive{position:relative;overflow:hidden;margin:6px auto 0}
+.drive img{display:block;width:100%;height:auto}
+.drive .motor{position:absolute;bottom:12%;left:15%;width:49%}
+@media(prefers-reduced-motion:no-preference){
+  .js .drive .motor{transform:translateX(-140%)}
+  .js .drive.in .motor{transform:none;transition:transform 3.5s cubic-bezier(.18,.52,.23,1)}
+}
+@media print{.js .drive .motor{transform:none}}

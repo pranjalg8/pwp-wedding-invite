@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 150">
+<defs>
+<linearGradient id="paint" x2="0" y2="1"><stop stop-color="#b53250"/><stop offset=".45" stop-color="#8a163d"/><stop offset="1" stop-color="#4b102c"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".6"><stop stop-color="#fcedbd"/><stop offset=".55" stop-color="#fff9e8"/><stop offset="1" stop-color="#ddae85"/></linearGradient>
+<g id="wheel"><circle r="25" fill="#371f2a"/><circle r="18" fill="#fff6dc"/><circle r="14" fill="#b67734"/><path d="M-14 0H14M0 -14V14M-10 -10L10 10M-10 10L10 -10" stroke="#ffefa8" stroke-width="2"/><circle r="6" fill="#681b30" stroke="#ffc669" stroke-width="2"/></g>
+<g id="bloom"><path fill="#6c8037" d="M0 0l-15 -8q0 11 15 8l12 7Q14 -4 0 0"/><circle r="7" fill="#f78e1e" stroke="#fbce55" stroke-width="2" stroke-dasharray="3 1"/><circle r="3" fill="#c5481d"/></g>
+</defs>
+<ellipse cx="149" cy="138" rx="141" ry="7" fill="#341222" opacity=".44"/>
+<g stroke="#711e35" stroke-width="2"><path d="M99 17V9h18v8" stroke-width="4" fill="none"/><rect x="74" y="15" width="70" height="26" rx="5" fill="#e8a548"/><path d="M86 15v26m43 -26v26" stroke-width="5"/><rect x="147" y="23" width="39" height="18" rx="4" fill="#90243b"/><path d="M155 23V41M177 23V41" stroke="#ffd279" stroke-width="4"/></g>
+<path d="M14 114Q6 82 40 78L76 53Q88 40 139 40Q177 40 200 60L223 80Q272 80 282 102V121H16Z" fill="url(#paint)" stroke="#53122d" stroke-width="3"/>
+<path d="M51 78L86 54Q101 46 133 47V78ZM141 47Q174 47 190 63L210 78H141Z" fill="url(#glass)" stroke="#f9c76b" stroke-width="3"/>
+<path d="M85 77l21 -27M162 76l13 -21" stroke="white" opacity=".8" stroke-width="6"/>
+<path d="M21 86Q131 80 260 87M18 116H271" stroke="#ffce75" stroke-width="2" fill="none"/>
+<path d="M135 83V115M92 84L89 114M191 84L194 114" stroke="#571127" stroke-width="2"/>
+<path d="M11 118H35M259 118H288" stroke="#f8cc80" stroke-width="8" stroke-linecap="round"/>
+<path d="M32 118a31 31 0 0 1 62 0M202 118a31 31 0 0 1 62 0" stroke="#d0974e" stroke-width="4" fill="#4e0b29"/>
+<use xlink:href="#wheel" x="63" y="116"/><use xlink:href="#wheel" x="233" y="116"/>
+<ellipse cx="275" cy="98" rx="7" ry="9" fill="#fff2af" stroke="#d59149" stroke-width="3"/>
+<path d="M12 85Q36 112 60 80Q98 120 137 80Q174 118 227 79Q244 94 265 83" stroke="#ffbe47" stroke-width="6" stroke-dasharray="3 2" fill="none"/>
+<use xlink:href="#bloom" x="24" y="92"/><use xlink:href="#bloom" x="61" y="81"/><use xlink:href="#bloom" x="97" y="99"/><use xlink:href="#bloom" x="138" y="82"/><use xlink:href="#bloom" x="179" y="99"/><use xlink:href="#bloom" x="227" y="79"/><use xlink:href="#bloom" x="251" y="83"/>
+</svg>
