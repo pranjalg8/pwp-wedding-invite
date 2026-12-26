@@ -158,14 +158,6 @@ html[lang=hi] .t-num{font-family:Cinzel,serif}
 .trot img{animation:trot 1.5s ease-in-out infinite;transform-origin:70% 95%}@keyframes trot{0%,100%{transform:rotate(-.9deg)}50%{transform:translateY(-6px) rotate(.9deg)}}
 .flame{position:absolute;width:74px;height:74px;margin:-37px;border-radius:50%;background:radial-gradient(#fff2b0cc,#ffb63c70 34%,#ff8a1c00 68%);mix-blend-mode:screen;animation:flick 1.3s ease-in-out infinite}.flame.big{width:170px;height:170px;margin:-85px}
 @keyframes flick{0%,100%{transform:scale(1);opacity:.75}22%{transform:scale(1.12,1.2);opacity:1}48%{transform:scale(.92);opacity:.6}70%{transform:scale(1.08,1.15);opacity:.95}}
-.ceremony-times{display:grid;grid-template-columns:max-content auto;align-items:center;width:fit-content;margin:10px auto 0;text-align:left;line-height:1.5;row-gap:5px}
-.ceremony-times time{color:var(--gold);font-weight:600;white-space:nowrap;text-align:right}
-.ceremony-times span{display:flex;align-items:center}
-.ceremony-times span::before{content:"";width:5px;height:5px;flex:none;background:#bf8741;transform:rotate(45deg);margin:0 12px}
-@media(max-width:375px){
- .ceremony-times{font-size:17px}
- .ceremony-times span::before{margin:0 8px}
-}
 .ev-text{margin-top:14px}.js .ev-text{opacity:0;transform:translateY(20px);transition:opacity .9s .3s var(--ease),transform .9s .3s var(--ease)}.event.in .ev-text{opacity:1;transform:none}
 .time{font-weight:600;font-size:21px;color:var(--gold)}.event h3{font:500 25px/1.25 var(--caps);color:var(--wine);margin:3px 0 6px}.ev-text p:last-child{max-width:17em;margin:auto;text-wrap:balance}
 
