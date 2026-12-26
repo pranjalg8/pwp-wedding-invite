@@ -172,12 +172,28 @@ form.onsubmit = async (e) => {
   const bad = !name ? ['name', f.name] : !f.attendance.value ? ['choose', f.attendance[0]] : coming() && !(Number.isInteger(n) && n >= 1 && n <= 99) ? ['countBad', f.count] : null;
   if (bad) { status.textContent = ({name:'Please enter your name.',choose:'Please select Yes or No.',countBad:'Please enter a number from 1 to 99.'})[bad[0]]; bad[1].focus(); return; }
 
-  const reply = {name, card:'reception', order:'paridhi', answer:f.attendance.value, headcount:coming()?n:0};
-  if (!['localhost','127.0.0.1','[::1]'].includes(location.hostname)) {
-    status.textContent = 'Reception replies are not open yet.';
-    return;
+  const reply = {name, answer:f.attendance.value, headcount:coming()?n:0};
+  const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+  const button = $('button[type=submit]', form);
+  if (button.disabled || form.inert) return;
+  if (local) {
+    window.lastReply = {...reply, card:'reception', order:'paridhi'};
+    $('#sent p').textContent = 'Preview only — no reply was sent.';
+  } else {
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const result = await fetch('https://1bf7lx4i1b.execute-api.us-west-2.amazonaws.com/prod/wedding/reception', {
+        method:'POST', headers:{'Content-Type':'application/json'},body:JSON.stringify(reply)
+      });
+      if (result.status !== 201 || (await result.json()).ok !== true) throw Error('Not confirmed');
+      $('#sent p').textContent = 'We’ve received your reply.';
+    } catch {
+      status.textContent = 'We couldn’t confirm your reply. Please contact us.';
+      button.disabled = false;
+      return;
+    }
   }
-  window.lastReply = reply;
   status.textContent = '';
   seal();
 };
@@ -187,7 +203,7 @@ function seal() {
   if (!calm) post.scrollIntoView({ behavior: 'smooth', block: 'center' });
   setTimeout(() => { $('#sent').hidden = false; $('#sent').focus({ preventScroll: true }); post.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); }, calm ? 0 : 2350);
 }
-$('#again').onclick = () => { form.reset(); delete window.lastReply; sync(); form.inert = false; form.style.height = ''; post.classList.remove('sentoff'); $('#sent').hidden = true; f.name.focus(); };
+$('#again').onclick = () => { form.reset(); $('button[type=submit]', form).disabled = false; delete window.lastReply; sync(); form.inert = false; form.style.height = ''; post.classList.remove('sentoff'); $('#sent').hidden = true; f.name.focus(); };
 
 paintMusic();
 })();
