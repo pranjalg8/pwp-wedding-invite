@@ -127,7 +127,7 @@ addEventListener('pageshow', sync); sync();
 form.onsubmit = async (e) => {
   e.preventDefault(); const name = f.name.value.trim(), n = f.count.valueAsNumber;
   const bad = !name ? ['name', f.name] : !f.attendance.value ? ['choose', f.attendance[0]] : coming() && !(Number.isInteger(n) && n >= 1 && n <= 99) ? ['countBad', f.count] : null;
-  if (bad) { status.textContent = ({name:'Please enter your name.',choose:'Please select Yes or No.',countBad:'Please enter a number from 1 to 99.'})[bad[0]]; bad[1].focus(); return; }
+  if (bad) { status.textContent = ({name:'Please enter your name.',choose:'Please choose a response.',countBad:'Please enter a number from 1 to 99.'})[bad[0]]; bad[1].focus(); return; }
 
   const reply = {name, answer:f.attendance.value, headcount:coming()?n:0};
   const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
