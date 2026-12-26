@@ -259,11 +259,10 @@ html[lang=hi] .family-greetings span:last-child{font-style:normal}
 .arrival{padding-top:64px}
 .arrival h2{color:var(--wine)}
 .arrival h2::before{content:"✦";display:block;font:20px/1 Georgia;color:#b57b38;margin-bottom:12px}
-.drive{position:relative;overflow:hidden;margin:6px auto 0}
+.drive{position:relative;overflow:hidden;margin:16px auto 0;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 92%,transparent)}
 .drive img{display:block;width:100%;height:auto}
-.drive .motor{position:absolute;bottom:12%;left:15%;width:49%}
-@media(prefers-reduced-motion:no-preference){
-  .js .drive .motor{transform:translateX(-140%)}
-  .js .drive.in .motor{transform:none;transition:transform 3.5s cubic-bezier(.18,.52,.23,1)}
+.drive .motor{position:absolute;bottom:13%;left:10%;width:44%}
+@media screen and (prefers-reduced-motion:no-preference){
+  .js .drive:not(.in) .motor{transform:translateX(-125%)}
+  .js .drive.in .motor{transition:transform 3.2s cubic-bezier(.3,.45,.45,1)}
 }
-@media print{.js .drive .motor{transform:none}}

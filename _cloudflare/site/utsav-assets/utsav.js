@@ -116,7 +116,12 @@ function dust() {
     c.globalAlpha = 1; return t < end;
   });
 }
-function unlock() { body.classList.remove('locked'); invite.inert = false; }
+const openAtVenue = location.hash === '#venue';
+function unlock() {
+  body.classList.remove('locked');
+  invite.inert = false;
+  if (openAtVenue) $('#venue').scrollIntoView({ behavior: 'instant' });
+}
 function openGate() {
   if (opened) return; opened = true;
   playSong(); note.hidden = false; roll();
@@ -148,11 +153,22 @@ $$('.wine').forEach((s) => {
 
 /* ---------- arrive on scroll ---------- */
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add(e.target.id === 'post' ? 'risen' : 'in'); io.unobserve(e.target); } }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
-$$('.rv,.event,.peas,.drive').forEach((n) => io.observe(n));
+$$('.rv,.event,.peas').forEach((n) => io.observe(n));
+// Let the road come into view before the car arrives, even on a slow scroll.
+const drive = $('.drive');
+if (drive) {
+  const road = new IntersectionObserver(async ([entry]) => {
+    if (entry.intersectionRatio < .88) return;
+    road.disconnect();
+    await Promise.allSettled([...drive.querySelectorAll('img')].map(img => img.decode()));
+    drive.classList.add('in');
+  }, { threshold: .88 });
+  road.observe(drive);
+}
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $('#post').classList.add('risen'); o.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' }).observe($('#post'));
 
 /* ---------- slow movement with the scroll ---------- */
-const scene = $('#scene'), title = $('#title'), mono = $('#mono'), palace = $('#palace'), palaceImg = $('.palace > img', palace);
+const scene = $('#scene'), title = $('#title'), mono = $('#mono');
 let ticking = false;
 function onScroll() {
   ticking = false; const vh = innerHeight, y = scrollY, k = clamp(y / vh, 0, 1.2);
@@ -160,7 +176,6 @@ function onScroll() {
   if (calm) return;
   if (seen) { scene.style.transform = `translateY(${-k * 5}%)`; title.style.transform = `translateY(${-k * 70}px)`; title.style.opacity = clamp(1 - k * 1.5, 0, 1); }
   const m = mono.parentElement.getBoundingClientRect(); if (m.top < vh && m.bottom > 0) { const p = clamp((vh * .95 - m.top) / (vh * .62), 0, 1), e = 1 - (1 - p) ** 2; mono.style.transform = `scale(${.45 + .55 * e})`; mono.style.opacity = .1 + .9 * e; }
-  const r = palace.getBoundingClientRect(); if (palaceImg && r.top < vh && r.bottom > 0) palaceImg.style.transform = `translateY(${-clamp((vh - r.top) / (vh + r.height), 0, 1) * 10}%)`;
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true }); addEventListener('resize', onScroll); onScroll();
 
