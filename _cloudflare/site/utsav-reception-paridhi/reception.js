@@ -121,6 +121,36 @@ const first = '2027-02-26T19:00:00+05:30';
 /* ---------- venue ---------- */
 $('#copy').onclick = async () => { let ok = true; try { await navigator.clipboard.writeText('Calcutta Rowing Club, Banquet Hall, 15 Rabindra Sarovar, Kolkata 700029'); } catch { ok = false; } $('#copy-status').textContent = say(ok ? 'copied' : 'notCopied'); };
 
+/* Closing portraits. Keep vertical scrolling native on touch screens. */
+const portraits = $('.portraits'), stack = $('.stack', portraits);
+function turnPhoto(forward) {
+  if (forward) stack.append(stack.firstElementChild);
+  else stack.prepend(stack.lastElementChild);
+  for (const photo of stack.children) photo.setAttribute('aria-hidden', photo !== stack.firstElementChild);
+}
+const [previousPhoto, nextPhoto] = $$('button', portraits);
+previousPhoto.onclick = () => turnPhoto(false);
+nextPhoto.onclick = () => turnPhoto(true);
+portraits.onkeydown = e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    turnPhoto(e.key === 'ArrowRight');
+  }
+};
+let swipeStart;
+stack.onpointerdown = e => {
+  if (!e.isPrimary || e.button !== 0) return;
+  stack.setPointerCapture(e.pointerId);
+  swipeStart = e.clientX;
+};
+stack.onpointercancel = () => { swipeStart = undefined; };
+stack.onpointerup = e => {
+  if (!e.isPrimary || swipeStart === undefined) return;
+  const dx = e.clientX - swipeStart;
+  swipeStart = undefined;
+  if (Math.abs(dx) > 36) turnPhoto(dx < 0);
+};
+
 io.observe($('#post'));
 const form = $('#letter'), f = form.elements, more = $('#more'), post = $('#post'), status = $('#reply-status');
 const coming = () => f.attendance.value === 'yes';
