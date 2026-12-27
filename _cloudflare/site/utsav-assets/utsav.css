@@ -98,6 +98,13 @@ html[lang=hi] h1{font-size:clamp(42px,14cqw,64px);line-height:1.25;margin:.6cqh 
 html[lang=hi] .kicker{font-size:clamp(18px,5cqw,23px)}
 .scroll{position:absolute;left:50%;translate:-50% 0;bottom:calc(2.2% + env(safe-area-inset-bottom));display:grid;justify-items:center;padding:6px 18px 4px;color:#fff6e2;text-decoration:none;font-size:18px;background:#4a0c25b8;border-radius:22px}
 .scroll i{width:9px;height:9px;border:solid;border-width:0 2px 2px 0;rotate:45deg;margin:-1px 0 5px;animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translate(3px,3px)}}
+.wedding-scroll{
+ bottom:clamp(6%,calc(100% - 100svh + 24px + env(safe-area-inset-bottom)),16%);
+ min-width:106px;padding:9px 22px 8px;border:1px solid var(--goldl);border-radius:36px;
+ background:#5c102ded;color:var(--paper);box-shadow:0 3px 12px #4a0c2540;
+ font-size:22px;font-weight:600;line-height:1.25;white-space:nowrap
+}
+.wedding-scroll i{width:12px;height:12px;margin:0 0 6px;color:var(--goldl)}
 
 /* --- monogram --- */
 .together{padding:86px 30px 92px;font-size:22px}
@@ -149,7 +156,11 @@ html[lang=hi] .t-num{font-family:Cinzel,serif}
 .day{margin-top:34px}.day+.day{margin-top:62px}
 .day-tag{display:inline-flex;align-items:center;gap:13px;color:var(--wine);font-size:22px}.day-tag b{font:500 58px/1 var(--caps)}html[lang=hi] .day-tag b{font-family:Cinzel,serif}
 .day-tag span{border-left:1px solid #b9873f;padding:5px 0 5px 13px;max-width:6em;text-align:left;line-height:1.2}
-.event{margin-top:30px}.event+.event{margin-top:52px}
+.event{margin-top:24px}.event+.event{margin-top:26px}
+.event+.event::before{
+ content:"";display:block;width:100px;height:1px;margin:0 auto 26px;
+ background:linear-gradient(90deg,transparent,#ba863f,transparent)
+}
 .pic{position:relative;width:min(330px,88%);margin:auto;will-change:transform}
 .js .pic{opacity:0;translate:var(--from,-70px) 0;rotate:var(--tilt,-5deg);transition:opacity 1s var(--ease),translate 1.25s var(--ease),rotate 1.25s var(--ease)}
 .event:nth-of-type(even) .pic{--from:70px;--tilt:5deg}.event.in .pic{opacity:1;translate:0 0;rotate:0deg}
@@ -158,8 +169,12 @@ html[lang=hi] .t-num{font-family:Cinzel,serif}
 .trot img{animation:trot 1.5s ease-in-out infinite;transform-origin:70% 95%}@keyframes trot{0%,100%{transform:rotate(-.9deg)}50%{transform:translateY(-6px) rotate(.9deg)}}
 .flame{position:absolute;width:74px;height:74px;margin:-37px;border-radius:50%;background:radial-gradient(#fff2b0cc,#ffb63c70 34%,#ff8a1c00 68%);mix-blend-mode:screen;animation:flick 1.3s ease-in-out infinite}.flame.big{width:170px;height:170px;margin:-85px}
 @keyframes flick{0%,100%{transform:scale(1);opacity:.75}22%{transform:scale(1.12,1.2);opacity:1}48%{transform:scale(.92);opacity:.6}70%{transform:scale(1.08,1.15);opacity:.95}}
-.ev-text{margin-top:14px}.js .ev-text{opacity:0;transform:translateY(20px);transition:opacity .9s .3s var(--ease),transform .9s .3s var(--ease)}.event.in .ev-text{opacity:1;transform:none}
-.time{font-weight:600;font-size:21px;color:var(--gold)}.event h3{font:500 25px/1.25 var(--caps);color:var(--wine);margin:3px 0 6px}.ev-text p:last-child{max-width:17em;margin:auto;text-wrap:balance}
+.ev-text{margin-bottom:16px}
+.ev-caption{max-width:17em;margin:14px auto 0;text-wrap:balance}
+.js .ev-text,.js .ev-caption{opacity:0;transform:translateY(14px);transition:opacity .65s var(--ease),transform .75s var(--ease)}
+.js .ev-caption{transition-delay:.3s}
+.event.in .ev-text,.event.in .ev-caption{opacity:1;transform:none}
+.time{font-weight:600;font-size:21px;color:var(--gold)}.event h3{font:500 25px/1.25 var(--caps);color:var(--wine);margin:0 0 4px;text-wrap:balance}
 
 /* --- venue --- */
 .venue{padding:0 0 84px;background:var(--cream)}
@@ -215,7 +230,7 @@ html[lang=hi] .t-num{font-family:Cinzel,serif}
 @media(max-width:340px){section{padding-left:18px;padding-right:18px}h2{font-size:23px}.tiles b{font-size:28px}}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
- .js .rv,.js .pic,.js .ev-text,.js .peas,.js .title>*{opacity:1;transform:none;translate:none;rotate:none}.js .scene{scale:1}.js .post:not(.risen) .letter{transform:none}
+ .js .rv,.js .pic,.js .ev-text,.js .ev-caption,.js .peas,.js .title>*{opacity:1;transform:none;translate:none;rotate:none}.js .scene{scale:1}.js .post:not(.risen) .letter{transform:none}
 }
 
 /* Independently animated, mirrored peacocks on the cover. */
