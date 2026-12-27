@@ -153,7 +153,17 @@ html[lang=hi] .t-num{font-family:Cinzel,serif}
 
 /* --- celebrations --- */
 .events{overflow:clip;padding-left:20px;padding-right:20px}
-.day{margin-top:34px}.day+.day{margin-top:62px}
+.day{margin-top:34px}
+.day+.day{position:relative;margin-top:62px}
+.day+.day::before,.day+.day::after{
+ content:"";position:absolute;left:50%;top:-31px;transform:translate(-50%,-50%)
+}
+.day+.day::before{
+ width:min(78%,280px);height:1px;background:linear-gradient(90deg,transparent,#ba863f 32% 68%,transparent)
+}
+.day+.day::after{
+ width:8px;height:8px;transform:translate(-50%,-50%) rotate(45deg);background:#ba863f;box-shadow:0 0 0 4px var(--cream)
+}
 .day-tag{display:inline-flex;align-items:center;gap:13px;color:var(--wine);font-size:22px}.day-tag b{font:500 58px/1 var(--caps)}html[lang=hi] .day-tag b{font-family:Cinzel,serif}
 .day-tag span{border-left:1px solid #b9873f;padding:5px 0 5px 13px;max-width:6em;text-align:left;line-height:1.2}
 .event{margin-top:24px}.event+.event{margin-top:26px}
