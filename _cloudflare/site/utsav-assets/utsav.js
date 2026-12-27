@@ -34,8 +34,8 @@ if (oneDay) { $('[data-day="14"]').remove(); $('[data-dress="sangeet"]').remove(
 if (card === 'baraat') { $('[data-event="holi"]').remove(); $('[data-dress="holi"]').remove(); }
 $('#pair').classList.toggle('groom-first', groom);
 $('#hosts').innerHTML = groom
-  ? `<p><strong ${line('With special invitation from', 'विशेष आमंत्रण')}></strong><span ${line('Puru Gupta', 'पुरु गुप्ता')}></span></p>
-     <p><strong ${line('With warm regards', 'विनीत')}></strong><span ${line('Shri Bihari Lal, Shri Amar Chandra, Shri Dinesh Chandra and the whole Gupta family', 'श्री बिहारी लाल, श्री अमर चन्द्र, श्री दिनेश चन्द्र एवं समस्त गुप्ता परिवार')}></span></p>`
+  ? `<p><strong ${line('With special invitation from', 'विशेष आमंत्रण')}></strong><span ${line('Puru', 'पुरु')}></span></p>
+     <p><strong ${line('With warm regards', 'विनीत')}></strong><span ${line('Shri Bihari Lal, Shri Amar Chandra, Shri Dinesh Chandra and the whole family', 'श्री बिहारी लाल, श्री अमर चन्द्र, श्री दिनेश चन्द्र एवं समस्त परिवार')}></span></p>`
   : `<p><strong ${line('With special invitation from', 'विशेष आमंत्रण')}></strong><span ${line('Diana and Abhinav Deep Sinha', 'डीयाना एवं अभिनव दीप सिन्हा')}></span></p>
      <p><strong ${line('With warm regards', 'विनीत')}></strong><span class="family-greetings">
        <span ${line('Smt. Lata &amp; Sh. Bishwa Ranjan Sinha', 'श्रीमती लता एवं श्री बिश्व रंजन सिन्हा')}></span>
