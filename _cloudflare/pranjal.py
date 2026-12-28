@@ -7,6 +7,7 @@ def run(*args):
     return subprocess.check_output(args, text=True).strip()
 
 project = 'pranjal-weds-paridhi'
+subprocess.run([sys.executable, "_cloudflare/github_pages.py", "--check"], check=True)
 sha = run('git', 'rev-parse', 'HEAD')
 prefix = '_cloudflare/site/'
 def read(path):

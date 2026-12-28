@@ -7,6 +7,7 @@ def run(*args):
 def check_head():
     if run('git','status','--porcelain') or run('git','ls-remote','origin','refs/heads/main').split()[0]!=sha:
         raise SystemExit('Expected clean checkout at GitHub main HEAD')
+subprocess.run([sys.executable, "_cloudflare/github_pages.py", "--check"], check=True)
 sha=run('git','rev-parse','HEAD')
 check_head()
 project='paridhi-weds-pranjal'
