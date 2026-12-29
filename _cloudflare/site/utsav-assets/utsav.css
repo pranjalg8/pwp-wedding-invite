@@ -293,3 +293,7 @@ html[lang=hi] .family-greetings span:last-child{font-style:normal}
 .tag a{color:inherit;text-decoration:none}
 .tag a:hover,.tag a:focus-visible{text-decoration:underline;text-underline-offset:.2em}
 #signoff .welcome::before{content:"—  ✦  —";color:var(--goldl);display:block;font-size:16px;margin:14px 0}
+
+.reply-link{margin-top:28px;min-width:112px}
+#addcal + .reply-link{margin:24px 0 0 8px;min-width:0}
+@media(max-width:370px){#celebrations :is(#addcal,.reply-link){padding-inline:16px}}

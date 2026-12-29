@@ -107,6 +107,7 @@ function dust() {
     c.globalAlpha = 1; return t < end;
   });
 }
+hi = location.hash === '#reply-hi';
 const openingTarget = location.hash === '#venue' ? $('#venue')
   : location.hash === '#baraat-varmala' ? $('[data-event="baraat-varmala"]') : null;
 function unlock() {
@@ -122,11 +123,12 @@ function openGate() {
   setTimeout(() => body.classList.add('opened'), 1500);
   setTimeout(unlock, 2700); setTimeout(() => { gate.classList.add('gone'); }, 3100);
 }
-if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+const isReply = () => ['#reply', '#reply-hi'].includes(location.hash);
+if (location.hash && !isReply()) history.replaceState(null, '', location.pathname + location.search);
 history.scrollRestoration = 'manual'; scrollTo(0, 0);
 body.classList.add('locked'); invite.inert = true;
 $('#wax').onclick = openGate; $('#env').addEventListener('click', openGate);
-$('#wax').focus({ preventScroll: true });
+if (!isReply()) $('#wax').focus({ preventScroll: true });
 
 /* ---------- torn paper, new on every visit ---------- */
 function tear(depth) {
@@ -272,4 +274,38 @@ function seal() {
 $('#again').onclick = () => { form.reset(); if (oneDay) f.answer.value = '15'; sync(); form.inert = false; form.style.height = ''; post.classList.remove('sentoff'); $('#sent').hidden = true; f.name.focus(); };
 
 paint();
+
+// An RSVP link goes straight to the letter, without pressing the seal or starting music.
+function showReply() {
+  if (!isReply()) return;
+  if (location.hash === '#reply-hi' && !hi) { hi = true; paint(); }
+  if (!opened) {
+    opened = true;
+    gate.classList.add('gone');
+    body.classList.add('opened');
+    body.classList.remove('locked');
+    invite.inert = false;
+    note.hidden = false;
+  }
+  const section = $('#reply');
+  post.classList.add('risen');
+  $$('.rv', section).forEach(el => el.classList.add('in'));
+  const align = () => section.scrollIntoView({behavior:'instant'});
+  align();
+  // Web fonts and the reception illustration can change the height above the form.
+  // Stop correcting immediately when the guest interacts.
+  const pending = new AbortController();
+  const stop = () => pending.abort();
+  for (const type of ['pointerdown','touchstart','wheel','keydown','hashchange'])
+    addEventListener(type, stop, {once:true, passive:true, signal:pending.signal});
+  const ready = [document.fonts.ready];
+  const ensemble = $('.ensemble');
+  if (ensemble) ready.push(ensemble.decode());
+  Promise.allSettled(ready).then(() => requestAnimationFrame(() => {
+    if (!pending.signal.aborted && isReply()) align();
+    stop();
+  }));
+}
+addEventListener('hashchange', showReply);
+showReply();
 })();
