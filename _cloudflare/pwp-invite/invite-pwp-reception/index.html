@@ -46,7 +46,7 @@ html:lang(hi) .cover h1{line-height:1.36;font-size:10cqw}
    chapters remain one continuous reading area under native scroll snap. */
 @media (max-width:749px), (pointer:coarse) and (max-width:1024px){
   html{--bar:58px;scroll-padding-top:var(--bar)}
-  html:not(.sealed):not(:has(.reply-section :focus)){scroll-snap-type:y mandatory}
+  html:not(.sealed,.reply-visible):not(:has(.reply-section :focus)){scroll-snap-type:y mandatory}
   main>.cover-stage,main>section{
     scroll-snap-align:start;
     scroll-snap-stop:always;
@@ -512,6 +512,8 @@ main>.standalone-venue{display:grid;align-content:center}.standalone-venue .rece
     <img class="section-art reply-art" src="/garden-assets/0a774fa414eb00c.webp" alt="" aria-hidden="true"><form id="shared-reply" method="post">
       <label for="reply-name">Your full name</label>
       <input id="reply-name" name="name" autocomplete="name" maxlength="80" required>
+      <label for="reply-phone">Phone number</label>
+      <input id="reply-phone" name="phone" type="tel" autocomplete="tel" maxlength="25" required>
       <fieldset class="reply-options">
         <legend>Will you be able to join us?</legend>
         <label><input type="radio" name="attendance" value="yes" required aria-controls="reply-guests"><span>Joyfully accept</span></label>
@@ -743,12 +745,28 @@ document.querySelectorAll('.intro-copy,.intro-image,.family-person,.date-frame,.
    update();
  };
  window.addEventListener('pageshow',update);update();
+// Keep scroll snapping off through the tap that blurs an RSVP field on iOS.
+if ('IntersectionObserver' in window) {
+ new IntersectionObserver(([entry])=>{
+   document.documentElement.classList.toggle('reply-visible',entry.isIntersecting);
+ }).observe(document.getElementById('shared-reply'));
+}
+ fields.phone.addEventListener('invalid',event=>{
+   if(!fields.name.validity.valid)return;
+   event.preventDefault();
+   status.textContent='Please enter a valid phone number.';
+   fields.phone.focus();
+ });
  form.onsubmit=async event=>{
    event.preventDefault();
    if(submit.disabled)return;
    const name=fields.name.value.trim(),answer=fields.attendance.value;
    if(!name){status.textContent='Please enter your full name.';fields.name.focus();return}
-   const reply={name,answer,headcount:answer==='yes'?count.valueAsNumber:0};
+   const phone=fields.phone.value.trim();
+   if(!/^[0-9+(). -]{1,25}$/.test(phone)||!/[0-9]/.test(phone)){
+     status.textContent='Please enter a valid phone number.';fields.phone.focus();return;
+   }
+   const reply={name,phone,answer,headcount:answer==='yes'?count.valueAsNumber:0};
    const preview=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
    submit.disabled=true;
    status.textContent='Sending…';

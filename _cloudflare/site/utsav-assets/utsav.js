@@ -21,6 +21,7 @@ const WORDS = {
   copied: ['Address copied', 'पता कॉपी हो गया'],
   notCopied: ['Could not copy. Please select the address above.', 'पता कॉपी नहीं हुआ। कृपया ऊपर दिए पते को चुनें।'],
   name: ['Please enter your name.', 'कृपया अपना नाम लिखें।'],
+  phone: ['Please enter a valid phone number.', 'कृपया सही फ़ोन नंबर लिखें।'],
   choose: ['Please choose whether you can join us.', 'कृपया बताइए कि आप आ पाएँगे या नहीं।'],
   countBad: ['Please enter between 1 and 99 guests.', 'कृपया 1 से 99 के बीच संख्या लिखें।'],
   sending: ['Sending…', 'भेजा जा रहा है…'],
@@ -35,7 +36,7 @@ if (card === 'baraat') { $('[data-event="holi"]').remove(); $('[data-dress="holi
 $('#pair').classList.toggle('groom-first', groom);
 $('#hosts').innerHTML = groom
   ? `<p><strong ${line('With special invitation from', 'विशेष आमंत्रण')}></strong><span ${line('Puru Gupta', 'पुरु गुप्ता')}></span></p>
-     <p><strong ${line('With warm regards', 'विनीत')}></strong><span ${line('Shri Bihari Lal, Shri Amar Chandra, Shri Dinesh Chandra and the whole Gupta family', 'श्री बिहारी लाल, श्री अमर चन्द्र, श्री दिनेश चन्द्र एवं समस्त गुप्ता परिवार')}></span></p>`
+     <p><strong ${line('With warm regards', 'विनीत')}></strong><span ${line('Shri&nbsp;Bihari&nbsp;Lal, Shri&nbsp;Amar&nbsp;Chandra, Shri&nbsp;Dinesh&nbsp;Chandra and&nbsp;the&nbsp;entire&nbsp;family', 'श्री बिहारी लाल, श्री अमर चन्द्र, श्री दिनेश चन्द्र एवं समस्त गुप्ता परिवार')}></span></p>`
   : `<p><strong ${line('With special invitation from', 'विशेष आमंत्रण')}></strong><span ${line('Diana and Abhinav Deep Sinha', 'डीयाना एवं अभिनव दीप सिन्हा')}></span></p>
      <p><strong ${line('With warm regards', 'विनीत')}></strong><span class="family-greetings">
        <span ${line('Smt. Lata &amp; Sh. Bishwa Ranjan Sinha', 'श्रीमती लता एवं श्री बिश्व रंजन सिन्हा')}></span>
@@ -43,7 +44,7 @@ $('#hosts').innerHTML = groom
        <span ${line('Smt. Rita &amp; Sh. Bijay Ranjan Sinha', 'श्रीमती रीता एवं श्री बिजय रंजन सिन्हा')}></span>
        <span ${line('Entire Sinha &amp; Verma Family', 'समस्त सिन्हा एवं वर्मा परिवार')}></span>
      </span></p>`;
-$('#signoff').innerHTML = `<p ${line('With best compliments from', 'सादर शुभेच्छु')}></p><strong ${groom ? line('The Gupta family', 'गुप्ता परिवार') : line('The Sinha &amp; Verma Families', 'सिन्हा एवं वर्मा परिवार')}></strong><p class="welcome" ${line('Awaiting to welcome you', 'आपके स्वागत की प्रतीक्षा में')}></p>${groom ? '' : `<p ${line('(No gifts please)', '(कृपया उपहार न लाएँ)')}></p>`}`;
+$('#signoff').innerHTML = `<p ${line('With best compliments from', 'सादर शुभेच्छु')}></p><strong ${groom ? line('The Gupta Family', 'गुप्ता परिवार') : line('The Sinha &amp; Verma Families', 'सिन्हा एवं वर्मा परिवार')}></strong><p class="welcome" ${line(groom ? '' : 'Awaiting to welcome you', 'आपके स्वागत की प्रतीक्षा में')}></p>${groom ? '' : `<p ${line('(No gifts please)', '(कृपया उपहार न लाएँ)')}></p>`}`;
 
 /* ---------- language ---------- */
 function paint() {
@@ -253,10 +254,11 @@ form.addEventListener('input', () => { status.textContent = ''; sync(); });
 $$('[data-step]').forEach((b) => { b.onclick = () => { f.count.value = clamp((f.count.valueAsNumber || 1) + +b.dataset.step, 1, 99); sync(); }; });
 addEventListener('pageshow', sync); sync();
 form.onsubmit = async (e) => {
-  e.preventDefault(); const name = f.name.value.trim(), n = f.count.valueAsNumber;
-  const bad = !name ? ['name', f.name] : !f.attendance.value ? ['choose', f.attendance[0]] : coming() && !(Number.isInteger(n) && n >= 1 && n <= 99) ? ['countBad', f.count] : null;
+  e.preventDefault(); const name = f.name.value.trim(), phone = f.phone.value.trim(), n = f.count.valueAsNumber;
+  const validPhone = /^[0-9+(). -]{1,25}$/.test(phone) && /[0-9]/.test(phone);
+  const bad = !name ? ['name', f.name] : !validPhone ? ['phone', f.phone] : !f.attendance.value ? ['choose', f.attendance[0]] : coming() && !(Number.isInteger(n) && n >= 1 && n <= 99) ? ['countBad', f.count] : null;
   if (bad) { status.textContent = say(bad[0]); bad[1].focus(); return; }
-  const reply = { name, card, order: groom ? 'pranjal' : 'paridhi', answer: coming() ? (oneDay ? '15' : f.answer.value) : 'no', headcount: coming() ? n : 0, phone: f.phone.value.trim(), ...(coming() ? { arrivalDate: f.arrivalDate.value, arrivalTime: f.arrivalTime.value } : {}) };
+  const reply = { name, card, order: groom ? 'pranjal' : 'paridhi', answer: coming() ? (oneDay ? '15' : f.answer.value) : 'no', headcount: coming() ? n : 0, phone, ...(coming() ? { arrivalDate: f.arrivalDate.value, arrivalTime: f.arrivalTime.value } : {}) };
   const send = $('button[type=submit]', form); send.disabled = true; status.textContent = say('sending');
   try {
     if (local) { window.lastReply = reply; if (q.has('fail')) throw Error('test'); } else {

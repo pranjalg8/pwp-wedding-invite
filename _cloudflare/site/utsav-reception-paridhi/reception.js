@@ -160,11 +160,12 @@ form.addEventListener('input', () => { status.textContent = ''; sync(); });
 $$('[data-step]').forEach((b) => { b.onclick = () => { f.count.value = clamp((f.count.valueAsNumber || 1) + +b.dataset.step, 1, 99); sync(); }; });
 addEventListener('pageshow', sync); sync();
 form.onsubmit = async (e) => {
-  e.preventDefault(); const name = f.name.value.trim(), n = f.count.valueAsNumber;
-  const bad = !name ? ['name', f.name] : !f.attendance.value ? ['choose', f.attendance[0]] : coming() && !(Number.isInteger(n) && n >= 1 && n <= 99) ? ['countBad', f.count] : null;
-  if (bad) { status.textContent = ({name:'Please enter your name.',choose:'Please choose a response.',countBad:'Please enter a number from 1 to 99.'})[bad[0]]; bad[1].focus(); return; }
+  e.preventDefault(); const name = f.name.value.trim(), phone = f.phone.value.trim(), n = f.count.valueAsNumber;
+  const validPhone = /^[0-9+(). -]{1,25}$/.test(phone) && /[0-9]/.test(phone);
+  const bad = !name ? ['name', f.name] : !validPhone ? ['phone', f.phone] : !f.attendance.value ? ['choose', f.attendance[0]] : coming() && !(Number.isInteger(n) && n >= 1 && n <= 99) ? ['countBad', f.count] : null;
+  if (bad) { status.textContent = ({name:'Please enter your name.',phone:'Please enter a valid phone number.',choose:'Please choose a response.',countBad:'Please enter a number from 1 to 99.'})[bad[0]]; bad[1].focus(); return; }
 
-  const reply = {name, answer:f.attendance.value, headcount:coming()?n:0};
+  const reply = {name, phone, answer:f.attendance.value, headcount:coming()?n:0};
   const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   const button = $('button[type=submit]', form);
   if (button.disabled || form.inert) return;
