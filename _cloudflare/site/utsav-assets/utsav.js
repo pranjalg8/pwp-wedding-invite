@@ -43,7 +43,7 @@ $('#hosts').innerHTML = groom
        <span ${line('Smt. Rita &amp; Sh. Bijay Ranjan Sinha', 'श्रीमती रीता एवं श्री बिजय रंजन सिन्हा')}></span>
        <span ${line('Entire Sinha &amp; Verma Family', 'समस्त सिन्हा एवं वर्मा परिवार')}></span>
      </span></p>`;
-$('#signoff').innerHTML = `<p ${line('With best compliments from', 'सादर शुभेच्छु')}></p><strong ${groom ? line('The Gupta family', 'गुप्ता परिवार') : line('The Sinha and Verma family', 'सिन्हा एवं वर्मा परिवार')}></strong><p class="welcome" ${line('Awaiting to welcome you', 'आपके स्वागत की प्रतीक्षा में')}></p>${groom ? '' : `<p ${line('(No gifts please)', '(कृपया उपहार न लाएँ)')}></p>`}`;
+$('#signoff').innerHTML = `<p ${line('With best compliments from', 'सादर शुभेच्छु')}></p><strong ${groom ? line('The Gupta family', 'गुप्ता परिवार') : line('The Sinha &amp; Verma Families', 'सिन्हा एवं वर्मा परिवार')}></strong><p class="welcome" ${line('Awaiting to welcome you', 'आपके स्वागत की प्रतीक्षा में')}></p>${groom ? '' : `<p ${line('(No gifts please)', '(कृपया उपहार न लाएँ)')}></p>`}`;
 
 /* ---------- language ---------- */
 function paint() {
